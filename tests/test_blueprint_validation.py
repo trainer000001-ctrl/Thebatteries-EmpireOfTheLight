@@ -137,6 +137,43 @@ def schema_samples():
             "ci_verified_at": "2026-01-01T00:03:00Z",
             "recorded_at": "2026-01-01T00:03:00Z"
         },
+        "asmaul-husna-reference.schema.json": {
+                  "original_display_transliteration": "Al-Majid",
+                  "selected_arabic_orthography": null,
+                  "selected_transliteration": null,
+                  "source_list_id": null,
+                  "transliteration_convention": "Keep source macrons and Arabic letters in observations; do not select a list yet.",
+                  "review_status": "OWNER_SOURCE_SELECTION_REQUIRED",
+                  "source_observations": [
+                            {
+                                      "source_id": "book-source",
+                                      "source_type": "academic_book_comparative_study",
+                                      "title": "Comparative study of list versions",
+                                      "publisher": "Example Academic Publisher",
+                                      "published_at": "2017",
+                                      "source_url": "https://example.org/book.pdf",
+                                      "locator": "Printed p.105, Table 3",
+                                      "role_number_in_source": 48,
+                                      "observed_transliteration": "al-Mâjid",
+                                      "observed_arabic_orthography": null,
+                                      "notes": "One list version."
+                            },
+                            {
+                                      "source_id": "article-source",
+                                      "source_type": "secondary_educational_web_article",
+                                      "title": "Asmaul Husna list",
+                                      "publisher": "Example Publisher",
+                                      "published_at": "2024",
+                                      "source_url": "https://example.org/list",
+                                      "locator": "Entry #48",
+                                      "role_number_in_source": 48,
+                                      "observed_transliteration": "Al Majiid",
+                                      "observed_arabic_orthography": "الْمَجِيدُ",
+                                      "notes": "A separately published display form."
+                            }
+                  ],
+                  "review_note": "Source list identity has not been selected by the owner."
+        },
         "knowledge-source.schema.json": {
             "source_id": "SRC-1",
             "source_type": "repository",
@@ -475,6 +512,36 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         rejected = json.loads(json.dumps(request))
         rejected.update({"status":"REJECTED","decision_by":"MYLUFT","decision_at":"2026-01-01T00:01:00Z","decision_reason":"No independent scope remains."})
         validator.validate(rejected)
+
+    def test_asmaul_husna_duplicate_forms_keep_provenance_without_silent_selection(self):
+        registry = json.loads((REPO_ROOT / "data/asmaul-husna-role-registry.json").read_text(encoding="utf-8"))
+        by_number = {role["number"]: role for role in registry["roles"]}
+        for number, role_id, team_id in (
+            (48, "CRAFTSMANSHIP_CRITIC", "T07"),
+            (65, "INFORMATION_QUALITY_ANALYST", "T09"),
+        ):
+            with self.subTest(role_number=number):
+                role = by_number[number]
+                self.assertEqual(role["transliteration"], "Al-Majid")
+                self.assertEqual(role["functional_role_id"], role_id)
+                self.assertEqual(role["team_id"], team_id)
+                metadata = role["reference_metadata"]
+                self.assertEqual(metadata["original_display_transliteration"], "Al-Majid")
+                self.assertEqual(metadata["review_status"], "OWNER_SOURCE_SELECTION_REQUIRED")
+                self.assertIsNone(metadata["selected_arabic_orthography"])
+                self.assertIsNone(metadata["selected_transliteration"])
+                self.assertIsNone(metadata["source_list_id"])
+                self.assertGreaterEqual(len(metadata["source_observations"]), 2)
+
+    def test_duplicate_asmaul_husna_display_without_reference_metadata_fails(self):
+        def mutate(root):
+            path = root / "data/asmaul-husna-role-registry.json"
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            next(role for role in payload["roles"] if role["number"] == 65).pop("reference_metadata")
+            path.write_text(json.dumps(payload), encoding="utf-8")
+        result = self.run_in_sandbox(mutate)
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("must include reference_metadata", result.stdout)
 
     def test_charter_hierarchy_and_cross_cutting_roadmap_are_explicit(self):
         charter = (REPO_ROOT / "docs/00-EMPIRE-CHARTER.md").read_text(encoding="utf-8")
