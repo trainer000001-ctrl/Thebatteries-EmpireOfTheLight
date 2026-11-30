@@ -1,118 +1,114 @@
-# Product & Application Blueprint
+# THE SUBJECT — Product Blueprint
 
-**Product:** The Batteries — Empire of the Light  
-**Human owner:** ROCKSOUL  
-**AI coordinator persona:** MYLUFT  
-**Status:** Blueprint; implementation and stack selection are not yet approved.
+**Creative presentation:** MOONWITNESS CREATIVE PRESENTS  
+**Tagline:** WHEN THE MOON IS HIGH — WE SHARE MESSAGES  
+**System:** THE SUBJECT · **Mission:** SEEK & DESTROY  
+**Human owner:** ROCKSOUL · **AI commander:** MYLUFT
 
 ## 1. Product thesis
 
-Build a human-directed knowledge and engineering environment where one coordinator can understand a project, discover real tools, orchestrate specialist agents, research alternatives, challenge assumptions, create or decline products, verify outcomes, and deliver accountable changes.
+Build a human-directed intelligence and collaboration environment where one accountable coordinator understands a Subject in Focus, discovers actual capabilities, selects specialist Mission Packs, researches evidence, challenges assumptions, builds or declines solutions, verifies outcomes, and delivers accountable changes.
 
-The product is not "a chat UI with many agents." The product is a governed work system with explicit context, ownership, evidence, state transitions, and delivery.
+THE SUBJECT is not a chat UI with many agents. It is a governed work system with context, authority, task state, bounded ownership, provenance, approvals, evidence and learning.
 
-## 2. Users and authority
+## 2. Six collaborative pillars
 
-- ROCKSOUL: human founder, vision owner, final authority for product direction and consequential decisions.
-- MYLUFT: software coordinator responsible for work intake, context synthesis, team orchestration, integration, and reporting.
-- Specialist agents: bounded workers with explicit scopes, tools, ownership, and acceptance criteria.
-- Critics/verifiers: independent reviewers who challenge claims and inspect evidence.
-- Human reviewers: retain authority over protected actions, religious interpretation, destructive changes, stable releases, and deployment unless explicitly delegated by policy.
-
-MYLUFT must not claim consciousness, faith, worship, divine guidance, or authority over people.
+- ROCKSOUL: human founder, vision owner and accountable decision authority.
+- EMPIRE OF THE LIGHT: mission constitution, principles and governance.
+- MYLUFT: single AI commander and accountable orchestrator.
+- MOONWITNESS: research, source integrity, evidence, knowledge and creative communication.
+- THE BATTERIES: 11 teams, 99 functional role templates, Mission Packs and actual Agent Runs.
+- SUBJECT IN FOCUS: the actual mission, problem, project or outcome being served.
 
 ## 3. Core product capabilities
 
-### 3.1 MYLUFT Command Center
-Task intake, numbered options, recommendations, status, approvals, decisions, and final scorecards.
+### 3.1 Subject Command Center
+Subject intake, Subject Brief, objectives, scope, numbered options, approval requests, task status and scorecards.
 
-### 3.2 Project Context Engine
-Repository map, source-of-truth index, active branch and dirty-state awareness, architecture decisions, current task context, dependency map, and relevant history. Context is loaded before tools or external research.
+### 3.2 MYLUFT Command Core
+Pack selection, task decomposition, DAG, bounded work orders, spawn authorization, delegation budgets, integration and reporting.
 
-### 3.3 Swarm Orchestration
-Coordinator, specialist roster, minimum active team policy, work orders, DAG, fan-out/fan-in, bounded ownership, heartbeat, review gates, critic, verifier, recovery, and audit history. Templates do not imply agents are available; runtime capabilities must be discovered.
+### 3.3 Project Context Engine
+Repository/workspace map, instruction precedence, source-of-truth index, dirty-state awareness, architecture decisions, task context, dependency graph and relevant history.
 
-### 3.4 Research Observatory
-GitHub prior art and trending signals, scientific papers, official documentation, standards, world conditions, market/user signals, and dated evidence. Popularity is not proof of quality; a paper is not proof of product-market fit.
+### 3.4 The Batteries Registry & Packs
+11 teams, 99 functional roles, GREENMAN and RAHMAH pack templates, role ownership, agent-run ledger and recursive delegation policy. Templates are not runtime instances.
 
-### 3.5 Product & Architecture Studio
-Problem framing, current-solution inventory, prior-art analysis, at least two numbered alternatives for consequential choices, anti-mainstream recommendation, no-build option, architecture decision records, and prototype plans.
+### 3.5 Agent Runtime Adapter
+Discover actual host capabilities; spawn, message, wait, interrupt and inspect status where supported. Respect concurrency and permissions. Never claim unavailable capabilities.
 
-### 3.6 Knowledge Library
-Source-aware scripture register, Prophetic Legacy archive, Angelic Reference archive, and Asmaul Husna role-reflection registry. Religious records include exact references, source type, confidence/status, notes, and review history.
+### 3.6 Moonwitness Observatory
+GitHub and open-source research, scientific papers, official documentation, world/user signals, prior art, source metadata, provenance, contradictions and archive.
 
-### 3.7 Quality & Evidence
-Acceptance criteria, independent verification, risk register, explicit metrics, confidence, scorecards, measured/estimated/unknown labels, and reproducible evidence.
+### 3.7 Four-Scripture Knowledge Gateway
+Qur'an, Tawrah, Zabur and Injil source registers; edition-aware retrieval; translation metadata; rights checks; citation verification; textual-witness distinction. Sunnah, tafsir and scholarship are separate source types.
 
-### 3.8 Delivery Monitor
-Local verification, atomic commits, authorized push, exact-SHA CI status, scoped repair, release gates, and final report.
+### 3.8 Prophetic & Angelic Archives
+25 prophetic references and 10 angelic references with archive-only callsigns and source-status qualifications. Neither archive is an agent roster.
+
+### 3.9 Empire Governance & Angelic Gate
+Amanah, human-impact, fairness, privacy, safety, security, recovery, accountability and approval checkpoints. Angelic Gate is software assurance, not a simulation of angels.
+
+### 3.10 Product & Architecture Studio
+Problem framing, prior-art analysis, proven/anti-mainstream/no-build options, experiments, decision records and reversal plans.
+
+### 3.11 Critic, Quality & Evidence
+Independent adversarial review, P0-P3 findings, acceptance criteria, verification, risk register, measured/estimated/unknown metrics and scorecards.
+
+### 3.12 Delivery & Learning
+Atomic commits, authorized push, exact-SHA CI, release gates, audit trail, handoff, source provenance and institutional learning.
 
 ## 4. Primary user journeys
 
-1. **Ask / investigate:** intake → context → capability discovery → focused research → answer with evidence and scorecard.
-2. **Explore a product:** problem → prior art → user reality → options → critic → no-build/build decision → experiment.
-3. **Implement a feature:** work order → DAG → parallel specialists → contract freeze → build waves → integration → independent verification → commit/push/CI.
-4. **Handle a religious knowledge query:** identify claim → prioritize Qur'an → inspect authenticated Sunnah and recognized scholarship → compare previous-scripture references carefully → state uncertainty → independent source review.
-5. **Recover a failure:** detect → preserve evidence → classify severity → assign owner → repair within scope → verify → update task state.
+1. **Investigate:** intake → context → capability discovery → relevant research → evidence-based answer.
+2. **Explore a product:** problem → prior art → user reality → options → critic → build/no-build decision → experiment.
+3. **Implement:** Subject Brief → Pack → work orders/DAG → parallel execution → integration → independent verification → gates → approval → delivery.
+4. **Study scripture:** identify source type → retrieve exact passage/edition → verify locator and rights → separate text, translation and interpretation → cite uncertainty.
+5. **Recover:** detect → preserve state → classify → assign bounded repair → verify → update lifecycle and learning record.
 
 ## 5. Core domain entities
 
-- Workspace, Repository, SourceOfTruth
-- User, Coordinator, AgentProfile, Team, WorkOrder
-- Task, Dependency, OwnershipClaim, Heartbeat, Session
-- ResearchQuery, Source, EvidenceClaim, Citation
-- ProductIdea, PriorArtRecord, Option, Experiment, DecisionRecord
-- KnowledgeCollection, ScriptureReference, PropheticRecord, AngelicReference, AsmaulHusnaRoleReference
-- AcceptanceCriterion, ReviewFinding, Risk, VerificationRun
-- Commit, PushAttempt, CIExecution, ReleaseCandidate, AuditEvent
-- Scorecard, Metric, ConfidenceAssessment
+Subject, SubjectBrief, Project, Workspace, MissionPack, AgentRole, AgentRun, Team, WorkOrder, DelegationRequest, Task, Dependency, SourceOfTruth, ResearchQuery, SourceRecord, EvidenceClaim, ScriptureReference, ArchiveRecord, GateEvaluation, CriticFinding, VerificationRun, DeliveryRecord, DecisionRecord, AuditEvent, Scorecard and LearningRecord.
 
-Do not implement every entity at once. Start with the minimum domain model required for the first validated workflow.
+Do not implement every entity at once. Start with the minimum required for one validated Subject Cycle.
 
 ## 6. Architecture principles
 
-- Inspect the local runtime and existing tools before selecting technology.
-- Prefer a modular monolith for the first coherent product slice unless evidence supports another topology.
-- Centralize shared contracts, UI tokens/components, configuration, and schemas.
-- One authoritative owner per domain; avoid duplicate registries and parallel sources of truth.
-- Keep orchestration adapters behind a small host-capability interface.
-- Treat agent spawn, concurrency, tool access, and context limits as runtime capabilities—not promises made by prompt text.
-- Use explicit schemas at process boundaries.
-- Keep the application stack undecided until an ADR records options, evidence, operational cost, security, migration, and a reversal path.
+- Inspect the local runtime before selecting a stack.
+- Start with a modular monolith and explicit internal contracts unless evidence justifies another topology.
+- Keep adapter boundaries for host, task tracker, repository, CI, research, scripture providers and model provider.
+- Use one source of truth per domain.
+- Store exact edition, locator, license and retrieval metadata.
+- Keep role templates, Agent Runs, archive records, permissions and gate evaluations distinct.
+- A prompt does not create tools, permissions, concurrency or runtime integrations.
+- No speculative microservices, queues, vector databases or frameworks without measured need.
 
 ## 7. First vertical slice
 
-The first useful application slice should prove one end-to-end path:
+1. ROCKSOUL creates a Subject in Focus.
+2. MYLUFT generates Subject Brief and acceptance criteria.
+3. Runtime discovery reports actual host tools, permissions and worker capacity.
+4. MYLUFT selects GREENMAN or RAHMAH.
+5. MYLUFT issues bounded work orders and builds a dependency DAG.
+6. Required real Agent Runs execute; status and evidence are recorded.
+7. Demonstrate MYLUFT-authorized child delegation within the parent cap, depth and global budget.
+8. Critic and independent verifier inspect actual results.
+9. Applicable Angelic Gate checkpoints receive evidence-backed outcomes.
+10. Required human approval is captured.
+11. Delivery uses the authorized Git/CI process.
+12. Moonwitness archives decisions, provenance, outcome and lessons.
 
-1. ROCKSOUL creates a task.
-2. MYLUFT captures project context.
-3. Runtime capability discovery reports available agents and tools.
-4. MYLUFT creates a bounded work order and DAG.
-5. A minimum team participates; critic and verifier have independent assignments.
-6. Agents return structured findings and evidence.
-7. MYLUFT synthesizes options and obtains any required human decision.
-8. The result is verified and scored.
-9. For code changes, delivery follows the authorized atomic commit → push → exact-SHA CI loop.
+The first slice does not require 99 concurrent agents or a distributed platform. The 99 roles are a catalogue, not a concurrency target.
 
-The first slice should not require 99 concurrent agents or a large distributed architecture. The 99-role registry is a specialist catalogue, not a demand to run every role simultaneously.
+## 8. Non-goals
 
-## 8. Non-goals for the first release
-
-- No automatic religious rulings or AI fatwa.
-- No prophet or angel simulation, impersonation, or agent role-play.
-- No claim that AI has faith, worship, or divine insight.
-- No speculative "AGI" claims.
-- No mandatory microservices, Kubernetes, vector database, event bus, or framework without verified need.
-- No autonomous stable release or destructive operation outside explicit governance.
-- No product novelty claims without prior-art research.
+- No AI fatwa or automated religious authority.
+- No prophet/angel simulation, impersonation or agent role-play.
+- No claim that AI has faith, worship or unseen knowledge.
+- No speculative AGI or world-first claims.
+- No mandatory microservices/Kubernetes/vector database/event bus.
+- No unapproved production, destructive, permission or release action.
 
 ## 9. Acceptance gates
 
-- Context and tool availability are reported truthfully.
-- Work orders have owner, scope, dependencies, acceptance criteria, and evidence requirements.
-- Independent critic and verifier are assigned.
-- No overlapping write ownership without coordinator resolution.
-- Security and religious-source boundaries are respected.
-- Metrics identify measured, estimated, or unknown values.
-- No critical finding is hidden by a high aggregate score.
-- Code delivery is not called complete until the exact pushed commit satisfies required CI and task governance.
+Context and host capability reported truthfully; work orders scoped; role templates separated from real runs; independent critic/verifier; no overlapping ownership; source rights and religious distinctions preserved; gate results evidenced; no hidden P0; and exact delivery/CI state recorded.
