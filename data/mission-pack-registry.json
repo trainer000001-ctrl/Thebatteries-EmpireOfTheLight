@@ -7,13 +7,21 @@
     "role_template_is_not_agent_run": true,
     "actual_agent_run_requires_host_spawn_evidence": true,
     "myluft_is_coordinator_outside_worker_count": true,
-    "minimum_primary_actual_subagents": 10,
     "child_agents_per_parent_max": 10,
     "default_max_delegation_child_levels": 2,
     "global_concurrency": "Must be set from verified host capacity and owner-approved budget; never infer or invent.",
     "child_spawn_authority": "Parent submits a bounded delegation request; MYLUFT authorizes, rejects, or narrows it.",
     "resource_governance": "Apply global active-run, total-run, token, time, and cost budgets when runtime exposes them. Per-parent child cap is not permission for unbounded aggregate spawning.",
-    "fail_closed": "If required real agent capacity is unavailable, report SWARM_UNAVAILABLE or obtain explicit owner-approved degraded-mode authorization. Never simulate spawned workers."
+    "fail_closed": "If required real agent capacity is unavailable, report SWARM_UNAVAILABLE or obtain explicit owner-approved degraded-mode authorization. Never simulate spawned workers.",
+    "default_execution_mode": "STANDARD",
+    "execution_modes": [
+      "STANDARD",
+      "FULL_BATTERIES_SWARM"
+    ],
+    "full_batteries_swarm_minimum_primary_runs": 10,
+    "full_swarm_requires_explicit_selection": true,
+    "standard_mode_has_no_ten_run_minimum": true,
+    "pack_members_are_reusable_role_templates_not_run_count": true
   },
   "packs": [
     {
@@ -23,7 +31,6 @@
       "pack_type": "general_purpose",
       "mission_profile": "Investigate a subject, research prior art, test feasibility, define contracts, build or repair within scope, challenge claims, and verify evidence.",
       "coordinator": "MYLUFT",
-      "minimum_primary_workers": 10,
       "members": [
         {
           "role_number": 1,
@@ -104,14 +111,15 @@
         "AG-08",
         "AG-10"
       ],
-      "notes": "MYLUFT may add relevant Security/Privacy, Data, UX, or Operations roles based on risk and task scope. Pack membership is a starting roster, not proof that host spawning occurred.",
+      "notes": "MYLUFT may add relevant Security/Privacy, Data, UX, or Operations roles based on risk and task scope. Pack membership is a starting roster, not proof that host spawning occurred. Pack role templates are available for selection; STANDARD tasks may select a relevant subset. Full Batteries swarm mode targets ten actual primary Agent Runs, but the template list is not evidence of spawning.",
       "protection_focus": [
         "trusted assets",
         "system continuity",
         "truth and evidence integrity",
         "authorized security and reliability review"
       ],
-      "protection_rule": "Inherit an approved Protection Case when relevant. A pack or role never expands authority beyond verified host permissions and owner-approved scope."
+      "protection_rule": "Inherit an approved Protection Case when relevant. A pack or role never expands authority beyond verified host permissions and owner-approved scope.",
+      "full_swarm_minimum_primary_workers": 10
     },
     {
       "pack_id": "RAHMAH",
@@ -127,7 +135,6 @@
       },
       "mission_profile": "Review a product or decision for user dignity, fairness, honesty, public benefit, and responsible service. Ethical lessons must be grounded in accurately cited sources.",
       "coordinator": "MYLUFT",
-      "minimum_primary_workers": 10,
       "members": [
         {
           "role_number": 2,
@@ -209,7 +216,7 @@
         "AG-06",
         "AG-10"
       ],
-      "notes": "This pack references educational lessons with source citations; it does not act as or impersonate Prophet Muhammad ﷺ. Archive callsign SEAL is an internal index label only.",
+      "notes": "This pack references educational lessons with source citations; it does not act as or impersonate Prophet Muhammad ﷺ. Archive callsign SEAL is an internal index label only. Pack role templates are available for selection; STANDARD tasks may select a relevant subset. Full Batteries swarm mode targets ten actual primary Agent Runs, but the template list is not evidence of spawning.",
       "protection_focus": [
         "human dignity and safety",
         "rights and fairness",
@@ -217,7 +224,8 @@
         "community trust",
         "truthful accountability"
       ],
-      "protection_rule": "Inherit an approved Protection Case when relevant. A pack or role never expands authority beyond verified host permissions and owner-approved scope."
+      "protection_rule": "Inherit an approved Protection Case when relevant. A pack or role never expands authority beyond verified host permissions and owner-approved scope.",
+      "full_swarm_minimum_primary_workers": 10
     }
   ],
   "protection_policy": {
