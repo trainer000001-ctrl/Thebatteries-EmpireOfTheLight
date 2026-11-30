@@ -122,7 +122,8 @@ A mission succeeds when:
 
 ## 10. Canonical references
 
-- `AGENTS.md` — portable system constitution.
+- `AGENTS.md` — repository-specific working instructions.
+- `AGENTS-PORTABLE.md` — standalone THE SUBJECT operating constitution, independent of this repository's internal files.
 - `docs/09-THE-SUBJECT-SYSTEM-BLUEPRINT.md` — complete product/system model.
 - `docs/12-ANGELIC-GATE-ASSURANCE.md` — independent assurance checkpoints.
 - `data/protection-principles.json` — canonical protected-interest and doctrine registry.
