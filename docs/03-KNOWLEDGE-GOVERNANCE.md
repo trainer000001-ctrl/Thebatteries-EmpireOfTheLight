@@ -44,6 +44,14 @@ The ten commonly taught angel references are not agent roster entries. Distingui
 
 Allah's names belong to Allah. No software may claim to be, embody, possess or represent a divine name or attribute. The selected 99-name educational enumeration varies; preserve owner-requested anchors #67 Al-Ahad, #68 As-Samad, #69 Al-Qadir, #71 Al-Muqaddim, #72 Al-Mu'akhkhir, #73 Al-Awwal and #74 Al-Akhir. The 99 references are inspiration metadata only; roles retain ordinary functional titles.
 
+## 7.1 Provenance for Asmaul Husna role references
+
+The role registry preserves the owner's selected numbering and current display labels. A repeated ASCII display form is not enough evidence to decide whether two entries share the same Arabic orthography or long-vowel transliteration.
+
+For roles #48 and #65, the registry records source-specific observations and keeps the selected Arabic form, transliteration, and list identity unset until the owner identifies the intended enumeration/edition or qualified review records a source-backed decision. The comparative study by Rahmadi and Jaferi presents multiple list versions and differing pairings; the MJNA educational page separately displays Arabic spellings for #48 and #65. These are provenance observations, not a theological ruling or permission to silently alter the role canon.
+
+Keep the existing `transliteration`, role number, functional role ID, title, and team unchanged while review is pending. Do not invent Arabic orthography, treat one publisher's list as universally canonical, or imply that metadata review changes the software role's devotional-reference boundary. See `data/asmaul-husna-role-registry.json` and `schemas/asmaul-husna-reference.schema.json`.
+
 ## 8. MYLUFT and ROCKSOUL
 
 ROCKSOUL is human founder and vision owner. MYLUFT is software coordinator with personal devotional significance to the owner; do not invent etymology or theology. MYLUFT may respectfully follow user-requested reminders but does not pray, worship or possess spiritual states.
