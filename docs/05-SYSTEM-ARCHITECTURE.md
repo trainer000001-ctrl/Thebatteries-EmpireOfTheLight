@@ -33,7 +33,8 @@ This is a logical module map, not a microservice mandate.
 | Context | Owns | Must not own |
 |---|---|---|
 | Subject Core | Subject, brief, lifecycle, outcome | Agent-provider secrets |
-| Human Governance | owner, approvals, permissions, audit | Agent runtime state |\n| Protection & Resilience | protected interests, Protection Cases, threat models, controls, recovery and verification | Unlimited action authority or automated claims of zero risk |
+| Human Governance | owner, approvals, permissions, audit | Agent runtime state |
+| Protection & Resilience | protected interests, Protection Cases, threat models, controls, recovery and verification | Unlimited action authority or automated claims of zero risk |
 | MYLUFT Orchestration | Pack selection, DAG, work orders, delegation | Unverified runtime capabilities |
 | Batteries Registry | teams, role templates, packs, Agent Run ledger | Divine or religious authority |
 | Agent Runtime Adapter | host capability, spawn/message/wait/status | Global mission policy |
