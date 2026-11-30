@@ -32,12 +32,49 @@ def schema_samples():
     ]
     return {
         "agent-work-order.schema.json": {
+            "work_order_id": "WO-1",
             "task_id": "TASK-1",
-            "agent_id": "worker-1",
+            "role_id": "ROBUSTNESS_ENGINEER",
+            "team_id": "T06",
+            "accountable_owner_id": "MYLUFT",
             "objective": "Complete a bounded validation task.",
             "scope": {"include": ["scripts/"], "exclude": ["secrets/"]},
             "acceptance_criteria": ["All checks pass."],
             "evidence_required": ["Test output."],
+            "actual_agent_run_id": None,
+            "status": "READY"
+        },
+        "agent-run.schema.json": {
+            "agent_run_id": "RUN-LEDGER-1",
+            "task_id": "TASK-1",
+            "work_order_id": "WO-1",
+            "role_id": "ROBUSTNESS_ENGINEER",
+            "status": "COMPLETED",
+            "spawn_evidence": {
+                "host_provider": "verified-host",
+                "host_run_id": "host-run-123",
+                "observed_at": "2026-01-01T00:00:00Z"
+            },
+            "started_at": "2026-01-01T00:01:00Z",
+            "ended_at": "2026-01-01T00:05:00Z",
+            "outputs": [{"output_id": "OUT-1", "description": "Validation report"}]
+        },
+        "delegation-request.schema.json": {
+            "delegation_id": "DEL-1",
+            "task_id": "TASK-1",
+            "parent_agent_run_id": "RUN-PARENT",
+            "requested_role_id": "TRUTH_VERIFIER",
+            "objective": "Independently verify the output.",
+            "reason": "The builder cannot verify its own work.",
+            "scope": {"include": ["reports/"], "exclude": ["secrets/"]},
+            "dependency_ids": ["TASK-1"],
+            "requested_child_depth": 1,
+            "allowed_tools": ["read_files", "run_tests"],
+            "acceptance_criteria": ["Findings are evidence-backed."],
+            "evidence_required": ["Verification report."],
+            "resource_budget": {"time_limit_seconds": 300, "tool_call_limit": 20},
+            "status": "REQUESTED",
+            "requested_at": "2026-01-01T00:00:00Z"
         },
         "task.schema.json": {
             "task_id": "TASK-1",
@@ -341,6 +378,51 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         self.assertIn("full_swarm_minimum_primary_workers", schema["required"])
         self.assertNotIn("minimum_primary_workers", schema["properties"])
         self.assertIn("reusable role-template catalogue", schema["properties"]["members"]["description"].casefold())
+
+    def test_agent_run_requires_host_spawn_evidence_and_terminal_timestamp(self):
+        schema = json.loads((SCHEMA_DIR / "agent-run.schema.json").read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+        sample = schema_samples()["agent-run.schema.json"]
+        validator.validate(sample)
+        no_host_id = json.loads(json.dumps(sample))
+        no_host_id["spawn_evidence"].pop("host_run_id")
+        with self.assertRaises(ValidationError):
+            validator.validate(no_host_id)
+        no_end = json.loads(json.dumps(sample))
+        no_end.pop("ended_at")
+        with self.assertRaises(ValidationError):
+            validator.validate(no_end)
+
+    def test_work_order_can_exist_before_spawn_but_active_requires_real_run_reference(self):
+        schema = json.loads((SCHEMA_DIR / "agent-work-order.schema.json").read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema)
+        ready = schema_samples()["agent-work-order.schema.json"]
+        validator.validate(ready)
+        active = json.loads(json.dumps(ready))
+        active["status"] = "ACTIVE"
+        active["actual_agent_run_id"] = None
+        with self.assertRaises(ValidationError):
+            validator.validate(active)
+        active["actual_agent_run_id"] = "RUN-LEDGER-1"
+        validator.validate(active)
+
+    def test_delegation_request_is_not_authorization_or_spawn(self):
+        schema = json.loads((SCHEMA_DIR / "delegation-request.schema.json").read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+        request = schema_samples()["delegation-request.schema.json"]
+        validator.validate(request)
+        authorized = json.loads(json.dumps(request))
+        authorized["status"] = "AUTHORIZED"
+        authorized["decision_by"] = "MYLUFT"
+        authorized["decision_at"] = "2026-01-01T00:01:00Z"
+        authorized["resulting_work_order_id"] = "WO-CHILD-1"
+        validator.validate(authorized)
+        authorized.pop("resulting_work_order_id")
+        with self.assertRaises(ValidationError):
+            validator.validate(authorized)
+        rejected = json.loads(json.dumps(request))
+        rejected.update({"status":"REJECTED","decision_by":"MYLUFT","decision_at":"2026-01-01T00:01:00Z","decision_reason":"No independent scope remains."})
+        validator.validate(rejected)
 
     def test_empty_registry_object_fails_closed(self):
         def mutate(root):
