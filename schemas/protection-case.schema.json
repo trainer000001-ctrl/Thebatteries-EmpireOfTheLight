@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:the-subject:schema:protection-case:1.0.0",
+  "$id": "urn:the-subject:schema:protection-case:1.1.0",
   "title": "THE SUBJECT Protection Case",
   "type": "object",
   "additionalProperties": false,
