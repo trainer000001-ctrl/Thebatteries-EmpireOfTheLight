@@ -56,7 +56,7 @@ When two sources disagree, inspect their purpose and update the canonical source
 - Preserve the distinction between the four previous/current scripture references and authentic Sunnah as a separate Prophetic source.
 - Preserve provenance, edition, rights, exact locators, uncertainty, and source-type boundaries for religious and other knowledge.
 
-## 5. Protection doctrine
+## 5. Protection doctrine & PROTECTION PREFLIGHT
 
 Apply the cycle:
 
