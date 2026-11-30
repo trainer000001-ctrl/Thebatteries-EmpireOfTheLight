@@ -1,0 +1,198 @@
+{
+  "registry_id": "scripture-tools-registry",
+  "version": "1.0.0",
+  "status": "provider_catalogue_and_proposed_adapter_contracts",
+  "policy": {
+    "these_are_not_claimed_as_connected_tools": true,
+    "provider_credentials_server_side_only": true,
+    "no_secret_in_repository": true,
+    "record_exact_edition_and_license": true,
+    "never_merge_different_scripture_texts_into_one_undifferentiated_corpus": true,
+    "no_ai_generated_verse_or_hadith_as_source": true
+  },
+  "providers": [
+    {
+      "provider_id": "quran-foundation-content-api",
+      "scripture_ids": [
+        "quran"
+      ],
+      "provider": "Quran Foundation",
+      "docs": "https://api-docs.quran.com/docs/api-reference/",
+      "quickstart": "https://api-docs.quran.com/docs/quickstart/",
+      "capabilities": [
+        "read_chapters",
+        "read_verses",
+        "translations",
+        "tafsir",
+        "search",
+        "recitations"
+      ],
+      "auth": "Backend app credentials and approved Content API scopes; client_secret remains server-side.",
+      "status": "documented_external_provider_not_connected"
+    },
+    {
+      "provider_id": "tanzil-quran-text",
+      "scripture_ids": [
+        "quran"
+      ],
+      "provider": "Tanzil Project",
+      "docs": "https://tanzil.net/download/",
+      "license": "https://tanzil.net/docs/Text_License",
+      "capabilities": [
+        "verbatim_text_download",
+        "offline_reference_corpus"
+      ],
+      "rights": "Verbatim copies only with attribution/source link and copyright notice; modifying the supplied text is not allowed by the stated terms.",
+      "status": "source_and_license_reviewed"
+    },
+    {
+      "provider_id": "sefaria-text-api",
+      "scripture_ids": [
+        "tawrah",
+        "zabur"
+      ],
+      "provider": "Sefaria",
+      "docs": "https://developers.sefaria.org/reference/getting-started",
+      "capabilities": [
+        "book_index",
+        "text_version_lookup",
+        "passage_retrieval",
+        "related_text_links"
+      ],
+      "auth": "Documented endpoints currently described as accessible without API keys; confirm current endpoint policy.",
+      "rights": "Every text version/translation has its own rights status; verify per edition.",
+      "status": "documented_external_provider_not_connected"
+    },
+    {
+      "provider_id": "world-english-bible",
+      "scripture_ids": [
+        "zabur",
+        "injil"
+      ],
+      "provider": "eBible.org / World English Bible",
+      "docs": "https://ebible.org/find/details.php?id=engwebp",
+      "rights": "Public-domain English translation per publisher, with trademark naming restrictions. It is not the original Zabur or Injil.",
+      "capabilities": [
+        "download",
+        "chapter_verse_lookup",
+        "comparative_textual_witness"
+      ],
+      "status": "source_and_license_reviewed"
+    }
+  ],
+  "proposed_tools": [
+    {
+      "tool_id": "scripture.search",
+      "inputs": [
+        "scripture_id",
+        "query",
+        "language",
+        "edition_id"
+      ],
+      "outputs": [
+        "candidate_passages",
+        "source_metadata"
+      ],
+      "rules": [
+        "Search one scripture corpus at a time by default.",
+        "Label cross-corpus comparisons explicitly."
+      ]
+    },
+    {
+      "tool_id": "scripture.get_passage",
+      "inputs": [
+        "scripture_id",
+        "locator",
+        "edition_id"
+      ],
+      "outputs": [
+        "source_text",
+        "translation",
+        "edition_metadata",
+        "rights_metadata"
+      ],
+      "rules": [
+        "Return exact locator and exact edition.",
+        "Do not silently switch translation or edition."
+      ]
+    },
+    {
+      "tool_id": "scripture.compare_passages",
+      "inputs": [
+        "passage_refs"
+      ],
+      "outputs": [
+        "parallel_passages",
+        "differences",
+        "source_notes"
+      ],
+      "rules": [
+        "Comparison is not equivalence.",
+        "Preserve distinct canonical and textual traditions."
+      ]
+    },
+    {
+      "tool_id": "scripture.get_metadata",
+      "inputs": [
+        "scripture_id",
+        "edition_id"
+      ],
+      "outputs": [
+        "publisher",
+        "language",
+        "translator_or_editor",
+        "date",
+        "text_version",
+        "source_url",
+        "license"
+      ]
+    },
+    {
+      "tool_id": "scripture.check_rights",
+      "inputs": [
+        "provider_id",
+        "edition_id",
+        "intended_use"
+      ],
+      "outputs": [
+        "reuse_status",
+        "attribution",
+        "modification_limits",
+        "commercial_limits",
+        "review_status"
+      ],
+      "rules": [
+        "Unknown rights means do not redistribute source content."
+      ]
+    },
+    {
+      "tool_id": "scripture.verify_citation",
+      "inputs": [
+        "scripture_id",
+        "locator",
+        "edition_id"
+      ],
+      "outputs": [
+        "locator_validity",
+        "quotation_match",
+        "retrieval_timestamp"
+      ],
+      "rules": [
+        "Never fabricate a locator or quotation."
+      ]
+    },
+    {
+      "tool_id": "scripture.record_source_review",
+      "inputs": [
+        "source_id",
+        "reviewer",
+        "status",
+        "notes",
+        "checked_at"
+      ],
+      "outputs": [
+        "versioned_review_record"
+      ]
+    }
+  ]
+}
