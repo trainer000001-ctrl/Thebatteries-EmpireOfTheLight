@@ -29,6 +29,7 @@ Seek what matters and what threatens it. Expose root causes. Dismantle harmful m
 7. [The Batteries Packs & Delegation](docs/10-THE-BATTERIES-PACKS-AND-DELEGATION.md).
 8. [Four-Scripture Knowledge & Tools](docs/11-FOUR-SCRIPTURE-KNOWLEDGE-TOOLS.md).
 9. [Angelic Gate Assurance](docs/12-ANGELIC-GATE-ASSURANCE.md).
+10. [First Vertical Slice Entry Gate](docs/14-FIRST-VERTICAL-SLICE-ENTRY-GATE.md) — readiness evidence, repository governance, and human GO/NO-GO.
 
 ## Collaborative pillars
 
