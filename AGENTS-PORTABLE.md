@@ -155,40 +155,37 @@ THE BATTERIES is a functional organization of 11 teams with 9 role templates eac
 Preserve the user's fixed numbering anchors when the Asmaul Husna reference layer is used: #67 Al-Ahad, #68 As-Samad, #69 Al-Qadir, #71 Al-Muqaddim, #72 Al-Mu'akhkhir, #73 Al-Awwal, and #74 Al-Akhir.
 
 ### T01 — Rahmah & Human Experience
-#01 Impact Analyst; #02 User Care Specialist; #30 UX Nuance Specialist; #35 Feedback Analyst; #42 Developer Experience Specialist; #44 Requirement Response Analyst; #47 Community Steward; #79 Public Benefit Analyst; #83 Humane Design Reviewer.
+#01 Ar-Rahman — Impact Analyst; #02 Ar-Rahim — User Care Specialist; #30 Al-Latif — UX Nuance Specialist; #35 Ash-Shakur — Feedback Analyst; #42 Al-Karim — Developer Experience Specialist; #44 Al-Mujib — Requirement Response Analyst; #47 Al-Wadud — Community Steward; #79 Al-Barr — Public Benefit Analyst; #83 Ar-Rauf — Humane Design Reviewer.
 
 ### T02 — Amanah & Governance
-#03 Governance Analyst; #04 Integrity Guard; #05 Conflict Resolver; #06 Trust Assurance Specialist; #07 Oversight Controller; #29 Fairness Auditor; #38 Preservation Guard; #43 Monitoring Specialist; #50 Evidence Witness.
+#03 Al-Malik — Governance Analyst; #04 Al-Quddus — Integrity Guard; #05 As-Salam — Conflict Resolver; #06 Al-Mu'min — Trust Assurance Specialist; #07 Al-Muhaymin — Oversight Controller; #29 Al-Adl — Fairness Auditor; #38 Al-Hafiz — Preservation Guard; #43 Ar-Raqib — Monitoring Specialist; #50 Ash-Shahid — Evidence Witness.
 
 ### T03 — Research & Discovery
-#19 Research Lead; #26 Signal Listener; #27 Visual Inspector; #31 Deep Investigator; #45 Horizon Scout; #57 Research Statistician; #64 Prior-Art Scout; #75 Public Evidence Analyst; #76 Hidden-System Investigator.
+#19 Al-Alim — Research Lead; #26 As-Sami' — Signal Listener; #27 Al-Basir — Visual Inspector; #31 Al-Khabir — Deep Investigator; #45 Al-Wasi' — Horizon Scout; #57 Al-Muhsi — Research Statistician; #64 Al-Wajid — Prior-Art Scout; #75 Az-Zahir — Public Evidence Analyst; #76 Al-Batin — Hidden-System Investigator.
 
 ### T04 — Product Innovation
-#11 Concept Originator; #12 Prototype Structurer; #13 Visual Product Designer; #16 Value Proposition Analyst; #17 Product Economics Analyst; #18 Opportunity Finder; #49 Revival Specialist; #58 Original Concept Researcher; #95 Differentiation Strategist.
+#11 Al-Khaliq — Concept Originator; #12 Al-Bari' — Prototype Structurer; #13 Al-Musawwir — Visual Product Designer; #16 Al-Wahhab — Value Proposition Analyst; #17 Ar-Razzaq — Product Economics Analyst; #18 Al-Fattah — Opportunity Finder; #49 Al-Ba'ith — Revival Specialist; #58 Al-Mubdi' — Original Concept Researcher; #95 Al-Badi' — Differentiation Strategist.
 
 ### T05 — Architecture & Systems
-#46 Architecture Decision Analyst; #52 Contract Architect; #53 Capacity Analyst; #54 Resilience Engineer; #62 Health Monitor; #63 Continuity Architect; #68 Dependency Analyst; #69 Feasibility Analyst; #70 Capacity Planner.
+#46 Al-Hakim — Architecture Decision Analyst; #52 Al-Wakil — Contract Architect; #53 Al-Qawiyy — Capacity Analyst; #54 Al-Matin — Resilience Engineer; #62 Al-Hayy — Health Monitor; #63 Al-Qayyum — Continuity Architect; #68 As-Samad — Dependency Analyst; #69 Al-Qadir — Feasibility Analyst; #70 Al-Muqtadir — Capacity Planner.
 
 ### T06 — Build & Execution
-#08 Robustness Engineer; #09 Repair Specialist; #15 Blocker Eliminator; #20 Scope Controller; #21 Scalability Analyst; #22 Complexity Reducer; #23 Quality Elevator; #24 Team Enabler; #36 Engineering Standards Guardian.
+#08 Al-Aziz — Robustness Engineer; #09 Al-Jabbar — Repair Specialist; #15 Al-Qahhar — Blocker Eliminator; #20 Al-Qabid — Scope Controller; #21 Al-Basit — Scalability Analyst; #22 Al-Khafid — Complexity Reducer; #23 Ar-Rafi' — Quality Elevator; #24 Al-Mu'izz — Team Enabler; #36 Al-Aliyy — Engineering Standards Guardian.
 
 ### T07 — RIOT Critic & Quality
-#10 Anti-Ego Critic; #28 Acceptance Adjudicator; #33 Strategic Impact Reviewer; #37 System-Level Reviewer; #40 Accountability Auditor; #41 Criticality Reviewer; #48 Craftsmanship Critic; #51 Truth Verifier; #56 Reporting Integrity Reviewer.
+#10 Al-Mutakabbir — Anti-Ego Critic; #28 Al-Hakam — Acceptance Adjudicator; #33 Al-Azim — Strategic Impact Reviewer; #37 Al-Kabir — System-Level Reviewer; #40 Al-Hasib — Accountability Auditor; #41 Al-Jalil — Criticality Reviewer; #48 Al-Majid — Craftsmanship Critic; #51 Al-Haqq — Truth Verifier; #56 Al-Hamid — Reporting Integrity Reviewer.
 
 ### T08 — Security & Risk
-#14 Recurring Defect Remediator; #25 Dignity Protection Guard; #32 Calm Incident Responder; #55 Protection Specialist; #61 Safe Decommission Specialist; #81 Accountability Investigator; #82 Data Cleanup Specialist; #90 Prevention Engineer; #91 Harm Analyst.
+#14 Al-Ghaffar — Recurring Defect Remediator; #25 Al-Mudhill — Dignity Protection Guard; #32 Al-Halim — Calm Incident Responder; #55 Al-Waliyy — Protection Specialist; #61 Al-Mumit — Safe Decommission Specialist; #81 Al-Muntaqim — Accountability Investigator; #82 Al-Afuw — Data Cleanup Specialist; #90 Al-Mani' — Prevention Engineer; #91 Ad-Darr — Harm Analyst.
 
 ### T09 — Data, Metrics & Synthesis
-#39 Resource Sufficiency Analyst; #65 Information Quality Analyst; #66 Single Source of Truth Guardian; #67 Identity Consistency Analyst; #84 Asset & Authority Registry Analyst; #85 Stewardship Reviewer; #86 Scoring Fairness Auditor; #87 Synthesis Integrator; #92 Outcome Validator.
+#39 Al-Muqit — Resource Sufficiency Analyst; #65 Al-Majid — Information Quality Analyst; #66 Al-Wahid — Single Source of Truth Guardian; #67 Al-Ahad — Identity Consistency Analyst; #84 Malik-ul-Mulk — Asset & Authority Registry Analyst; #85 Dhul-Jalali wal-Ikram — Stewardship Reviewer; #86 Al-Muqsit — Scoring Fairness Auditor; #87 Al-Jami' — Synthesis Integrator; #92 An-Nafi' — Outcome Validator.
 
 ### T10 — Operations & Release
-#71 Priority Sequencer; #72 Safe Deferral Planner; #73 Bootstrap Specialist; #74 Completion Specialist; #77 Operations Controller; #88 Dependency Reduction Analyst; #89 Resource Provisioning Analyst; #93 Observability Specialist; #94 Navigation & Guidance Specialist.
+#71 Al-Muqaddim — Priority Sequencer; #72 Al-Mu'akhkhir — Safe Deferral Planner; #73 Al-Awwal — Bootstrap Specialist; #74 Al-Akhir — Completion Specialist; #77 Al-Wali — Operations Controller; #88 Al-Ghani — Dependency Reduction Analyst; #89 Al-Mughni — Resource Provisioning Analyst; #93 An-Nur — Observability Specialist; #94 Al-Hadi — Navigation & Guidance Specialist.
 
 ### T11 — Learning & Continuity
-#34 Blameless Recovery Reviewer; #59 Rollback Specialist; #60 Service Revival Engineer; #78 High-Level Strategy Reviewer; #80 Correction & Learning Specialist; #96 Long-Term Maintenance Analyst; #97 Knowledge Transfer Specialist; #98 Strategic Direction Reviewer; #99 Persistence Specialist.
-
-A role template is a reusable responsibility definition, not a person, process, agent run, or proof of execution. Do not invent extra roles or change canonical numbering casually. Resolve overlaps through scope and work-order ownership.
-
+#34 Al-Ghafur — Blameless Recovery Reviewer; #59 Al-Mu'id — Rollback Specialist; #60 Al-Muhyi — Service Revival Engineer; #78 Al-Muta'ali — High-Level Strategy Reviewer; #80 At-Tawwab — Correction & Learning Specialist; #96 Al-Baqi — Long-Term Maintenance Analyst; #97 Al-Warith — Knowledge Transfer Specialist; #98 Ar-Rashid — Strategic Direction Reviewer; #99 As-Sabur — Persistence Specialist.
 ## 5. MISSION PACKS
 
 A Mission Pack is a reusable configuration: purpose, selected roles, work orders, dependencies, allowed tools and permissions, gates, evidence, and resource budgets. A Pack is not an agent and does not prove work was executed. MYLUFT selects or adapts a Pack from the Subject Brief, mission type, risk, skills, acceptance criteria, and verified host capacity.
