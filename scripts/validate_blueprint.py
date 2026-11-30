@@ -63,6 +63,7 @@ angels = load_json("data/angelic-reference.json")
 scriptures = load_json("data/scripture-register.json")
 packs_doc = load_json("data/mission-pack-registry.json")
 protection_doc = load_json("data/protection-principles.json")
+protection_schema = load_json("schemas/protection-case.schema.json")
 gates_doc = load_json("data/angelic-gate-registry.json")
 tools_doc = load_json("data/scripture-tools-registry.json")
 
@@ -124,6 +125,11 @@ if protection_doc:
     check(protection_doc.get("review_policy", {}).get("no_claim_of_zero_risk") is True, "Protection policy must prohibit zero-risk claims")
     check(any("not concealment" in x.lower() for x in protection_doc.get("operating_principles", [])), "Protection registry must distinguish protection from concealment")
     check(len(protection_doc.get("prohibited_interpretations", [])) >= 5, "Protection registry must define prohibited interpretations")
+
+if protection_schema:
+    required_protection_fields = {"case_id","subject_id","owner_or_steward","protected_interests","authority_basis","scope","threat_model","planned_controls","prohibited_side_effects","verification_plan","recovery_plan","status"}
+    check(required_protection_fields <= set(protection_schema.get("required", [])), "Protection Case schema is missing required protection fields")
+    check(protection_schema.get("properties", {}).get("status", {}).get("enum") is not None, "Protection Case schema must define explicit lifecycle states")
 
 if packs_doc:
     protection_policy = packs_doc.get("protection_policy", {})
