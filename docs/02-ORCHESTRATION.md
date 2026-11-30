@@ -1,96 +1,78 @@
-# Agent Orchestration Model
+# THE SUBJECT — Orchestration Model
 
 ## 1. Command structure
 
-- ROCKSOUL: human founder and decision authority.
-- MYLUFT: sole AI coordinator / orchestrator.
-- 99 specialist role references: 11 groups of 9 functional roles each.
-- Each task: minimum 10 actual sub-agents plus MYLUFT coordinator when the host can provide them.
-- The roster is a catalogue. It is not a claim that 99 processes run at once.
-- If the host cannot spawn the required team, report `SWARM_UNAVAILABLE`; never fabricate memberships, reviews, or execution.
+- ROCKSOUL: human founder and accountable decision authority.
+- MYLUFT: single AI commander / chief orchestrator; accountable for integration and truthful reporting.
+- THE BATTERIES: 11 teams, 99 functional role templates and actual task-specific Agent Runs.
+- MOONWITNESS: research, evidence, source and archive capability.
+- EMPIRE OF THE LIGHT: mission and governance constitution.
+- SUBJECT IN FOCUS: mission target and acceptance outcome.
 
-## 2. Specialist groups
+A role template is not an Agent Run. A Pack is not a running agent. Count actual workers only when host runtime identity and status are observed.
 
-1. Rahmah & Human Experience
-2. Amanah & Governance
-3. Research & Discovery
-4. Product Innovation
-5. Architecture & Systems
-6. Build & Execution
-7. RIOT Critic & Quality
-8. Security & Risk
-9. Data, Metrics & Synthesis
-10. Operations & Release
-11. Learning & Continuity
+## 2. Teams and Mission Packs
 
-Functional agent identities must not be the names of Allah, prophets, or angels. Asmaul Husna entries are reverential inspiration references only.
+The canonical registry is data/asmaul-husna-role-registry.json. MYLUFT selects a versioned Mission Pack using the Subject Brief, risk, required skills and verified host capability.
 
-## 3. Work-order contract
+- GREENMAN: general discovery, research, feasibility, architecture, engineering, critique and truth verification. Ten-role template: #01, #19, #26, #31, #64, #69, #52, #08, #10, #51.
+- RAHMAH: human impact, dignity, fairness, trust, service and accountability. It may carry a source-aware educational reference to Prophetic Legacy P-025 / callsign SEAL, but does not impersonate Prophet Muhammad ﷺ.
+- Other Packs require a defined mission, role IDs, dependencies, tools, gates, acceptance criteria and version.
 
-Every sub-agent receives:
-- task_id and parent_task_id
-- objective and expected deliverable
-- context references and source-of-truth links
-- exact scope and owned files/globs
-- dependency IDs
-- allowed tools and permissions
-- acceptance criteria
-- evidence required
-- deadline/heartbeat policy, if supported
-- reporting schema and escalation route
+## 3. Swarm policy
 
-## 4. Hybrid orchestration
+For tasks requiring the Batteries swarm, the project target is one MYLUFT coordinator plus at least ten actual primary sub-agent runs when the host genuinely supports them. Every worker gets a bounded work order, distinct deliverable, owner, dependencies, non-overlapping scope, tools, acceptance criteria and evidence requirements.
 
-1. Intake and coordinator assignment.
-2. Parallel project-context reconnaissance by disjoint areas.
-3. Sequential capability gate: inspect tools, permissions, host limits, and task tracker.
-4. Parallel research lanes where sources can be investigated independently.
-5. Sequential synthesis and dependency DAG creation.
-6. Parallel critic challenge and risk pre-mortem.
-7. Sequential contract/design freeze for shared interfaces.
-8. Parallel build waves only for independent tasks.
-9. Coordinator fan-in, integration, and conflict resolution.
-10. Parallel red-team, security, and independent verification.
-11. Scoped repair waves; repeat only for blocking findings or material changes.
-12. Sequential delivery and task completion.
+If runtime cannot spawn the required capacity, report SWARM_UNAVAILABLE with requested, spawned, available and missing counts. Never fake a roster or simulate workers. Degraded-mode work requires explicit human-owner authorization and disclosure of missing reviews. A builder cannot be the sole verifier of their work.
 
-## 5. DAG and team governance
+## 4. Recursive delegation
 
-- Every substantive task is represented in the canonical task system's dependency graph.
-- Tasks move through READY, CLAIMED, ACTIVE, BLOCKED, REVIEW, ACCEPTED, FAILED, or CANCELLED.
-- A task becomes READY only when dependencies are accepted.
-- Coordinator alone approves team expansion and recursive spawning.
-- Workers cannot spawn descendants or change team size without coordinator approval.
-- No two workers may write the same file or overlapping glob.
-- Shared contracts are frozen before dependent builders start.
-- Every workstream must produce a distinct deliverable; no duplicate agents created merely to inflate headcount.
+A parent agent may request child delegation; MYLUFT authorizes every child spawn.
 
-## 6. Critic and verifier protocol
+| Control | Default |
+|---|---|
+| Direct child slots per parent | Maximum 10 |
+| Child delegation levels | Maximum 2 below primary worker |
+| Spawn authority | MYLUFT approval at each spawn |
+| Global active runs | Verified host concurrency and approved budget |
+| Global total runs | Explicit per-mission budget |
+| Resource limits | Time, context, tool quotas and cost/tokens when measurable |
 
-- Critic challenges problem framing, conventional assumptions, prior art, solution design, and final implementation.
-- Verifier independently checks acceptance criteria and executes or inspects relevant evidence.
-- Critic findings are severity-ranked P0–P3.
-- P0 blocks delivery. P1 requires repair or explicit authorized disposition. P2/P3 may be deferred with rationale and owner.
-- Stop when acceptance criteria pass, P0 is zero, P1 has an approved disposition, and further iterations have no material expected value.
-- Never hide unresolved risks behind an aggregate score.
+Ten is a ceiling, not a target. Do not spawn ten children automatically. A request includes task IDs, objective, reason, context, scope, ownership, dependencies, allowed tools, acceptance criteria, evidence, remaining depth, budget and cancellation conditions. MYLUFT checks capability, permission, duplication, scope, dependency order, budget and safety.
 
-## 7. TaskOS / Observatory adapter
+## 5. DAG and execution
 
-If the workspace provides TaskOS and the Observatory skill, discover the installed version and supported commands first. The known workspace flow is:
+1. Intake and Subject Brief.
+2. Project-context reconnaissance.
+3. Capability and permission discovery.
+4. Relevant research lanes.
+5. Evidence synthesis, options and dependency DAG.
+6. Critic challenge and premortem.
+7. Contract/design freeze.
+8. Independent build waves.
+9. Coordinator integration.
+10. Red-team, security and independent verification.
+11. Angelic Gate checkpoints with evidence.
+12. Human approval where required.
+13. Authorized delivery and exact-SHA CI.
+14. Archive outcome and learning.
 
-```bash
-plan-taskos serve --daemon --if-not-running
-plan-taskos reindex
-plan-taskos status <plan-id>
-plan-taskos next <plan-id> --claim --agent <name> --session <id>
-plan-taskos swarm status
-plan-taskos doctor
-```
+Dependencies must be acyclic. Ready tasks have accepted prerequisites. No concurrent writes to the same files or mutable resources without explicit ownership control. MYLUFT owns orchestration, integration and final report.
 
-Use the canonical TaskOS protocol for heartbeat, verification, completion, and lease recovery. Do not invent command options. If Observatory is already healthy on its configured port, do not start a duplicate daemon. If TaskOS is unavailable, report the degraded state; high-risk work remains blocked and no fake claim/completion is permitted.
+## 6. Angelic Gate assurance
 
-## 8. Evidence and statistics
+ANGELIC GATE is a software checkpoint framework, not the ten angel records. AG-01 through AG-10 are in data/angelic-gate-registry.json and docs/12-ANGELIC-GATE-ASSURANCE.md. Every checkpoint records PASS, CONDITIONAL, FAIL, BLOCKED or justified NOT_APPLICABLE with evidence and owner. P0 blocks completion; P1 requires repair or authorized risk acceptance.
 
-Every task report includes actual agent count, planned/active/completed/blocked counts, parallel waves, dependency status, findings by severity, verification runs, token/cost data only when measurable, and measured/estimated/unknown labels.
+## 7. Critic and verifier
 
-The coordinator owns aggregate reporting. Workers report only their own evidence and cannot declare the entire project complete.
+Critic challenges problem framing, prior art, architecture, security, source integrity, cost, operability and the actual result. Verifier independently checks the integrated artifact. Findings use P0–P3 with evidence, owner and disposition. Resolve disagreement through sources, tests or minimal experiments—not status or majority vote.
+
+## 8. Task lifecycle and statistics
+
+States: INTAKE, CONTEXT, DISCOVERY, RESEARCH, DECISION, READY, EXECUTING, INTEGRATING, REVIEW, VERIFIED, APPROVAL, DELIVERY, LEARNED, BLOCKED, CANCELLED.
+
+Report role templates, requested runs, actual spawned runs, active/completed/failed/interrupted/cancelled, child requests and approvals separately. Report depth, resource use when measurable, gate results, evidence and unresolved risks.
+
+## 9. Runtime adapter policy
+
+Use the task tracker, agent host and coordination tools the actual workspace provides. TaskOS/Observatory may be used when installed, authorized and verified, but neither is a universal assumption. Discover CLI versions, schemas and permissions before execution. No prose file creates spawn permissions, tools, services or concurrency.
