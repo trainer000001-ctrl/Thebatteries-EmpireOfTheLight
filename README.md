@@ -1,21 +1,31 @@
 # THE SUBJECT
-### MOONWITNESS CREATIVE PRESENTS
-## WHEN THE MOON IS HIGH — WE SHARE MESSAGES
+## SEEK & DESTROY — PROTECTING WHAT SHOULD BE PROTECTED
 
-**SEEK & DESTROY · EMPIRE OF THE LIGHT · THE BATTERIES · MYLUFT · ROCKSOUL**
+### MOONWITNESS CREATIVE PRESENTS
+**WHEN THE MOON IS HIGH — WE SHARE MESSAGES**
+
+**ROCKSOUL · MYLUFT · EMPIRE OF THE LIGHT · MOONWITNESS · THE BATTERIES**
 
 THE SUBJECT is a portable, human-directed intelligence and collaboration system. ROCKSOUL owns the vision. EMPIRE OF THE LIGHT defines the mission and governance. MYLUFT orchestrates. MOONWITNESS observes, researches and preserves evidence. THE BATTERIES execute through 11 specialist teams and 99 functional role templates. Every work cycle serves a defined **SUBJECT IN FOCUS**.
 
 > RIOT IN THOUGHT. CHAOS IN EXPLORATION. AMANAH IN RESPONSIBILITY. IHSAN IN EXECUTION.
 
+## The central promise
+
+**SEEK & DESTROY is the disciplined method. PROTECTING WHAT SHOULD BE PROTECTED is the purpose and outcome.**
+
+Seek what matters and what threatens it. Expose root causes. Dismantle harmful mechanisms within authorized scope. Restore what has been damaged. Verify that protections work. Preserve accountability.
+
+“Destroy” targets defects, false assumptions, unsafe mechanisms, harmful processes, fraud, misinformation and unjustified exposure—not people or groups. Protection is not concealment or permission for retaliation, unauthorized surveillance, intrusion, coercion or unlawful censorship.
+
 ## Start here
 
-1. [AGENTS.md](AGENTS.md) — operating constitution and portable blueprint.
-2. [THE SUBJECT System Blueprint](docs/09-THE-SUBJECT-SYSTEM-BLUEPRINT.md).
-3. [The Batteries Packs & Delegation](docs/10-THE-BATTERIES-PACKS-AND-DELEGATION.md).
-4. [Four-Scripture Knowledge & Tools](docs/11-FOUR-SCRIPTURE-KNOWLEDGE-TOOLS.md).
-5. [Angelic Gate Assurance](docs/12-ANGELIC-GATE-ASSURANCE.md).
-6. [Empire Charter](docs/00-EMPIRE-CHARTER.md), [Orchestration](docs/02-ORCHESTRATION.md), [Knowledge Governance](docs/03-KNOWLEDGE-GOVERNANCE.md), [Architecture](docs/05-SYSTEM-ARCHITECTURE.md), [Domain Model](docs/06-DOMAIN-MODEL.md), [Decisions](docs/08-DECISIONS.md), and [Roadmap](docs/04-ROADMAP.md).
+1. [AGENTS.md](AGENTS.md) — portable system constitution and blueprint.
+2. [Protection Doctrine](docs/13-PROTECTION-DOCTRINE.md) — protected interests and mission cycle.
+3. [THE SUBJECT System Blueprint](docs/09-THE-SUBJECT-SYSTEM-BLUEPRINT.md).
+4. [The Batteries Packs & Delegation](docs/10-THE-BATTERIES-PACKS-AND-DELEGATION.md).
+5. [Four-Scripture Knowledge & Tools](docs/11-FOUR-SCRIPTURE-KNOWLEDGE-TOOLS.md).
+6. [Angelic Gate Assurance](docs/12-ANGELIC-GATE-ASSURANCE.md).
 
 ## Collaborative pillars
 
@@ -25,16 +35,14 @@ THE SUBJECT is a portable, human-directed intelligence and collaboration system.
 | EMPIRE OF THE LIGHT | Mission constitution, governance, AMANAH and IHSAN |
 | MYLUFT | One AI commander and chief orchestrator |
 | MOONWITNESS | Observation, research, source integrity, evidence and knowledge |
-| THE BATTERIES | 11 teams, 99 functional roles, Mission Packs and agent runs |
-| SUBJECT IN FOCUS | The real mission, need, project, question or outcome |
+| THE BATTERIES | 11 teams, 99 functional roles, Mission Packs and actual agent runs |
+| SUBJECT IN FOCUS | The actual mission, asset, person, question, project or outcome |
 
-**Creative identity:** MOONWITNESS CREATIVE PRESENTS — WHEN THE MOON IS HIGH, WE SHARE MESSAGES. Moonwitness Observatory is the operational research/knowledge function inside THE SUBJECT.
+## Protection cycle
 
-## Mission doctrine
+**IDENTIFY → AUTHORIZE → SEEK → EXPOSE → CONTAIN → DESTROY → RESTORE & BUILD → VERIFY → GUARD → LEARN**
 
-SEEK → EXPOSE → DESTROY → BUILD → VERIFY → DELIVER → LEARN.
-
-“Destroy” means dismantle flawed assumptions, false or unsupported claims, defects, harmful mechanisms, waste, and unjustified complexity—not people or groups.
+The protected interests include human safety and dignity; rights and fairness; privacy; truth and information integrity; knowledge and cultural/religious integrity; entrusted assets; system continuity; and community trust/common good. The scope and legitimacy of each interest must be explicit.
 
 ## Core registries
 
@@ -43,9 +51,9 @@ SEEK → EXPOSE → DESTROY → BUILD → VERIFY → DELIVER → LEARN.
 - `data/angelic-reference.json`: 10 commonly taught angel references with evidence qualifications and archive-only callsigns; none are agents.
 - `data/mission-pack-registry.json`: GREENMAN and RAHMAH pack templates.
 - `data/angelic-gate-registry.json`: 10 software assurance checkpoints, distinct from angelic references.
-- `data/scripture-register.json`: four-book priority and source guidance.
-- `data/scripture-tools-registry.json`: scripture provider catalogue and proposed adapter contracts.
-- `schemas/`: work-order, task and knowledge-source contracts.
+- `data/protection-principles.json`: protected-interest taxonomy and protection doctrine.
+- `schemas/protection-case.schema.json`: Protection Case data contract.
+- `data/scripture-register.json` and `data/scripture-tools-registry.json`: four-book source and tool guidance.
 
 ## Four-scripture knowledge boundary
 
@@ -55,7 +63,7 @@ The repository includes source catalogues, provider links, tool contracts and ri
 
 ## Current implementation status
 
-This repository is a system constitution and blueprint with machine-readable registries. Application runtime, actual agent-host integration, scripture API connections, database, and deployment remain implementation work and must not be reported as live until verified. The default architecture hypothesis is a modular monolith, pending evidence and an approved ADR.
+This repository is a system constitution and blueprint with machine-readable registries and schemas. Application runtime, actual agent-host integration, protection automation, monitoring, scripture API connections, database and deployment remain implementation work; do not report them as live until verified.
 
 ## Validate
 
@@ -63,4 +71,4 @@ This repository is a system constitution and blueprint with machine-readable reg
 python3 scripts/validate_blueprint.py
 ```
 
-The validator checks repository structure, registry counts, identifiers and local links. It does not prove live agent spawning, external provider availability, religious interpretation, or runtime behavior.
+The validator checks repository structure, registry counts, schema and local links. It does not prove live agent spawning, threat detection, provider availability, religious interpretation, or runtime behavior.
