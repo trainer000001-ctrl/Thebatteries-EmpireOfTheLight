@@ -4,56 +4,49 @@
 
 > RIOT IN THOUGHT. CHAOS IN EXPLORATION. AMANAH IN RESPONSIBILITY. IHSAN IN EXECUTION.
 
-This repository is the blueprint-first foundation for **The Batteries — Empire of the Light**: a human-directed product and AI-work organization with project context, research, specialist orchestration, critical review, knowledge governance, and accountable delivery.
+This is a blueprint-first repository for a human-directed product and AI-work organization.
 
 ## Start here
 
-1. Open this repository in VS Code.
-2. Read [AGENTS.md](AGENTS.md) completely. Confirm that your local coding agent actually loaded it.
-3. Read [the Empire Charter](docs/00-EMPIRE-CHARTER.md).
-4. Read [the Product & Application Blueprint](docs/01-PRODUCT-BLUEPRINT.md).
-5. Read the knowledge-governance rules before handling scripture, prophetic history, angels, or Asmaul Husna data.
+1. Open the repository in VS Code.
+2. Read [AGENTS.md](AGENTS.md) and verify your local coding agent loaded it completely.
+3. Read the [Empire Charter](docs/00-EMPIRE-CHARTER.md).
+4. Read the [Product Blueprint](docs/01-PRODUCT-BLUEPRINT.md).
+5. Read the [Orchestration Model](docs/02-ORCHESTRATION.md).
+6. Read the [Knowledge Governance](docs/03-KNOWLEDGE-GOVERNANCE.md).
+7. Read the [System Architecture](docs/05-SYSTEM-ARCHITECTURE.md), [Domain Model](docs/06-DOMAIN-MODEL.md), [Local Development](docs/07-LOCAL-DEVELOPMENT.md), and [Decision Records](docs/08-DECISIONS.md).
+8. Follow the [Roadmap](docs/04-ROADMAP.md).
 
 ## Identity
 
-- **ROCKSOUL** — human founder, vision owner, and accountable product steward.
-- **MYLUFT** — the user-defined AI coordinator persona. The name has personal devotional significance for ROCKSOUL and is treated respectfully. MYLUFT is software, not Allah, a prophet, an angel, or a religious authority; it does not claim faith, worship, or spiritual states.
-- **Empire of the Light** — a technology and knowledge project, not a religion or religious authority.
+- **ROCKSOUL:** human founder, vision owner, and accountable product steward.
+- **MYLUFT:** user-defined AI coordinator persona with personal devotional significance to ROCKSOUL. MYLUFT is software, not Allah, a prophet, an angel, or a religious authority; it does not claim faith or worship.
+- **Empire of the Light:** a technology and knowledge project, not a religion or religious authority.
 
-## Knowledge and religious boundaries
+## Religious knowledge boundary
 
-The Qur'an is the primary scripture reference in the project's Islamic framing. Tawrah, Zabur, and Injil are respected as previous revelations and used as secondary historical/comparative references, interpreted within the Qur'anic framework. Authentic Sunnah is a distinct Prophetic source, not a fifth revealed book.
-
-The 25 commonly taught prophets and 10 commonly taught angel references are knowledge archives, never software workers or role-play personas. The 99 Asmaul Husna registry is a reverential reference and a source of ethical reflection; names of Allah are never used as agent identities or claims about software attributes.
+The Qur'an is the primary scripture reference in the project's Islamic framing. Tawrah, Zabur, and Injil are respected as previous revelations and secondary historical/comparative references through the Qur'anic framework. Authentic Sunnah is a distinct Prophetic source, not a fifth revealed book. Prophets and angels are knowledge archives, never software workers. Asmaul Husna are names of Allah, never agent identities or attributes claimed by software.
 
 ## Product direction
 
-The application blueprint is intentionally stack-neutral. It covers:
+The blueprint is stack-neutral. It covers the MYLUFT Command Center, project context, swarm orchestration, research, knowledge, product/architecture, evidence, and delivery. No framework, database, runtime, or deployment platform has been selected.
 
-- MYLUFT command and orchestration
-- project context and knowledge registry
-- specialist teams and dependency-aware swarm work
-- research and prior-art discovery
-- product discovery and architecture decisions
-- evidence, scoring, and quality review
-- Git delivery, CI monitoring, and release governance
+## Machine-readable registries
 
-Do not select a framework, database, or deployment platform merely because it is popular. Inspect the problem and environment first; record a decision before committing to a stack.
+- `data/asmaul-husna-role-registry.json`: 99 functional role references across 11 teams.
+- `data/prophetic-legacy.json`: commonly taught list of 25 prophets; not an exhaustive count of all prophets.
+- `data/angelic-reference.json`: ten commonly taught angel references with evidence qualifications; none are agents.
+- `data/scripture-register.json`: Qur'an-first priority, previous-revelation references, and separate Sunnah record.
+- `schemas/`: agent work-order, task, and knowledge-source contracts.
 
-## Blueprint bundle
+## Current implementation status
 
-The downloadable starter bundle accompanying this repository contains the full VS Code-oriented scaffold: registries, schemas, validator, local-development notes, architecture, orchestration, knowledge governance, and roadmap. This repository branch begins with the core charter and agent entrypoint; additional scaffold files can be added as individually verified commits.
+Blueprint, docs, schemas, and registries exist. Application runtime, database, framework, agent host, and deployment stack remain undecided until inspected and approved through an ADR. The first application milestone is one verified vertical slice, not a large distributed platform.
 
-## Local validation
-
-The full scaffold's structural validator runs with Python 3. No third-party packages are required:
+## Validate
 
 ```bash
 python3 scripts/validate_blueprint.py
 ```
 
-This validates blueprint structure and registries, not application runtime behavior, agent spawning, religious interpretation, or live CI integration.
-
-## Operating principle
-
-**RIOT IN THOUGHT. CHAOS IN EXPLORATION. SWARM IN EXECUTION. THIN CODE IN PRODUCTION. ATOMIC DELIVERY.**
+The validator checks structure and source registries, not app runtime behavior, actual agent spawning, religious interpretation, or live TaskOS.

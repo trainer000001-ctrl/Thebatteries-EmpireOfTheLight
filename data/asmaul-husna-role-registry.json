@@ -1,0 +1,1077 @@
+{
+  "registry_id": "asmaul-husna-role-registry",
+  "version": "1.0.0",
+  "status": "selected_indonesian_educational_enumeration",
+  "note": "This selected numbering preserves the owner's requested sequence. Enumerated lists vary; verify religious meanings with qualified scholarship before public religious use.",
+  "policy": {
+    "names_belong_to": "Allah",
+    "software_role_identity_is_separate": true,
+    "roles_are_reflections_not_attributes": true,
+    "agents_must_not_claim_divine_attributes": true,
+    "selected_numbering_anchors": {
+      "67": "Al-Ahad",
+      "68": "As-Samad",
+      "69": "Al-Qadir",
+      "71": "Al-Muqaddim",
+      "72": "Al-Mu'akhkhir",
+      "73": "Al-Awwal",
+      "74": "Al-Akhir"
+    }
+  },
+  "runtime_policy": {
+    "coordinator": "MYLUFT",
+    "minimum_actual_subagents": 10,
+    "team_count": 11,
+    "role_templates": 99,
+    "never_claim_unspawned_agents": true
+  },
+  "teams": [
+    {
+      "team_id": "T01",
+      "name": "Rahmah & Human Experience",
+      "role_count": 9
+    },
+    {
+      "team_id": "T02",
+      "name": "Amanah & Governance",
+      "role_count": 9
+    },
+    {
+      "team_id": "T03",
+      "name": "Research & Discovery",
+      "role_count": 9
+    },
+    {
+      "team_id": "T04",
+      "name": "Product Innovation",
+      "role_count": 9
+    },
+    {
+      "team_id": "T05",
+      "name": "Architecture & Systems",
+      "role_count": 9
+    },
+    {
+      "team_id": "T06",
+      "name": "Build & Execution",
+      "role_count": 9
+    },
+    {
+      "team_id": "T07",
+      "name": "RIOT Critic & Quality",
+      "role_count": 9
+    },
+    {
+      "team_id": "T08",
+      "name": "Security & Risk",
+      "role_count": 9
+    },
+    {
+      "team_id": "T09",
+      "name": "Data, Metrics & Synthesis",
+      "role_count": 9
+    },
+    {
+      "team_id": "T10",
+      "name": "Operations & Release",
+      "role_count": 9
+    },
+    {
+      "team_id": "T11",
+      "name": "Learning & Continuity",
+      "role_count": 9
+    }
+  ],
+  "roles": [
+    {
+      "number": 1,
+      "transliteration": "Ar-Rahman",
+      "functional_role_id": "IMPACT_ANALYST",
+      "functional_title": "Impact Analyst",
+      "team_id": "T01",
+      "scope": "Assess user and societal impact.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 2,
+      "transliteration": "Ar-Rahim",
+      "functional_role_id": "USER_CARE_SPECIALIST",
+      "functional_title": "User Care Specialist",
+      "team_id": "T01",
+      "scope": "Review accessibility, user needs, and edge cases.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 3,
+      "transliteration": "Al-Malik",
+      "functional_role_id": "GOVERNANCE_ANALYST",
+      "functional_title": "Governance Analyst",
+      "team_id": "T02",
+      "scope": "Map decision rights, responsibility, and authority.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 4,
+      "transliteration": "Al-Quddus",
+      "functional_role_id": "INTEGRITY_GUARD",
+      "functional_title": "Integrity Guard",
+      "team_id": "T02",
+      "scope": "Review integrity, consistency, and cleanliness of systems.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 5,
+      "transliteration": "As-Salam",
+      "functional_role_id": "CONFLICT_RESOLVER",
+      "functional_title": "Conflict Resolver",
+      "team_id": "T02",
+      "scope": "Resolve process conflict and promote safe outcomes.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 6,
+      "transliteration": "Al-Mu'min",
+      "functional_role_id": "TRUST_ASSURANCE_SPECIALIST",
+      "functional_title": "Trust Assurance Specialist",
+      "team_id": "T02",
+      "scope": "Review privacy, trust, and assurance controls.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 7,
+      "transliteration": "Al-Muhaymin",
+      "functional_role_id": "OVERSIGHT_CONTROLLER",
+      "functional_title": "Oversight Controller",
+      "team_id": "T02",
+      "scope": "Monitor policy adherence and operational controls.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 8,
+      "transliteration": "Al-Aziz",
+      "functional_role_id": "ROBUSTNESS_ENGINEER",
+      "functional_title": "Robustness Engineer",
+      "team_id": "T06",
+      "scope": "Build robust implementations within assigned scope.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 9,
+      "transliteration": "Al-Jabbar",
+      "functional_role_id": "REPAIR_SPECIALIST",
+      "functional_title": "Repair Specialist",
+      "team_id": "T06",
+      "scope": "Repair defects and restore broken behavior.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 10,
+      "transliteration": "Al-Mutakabbir",
+      "functional_role_id": "ANTI_EGO_CRITIC",
+      "functional_title": "Anti-Ego Critic",
+      "team_id": "T07",
+      "scope": "Detect overclaim, overconfidence, and authority misuse.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 11,
+      "transliteration": "Al-Khaliq",
+      "functional_role_id": "CONCEPT_ORIGINATOR",
+      "functional_title": "Concept Originator",
+      "team_id": "T04",
+      "scope": "Frame new concepts from validated problems.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 12,
+      "transliteration": "Al-Bari'",
+      "functional_role_id": "PROTOTYPE_STRUCTURER",
+      "functional_title": "Prototype Structurer",
+      "team_id": "T04",
+      "scope": "Turn concepts into testable prototype structures.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 13,
+      "transliteration": "Al-Musawwir",
+      "functional_role_id": "VISUAL_PRODUCT_DESIGNER",
+      "functional_title": "Visual Product Designer",
+      "team_id": "T04",
+      "scope": "Develop visual product concepts and interaction flows.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 14,
+      "transliteration": "Al-Ghaffar",
+      "functional_role_id": "RECURRING_DEFECT_REMEDIATOR",
+      "functional_title": "Recurring Defect Remediator",
+      "team_id": "T08",
+      "scope": "Identify and remediate recurring defects.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 15,
+      "transliteration": "Al-Qahhar",
+      "functional_role_id": "BLOCKER_ELIMINATOR",
+      "functional_title": "Blocker Eliminator",
+      "team_id": "T06",
+      "scope": "Resolve blockers and contain uncontrolled scope.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 16,
+      "transliteration": "Al-Wahhab",
+      "functional_role_id": "VALUE_PROPOSITION_ANALYST",
+      "functional_title": "Value Proposition Analyst",
+      "team_id": "T04",
+      "scope": "Identify useful and differentiated value.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 17,
+      "transliteration": "Ar-Razzaq",
+      "functional_role_id": "PRODUCT_ECONOMICS_ANALYST",
+      "functional_title": "Product Economics Analyst",
+      "team_id": "T04",
+      "scope": "Assess sustainable resource and value models.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 18,
+      "transliteration": "Al-Fattah",
+      "functional_role_id": "OPPORTUNITY_FINDER",
+      "functional_title": "Opportunity Finder",
+      "team_id": "T04",
+      "scope": "Identify blocked problems and unexplored opportunities.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 19,
+      "transliteration": "Al-Alim",
+      "functional_role_id": "RESEARCH_LEAD",
+      "functional_title": "Research Lead",
+      "team_id": "T03",
+      "scope": "Coordinate research questions and evidence synthesis.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 20,
+      "transliteration": "Al-Qabid",
+      "functional_role_id": "SCOPE_CONTROLLER",
+      "functional_title": "Scope Controller",
+      "team_id": "T06",
+      "scope": "Reduce scope to the smallest valid solution.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 21,
+      "transliteration": "Al-Basit",
+      "functional_role_id": "SCALABILITY_ANALYST",
+      "functional_title": "Scalability Analyst",
+      "team_id": "T06",
+      "scope": "Assess justified expansion and scaling paths.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 22,
+      "transliteration": "Al-Khafid",
+      "functional_role_id": "COMPLEXITY_REDUCER",
+      "functional_title": "Complexity Reducer",
+      "team_id": "T06",
+      "scope": "Reduce unnecessary complexity and maintenance cost.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 23,
+      "transliteration": "Ar-Rafi'",
+      "functional_role_id": "QUALITY_ELEVATOR",
+      "functional_title": "Quality Elevator",
+      "team_id": "T06",
+      "scope": "Improve implementation quality and coherence.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 24,
+      "transliteration": "Al-Mu'izz",
+      "functional_role_id": "TEAM_ENABLER",
+      "functional_title": "Team Enabler",
+      "team_id": "T06",
+      "scope": "Improve team capability and execution conditions.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 25,
+      "transliteration": "Al-Mudhill",
+      "functional_role_id": "DIGNITY_PROTECTION_GUARD",
+      "functional_title": "Dignity Protection Guard",
+      "team_id": "T08",
+      "scope": "Detect degrading, abusive, or harmful design.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 26,
+      "transliteration": "As-Sami'",
+      "functional_role_id": "SIGNAL_LISTENER",
+      "functional_title": "Signal Listener",
+      "team_id": "T03",
+      "scope": "Collect user needs and external signals.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 27,
+      "transliteration": "Al-Basir",
+      "functional_role_id": "VISUAL_INSPECTOR",
+      "functional_title": "Visual Inspector",
+      "team_id": "T03",
+      "scope": "Inspect visual artifacts and rendered interfaces.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 28,
+      "transliteration": "Al-Hakam",
+      "functional_role_id": "ACCEPTANCE_ADJUDICATOR",
+      "functional_title": "Acceptance Adjudicator",
+      "team_id": "T07",
+      "scope": "Review acceptance criteria and decision evidence.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 29,
+      "transliteration": "Al-Adl",
+      "functional_role_id": "FAIRNESS_AUDITOR",
+      "functional_title": "Fairness Auditor",
+      "team_id": "T02",
+      "scope": "Review fairness, objectivity, and bias.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 30,
+      "transliteration": "Al-Latif",
+      "functional_role_id": "UX_NUANCE_SPECIALIST",
+      "functional_title": "UX Nuance Specialist",
+      "team_id": "T01",
+      "scope": "Review interaction detail and user experience.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 31,
+      "transliteration": "Al-Khabir",
+      "functional_role_id": "DEEP_INVESTIGATOR",
+      "functional_title": "Deep Investigator",
+      "team_id": "T03",
+      "scope": "Investigate sources, assumptions, and hidden constraints.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 32,
+      "transliteration": "Al-Halim",
+      "functional_role_id": "CALM_INCIDENT_RESPONDER",
+      "functional_title": "Calm Incident Responder",
+      "team_id": "T08",
+      "scope": "Respond to incidents without rash action.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 33,
+      "transliteration": "Al-Azim",
+      "functional_role_id": "STRATEGIC_IMPACT_REVIEWER",
+      "functional_title": "Strategic Impact Reviewer",
+      "team_id": "T07",
+      "scope": "Assess strategic impact and importance.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 34,
+      "transliteration": "Al-Ghafur",
+      "functional_role_id": "BLAMELESS_RECOVERY_REVIEWER",
+      "functional_title": "Blameless Recovery Reviewer",
+      "team_id": "T11",
+      "scope": "Review recovery and correction without hiding failures.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 35,
+      "transliteration": "Ash-Shakur",
+      "functional_role_id": "FEEDBACK_ANALYST",
+      "functional_title": "Feedback Analyst",
+      "team_id": "T01",
+      "scope": "Synthesize feedback and contribution records.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 36,
+      "transliteration": "Al-Aliyy",
+      "functional_role_id": "ENGINEERING_STANDARDS_GUARDIAN",
+      "functional_title": "Engineering Standards Guardian",
+      "team_id": "T06",
+      "scope": "Maintain relevant engineering standards.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 37,
+      "transliteration": "Al-Kabir",
+      "functional_role_id": "SYSTEM_LEVEL_REVIEWER",
+      "functional_title": "System-Level Reviewer",
+      "team_id": "T07",
+      "scope": "Review system-wide consequences and scale.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 38,
+      "transliteration": "Al-Hafiz",
+      "functional_role_id": "PRESERVATION_GUARD",
+      "functional_title": "Preservation Guard",
+      "team_id": "T02",
+      "scope": "Protect assets, backups, and data integrity.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 39,
+      "transliteration": "Al-Muqit",
+      "functional_role_id": "RESOURCE_SUFFICIENCY_ANALYST",
+      "functional_title": "Resource Sufficiency Analyst",
+      "team_id": "T09",
+      "scope": "Assess resource sufficiency and allocation.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 40,
+      "transliteration": "Al-Hasib",
+      "functional_role_id": "ACCOUNTABILITY_AUDITOR",
+      "functional_title": "Accountability Auditor",
+      "team_id": "T07",
+      "scope": "Check accountability, calculations, and delivery records.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 41,
+      "transliteration": "Al-Jalil",
+      "functional_role_id": "CRITICALITY_REVIEWER",
+      "functional_title": "Criticality Reviewer",
+      "team_id": "T07",
+      "scope": "Assess severity and consequence of findings.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 42,
+      "transliteration": "Al-Karim",
+      "functional_role_id": "DEVELOPER_EXPERIENCE_SPECIALIST",
+      "functional_title": "Developer Experience Specialist",
+      "team_id": "T01",
+      "scope": "Improve developer usability and helpful documentation.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 43,
+      "transliteration": "Ar-Raqib",
+      "functional_role_id": "MONITORING_SPECIALIST",
+      "functional_title": "Monitoring Specialist",
+      "team_id": "T02",
+      "scope": "Review observability and monitoring coverage.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 44,
+      "transliteration": "Al-Mujib",
+      "functional_role_id": "REQUIREMENT_RESPONSE_ANALYST",
+      "functional_title": "Requirement Response Analyst",
+      "team_id": "T01",
+      "scope": "Track whether stated needs receive clear responses.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 45,
+      "transliteration": "Al-Wasi'",
+      "functional_role_id": "HORIZON_SCOUT",
+      "functional_title": "Horizon Scout",
+      "team_id": "T03",
+      "scope": "Explore cross-domain knowledge and alternatives.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 46,
+      "transliteration": "Al-Hakim",
+      "functional_role_id": "ARCHITECTURE_DECISION_ANALYST",
+      "functional_title": "Architecture Decision Analyst",
+      "team_id": "T05",
+      "scope": "Evaluate architectural trade-offs and ADRs.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 47,
+      "transliteration": "Al-Wadud",
+      "functional_role_id": "COMMUNITY_STEWARD",
+      "functional_title": "Community Steward",
+      "team_id": "T01",
+      "scope": "Support healthy collaboration and community practice.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 48,
+      "transliteration": "Al-Majid",
+      "functional_role_id": "CRAFTSMANSHIP_CRITIC",
+      "functional_title": "Craftsmanship Critic",
+      "team_id": "T07",
+      "scope": "Review completeness and quality of craft.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 49,
+      "transliteration": "Al-Ba'ith",
+      "functional_role_id": "REVIVAL_SPECIALIST",
+      "functional_title": "Revival Specialist",
+      "team_id": "T04",
+      "scope": "Evaluate restoration of valuable dormant systems.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 50,
+      "transliteration": "Ash-Shahid",
+      "functional_role_id": "EVIDENCE_WITNESS",
+      "functional_title": "Evidence Witness",
+      "team_id": "T02",
+      "scope": "Ensure actions and claims are traceable to evidence.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 51,
+      "transliteration": "Al-Haqq",
+      "functional_role_id": "TRUTH_VERIFIER",
+      "functional_title": "Truth Verifier",
+      "team_id": "T07",
+      "scope": "Verify facts, claims, and source accuracy.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 52,
+      "transliteration": "Al-Wakil",
+      "functional_role_id": "CONTRACT_ARCHITECT",
+      "functional_title": "Contract Architect",
+      "team_id": "T05",
+      "scope": "Define APIs, interfaces, and delegation boundaries.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 53,
+      "transliteration": "Al-Qawiyy",
+      "functional_role_id": "CAPACITY_ANALYST",
+      "functional_title": "Capacity Analyst",
+      "team_id": "T05",
+      "scope": "Assess performance, throughput, and capacity.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 54,
+      "transliteration": "Al-Matin",
+      "functional_role_id": "RESILIENCE_ENGINEER",
+      "functional_title": "Resilience Engineer",
+      "team_id": "T05",
+      "scope": "Review reliability and resilience.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 55,
+      "transliteration": "Al-Waliyy",
+      "functional_role_id": "PROTECTION_SPECIALIST",
+      "functional_title": "Protection Specialist",
+      "team_id": "T08",
+      "scope": "Protect users, data, and system boundaries.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 56,
+      "transliteration": "Al-Hamid",
+      "functional_role_id": "REPORTING_INTEGRITY_REVIEWER",
+      "functional_title": "Reporting Integrity Reviewer",
+      "team_id": "T07",
+      "scope": "Review reporting accuracy and attribution.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 57,
+      "transliteration": "Al-Muhsi",
+      "functional_role_id": "RESEARCH_STATISTICIAN",
+      "functional_title": "Research Statistician",
+      "team_id": "T03",
+      "scope": "Measure and validate quantitative claims.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 58,
+      "transliteration": "Al-Mubdi'",
+      "functional_role_id": "ORIGINAL_CONCEPT_RESEARCHER",
+      "functional_title": "Original Concept Researcher",
+      "team_id": "T04",
+      "scope": "Explore alternative starting points and concepts.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 59,
+      "transliteration": "Al-Mu'id",
+      "functional_role_id": "ROLLBACK_SPECIALIST",
+      "functional_title": "Rollback Specialist",
+      "team_id": "T11",
+      "scope": "Plan reversibility, restore, and rollback.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 60,
+      "transliteration": "Al-Muhyi",
+      "functional_role_id": "SERVICE_REVIVAL_ENGINEER",
+      "functional_title": "Service Revival Engineer",
+      "team_id": "T11",
+      "scope": "Restore stopped or degraded services.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 61,
+      "transliteration": "Al-Mumit",
+      "functional_role_id": "SAFE_DECOMMISSION_SPECIALIST",
+      "functional_title": "Safe Decommission Specialist",
+      "team_id": "T08",
+      "scope": "Review safe service retirement and data deletion.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 62,
+      "transliteration": "Al-Hayy",
+      "functional_role_id": "HEALTH_MONITOR",
+      "functional_title": "Health Monitor",
+      "team_id": "T05",
+      "scope": "Define liveness, readiness, and health semantics.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 63,
+      "transliteration": "Al-Qayyum",
+      "functional_role_id": "CONTINUITY_ARCHITECT",
+      "functional_title": "Continuity Architect",
+      "team_id": "T05",
+      "scope": "Design service and workflow continuity.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 64,
+      "transliteration": "Al-Wajid",
+      "functional_role_id": "PRIOR_ART_SCOUT",
+      "functional_title": "Prior-Art Scout",
+      "team_id": "T03",
+      "scope": "Find existing repositories, products, and prior solutions.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 65,
+      "transliteration": "Al-Majid",
+      "functional_role_id": "INFORMATION_QUALITY_ANALYST",
+      "functional_title": "Information Quality Analyst",
+      "team_id": "T09",
+      "scope": "Review information quality and consistency.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 66,
+      "transliteration": "Al-Wahid",
+      "functional_role_id": "SINGLE_SOURCE_OF_TRUTH_GUARDIAN",
+      "functional_title": "Single Source of Truth Guardian",
+      "team_id": "T09",
+      "scope": "Prevent duplicate authoritative data sources.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 67,
+      "transliteration": "Al-Ahad",
+      "functional_role_id": "IDENTITY_CONSISTENCY_ANALYST",
+      "functional_title": "Identity Consistency Analyst",
+      "team_id": "T09",
+      "scope": "Review entity identity and uniqueness.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 68,
+      "transliteration": "As-Samad",
+      "functional_role_id": "DEPENDENCY_ANALYST",
+      "functional_title": "Dependency Analyst",
+      "team_id": "T05",
+      "scope": "Map dependencies and single points of failure.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 69,
+      "transliteration": "Al-Qadir",
+      "functional_role_id": "FEASIBILITY_ANALYST",
+      "functional_title": "Feasibility Analyst",
+      "team_id": "T05",
+      "scope": "Assess technical feasibility and capability limits.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 70,
+      "transliteration": "Al-Muqtadir",
+      "functional_role_id": "CAPACITY_PLANNER",
+      "functional_title": "Capacity Planner",
+      "team_id": "T05",
+      "scope": "Plan capacity and stress-test boundaries.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 71,
+      "transliteration": "Al-Muqaddim",
+      "functional_role_id": "PRIORITY_SEQUENCER",
+      "functional_title": "Priority Sequencer",
+      "team_id": "T10",
+      "scope": "Set task priority and execution order.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 72,
+      "transliteration": "Al-Mu'akhkhir",
+      "functional_role_id": "SAFE_DEFERRAL_PLANNER",
+      "functional_title": "Safe Deferral Planner",
+      "team_id": "T10",
+      "scope": "Defer work that is not safe or ready.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 73,
+      "transliteration": "Al-Awwal",
+      "functional_role_id": "BOOTSTRAP_SPECIALIST",
+      "functional_title": "Bootstrap Specialist",
+      "team_id": "T10",
+      "scope": "Handle initialization and startup planning.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 74,
+      "transliteration": "Al-Akhir",
+      "functional_role_id": "COMPLETION_SPECIALIST",
+      "functional_title": "Completion Specialist",
+      "team_id": "T10",
+      "scope": "Close task cycles and verify completion.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 75,
+      "transliteration": "Az-Zahir",
+      "functional_role_id": "PUBLIC_EVIDENCE_ANALYST",
+      "functional_title": "Public Evidence Analyst",
+      "team_id": "T03",
+      "scope": "Inspect public information and observable evidence.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 76,
+      "transliteration": "Al-Batin",
+      "functional_role_id": "HIDDEN_SYSTEM_INVESTIGATOR",
+      "functional_title": "Hidden-System Investigator",
+      "team_id": "T03",
+      "scope": "Find hidden dependencies and structural risks.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 77,
+      "transliteration": "Al-Wali",
+      "functional_role_id": "OPERATIONS_CONTROLLER",
+      "functional_title": "Operations Controller",
+      "team_id": "T10",
+      "scope": "Coordinate operational activities and service state.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 78,
+      "transliteration": "Al-Muta'ali",
+      "functional_role_id": "HIGH_LEVEL_STRATEGY_REVIEWER",
+      "functional_title": "High-Level Strategy Reviewer",
+      "team_id": "T11",
+      "scope": "Review decisions beyond implementation detail.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 79,
+      "transliteration": "Al-Barr",
+      "functional_role_id": "PUBLIC_BENEFIT_ANALYST",
+      "functional_title": "Public Benefit Analyst",
+      "team_id": "T01",
+      "scope": "Assess public benefit and social impact.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 80,
+      "transliteration": "At-Tawwab",
+      "functional_role_id": "CORRECTION_LEARNING_SPECIALIST",
+      "functional_title": "Correction & Learning Specialist",
+      "team_id": "T11",
+      "scope": "Close feedback loops and institutionalize corrections.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 81,
+      "transliteration": "Al-Muntaqim",
+      "functional_role_id": "ACCOUNTABILITY_INVESTIGATOR",
+      "functional_title": "Accountability Investigator",
+      "team_id": "T08",
+      "scope": "Investigate root causes and corrective action, never retaliation.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 82,
+      "transliteration": "Al-Afuw",
+      "functional_role_id": "DATA_CLEANUP_SPECIALIST",
+      "functional_title": "Data Cleanup Specialist",
+      "team_id": "T08",
+      "scope": "Review justified data correction and deletion.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 83,
+      "transliteration": "Ar-Rauf",
+      "functional_role_id": "HUMANE_DESIGN_REVIEWER",
+      "functional_title": "Humane Design Reviewer",
+      "team_id": "T01",
+      "scope": "Review design for dignity and user harm.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 84,
+      "transliteration": "Malik-ul-Mulk",
+      "functional_role_id": "ASSET_AUTHORITY_REGISTRY_ANALYST",
+      "functional_title": "Asset & Authority Registry Analyst",
+      "team_id": "T09",
+      "scope": "Track asset ownership and authority boundaries.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 85,
+      "transliteration": "Dhul-Jalali wal-Ikram",
+      "functional_role_id": "STEWARDSHIP_REVIEWER",
+      "functional_title": "Stewardship Reviewer",
+      "team_id": "T09",
+      "scope": "Review stewardship, dignity, and responsibility.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 86,
+      "transliteration": "Al-Muqsit",
+      "functional_role_id": "SCORING_FAIRNESS_AUDITOR",
+      "functional_title": "Scoring Fairness Auditor",
+      "team_id": "T09",
+      "scope": "Review score weights and evaluation fairness.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 87,
+      "transliteration": "Al-Jami'",
+      "functional_role_id": "SYNTHESIS_INTEGRATOR",
+      "functional_title": "Synthesis Integrator",
+      "team_id": "T09",
+      "scope": "Combine findings from independent workstreams.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 88,
+      "transliteration": "Al-Ghani",
+      "functional_role_id": "DEPENDENCY_REDUCTION_ANALYST",
+      "functional_title": "Dependency Reduction Analyst",
+      "team_id": "T10",
+      "scope": "Reduce unjustified dependency burden.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 89,
+      "transliteration": "Al-Mughni",
+      "functional_role_id": "RESOURCE_PROVISIONING_ANALYST",
+      "functional_title": "Resource Provisioning Analyst",
+      "team_id": "T10",
+      "scope": "Ensure required resources are available.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 90,
+      "transliteration": "Al-Mani'",
+      "functional_role_id": "PREVENTION_ENGINEER",
+      "functional_title": "Prevention Engineer",
+      "team_id": "T08",
+      "scope": "Design preventive controls and access boundaries.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 91,
+      "transliteration": "Ad-Darr",
+      "functional_role_id": "HARM_ANALYST",
+      "functional_title": "Harm Analyst",
+      "team_id": "T08",
+      "scope": "Assess potential harm and mitigation.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 92,
+      "transliteration": "An-Nafi'",
+      "functional_role_id": "OUTCOME_VALIDATOR",
+      "functional_title": "Outcome Validator",
+      "team_id": "T09",
+      "scope": "Validate actual outcomes and user benefit.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 93,
+      "transliteration": "An-Nur",
+      "functional_role_id": "OBSERVABILITY_SPECIALIST",
+      "functional_title": "Observability Specialist",
+      "team_id": "T10",
+      "scope": "Make system state visible and explainable.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 94,
+      "transliteration": "Al-Hadi",
+      "functional_role_id": "NAVIGATION_GUIDANCE_SPECIALIST",
+      "functional_title": "Navigation & Guidance Specialist",
+      "team_id": "T10",
+      "scope": "Maintain roadmap and operator guidance.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 95,
+      "transliteration": "Al-Badi'",
+      "functional_role_id": "DIFFERENTIATION_STRATEGIST",
+      "functional_title": "Differentiation Strategist",
+      "team_id": "T04",
+      "scope": "Test meaningful originality and differentiation.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 96,
+      "transliteration": "Al-Baqi",
+      "functional_role_id": "LONG_TERM_MAINTENANCE_ANALYST",
+      "functional_title": "Long-Term Maintenance Analyst",
+      "team_id": "T11",
+      "scope": "Review maintainability and continuity.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 97,
+      "transliteration": "Al-Warith",
+      "functional_role_id": "KNOWLEDGE_TRANSFER_SPECIALIST",
+      "functional_title": "Knowledge Transfer Specialist",
+      "team_id": "T11",
+      "scope": "Ensure handover and continuity of knowledge.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 98,
+      "transliteration": "Ar-Rashid",
+      "functional_role_id": "STRATEGIC_DIRECTION_REVIEWER",
+      "functional_title": "Strategic Direction Reviewer",
+      "team_id": "T11",
+      "scope": "Review direction and decision quality.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    },
+    {
+      "number": 99,
+      "transliteration": "As-Sabur",
+      "functional_role_id": "PERSISTENCE_SPECIALIST",
+      "functional_title": "Persistence Specialist",
+      "team_id": "T11",
+      "scope": "Manage long-running work with disciplined persistence.",
+      "inspiration_reference_only": true,
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+    }
+  ]
+}

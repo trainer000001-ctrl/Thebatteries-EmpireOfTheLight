@@ -1,0 +1,11 @@
+{
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "editor.rulers": [
+    100
+  ],
+  "search.exclude": {
+    "**/.git": true,
+    "**/node_modules": true
+  }
+}
