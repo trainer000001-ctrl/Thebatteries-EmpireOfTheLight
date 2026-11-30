@@ -38,3 +38,39 @@
 - **Status:** Accepted for Islamic framing.
 - **Decision:** Al-Qur'an is the primary scripture reference. Tawrah, Zabur, and Injil are previous-revelation references approached respectfully and comparatively through the Qur'anic framework. Authentic Sunnah is a separate Prophetic source, not a fifth revealed book.
 - **Consequence:** Records preserve source type, exact locator, authenticity/review status, and interpretive disagreements.
+
+## ADR-0007 — THE SUBJECT is the complete system identity
+
+- **Status:** Accepted for system blueprint.
+- **Decision:** THE SUBJECT is the complete system; SUBJECT IN FOCUS is the individual mission target. ROCKSOUL, EMPIRE OF THE LIGHT, MYLUFT, MOONWITNESS and THE BATTERIES are collaborative pillars.
+- **Reason:** Keep system identity, governance, orchestration, knowledge and work target distinct.
+
+## ADR-0008 — Mission Packs and bounded recursive delegation
+
+- **Status:** Accepted as blueprint policy.
+- **Decision:** MYLUFT selects versioned Mission Packs such as GREENMAN and RAHMAH. A parent may request up to ten direct child slots; MYLUFT authorizes every spawn. Default child delegation depth is two levels below a primary worker, subject to global host and owner-approved budgets.
+- **Boundary:** Per-parent maximum is a ceiling, not a spawn quota. Actual Agent Runs require host evidence.
+
+## ADR-0009 — Archive callsigns are non-canonical index labels
+
+- **Status:** Accepted as archive convention.
+- **Decision:** The 25 Prophetic Legacy and 10 Angelic Duty records may carry internal callsigns for navigation only.
+- **Boundary:** Callsigns do not replace religious names, define attributes, or become AI identities. No prophet or angel is spawnable or impersonated.
+
+## ADR-0010 — ANGELIC GATE is a software assurance framework
+
+- **Status:** Accepted as blueprint policy.
+- **Decision:** Ten AG checkpoints evaluate source integrity, truth, authority, fairness, human impact, privacy, misuse, security, recovery and release accountability.
+- **Boundary:** The checkpoint system is distinct from the ten-record Angelic Duty archive and does not simulate angels.
+
+## ADR-0011 — Four-scripture gateway is source-aware and rights-aware
+
+- **Status:** Accepted as blueprint policy.
+- **Decision:** Qur'an is primary in the system's Islamic framing; Tawrah, Zabur and Injil are previous-revelation references studied through distinctly labelled textual witnesses. Sunnah is separate from the four books.
+- **Boundary:** Modern Torah/Pentateuch, Psalms/Tehillim and canonical Gospel editions are not asserted to be exact original revelations. Text is retrieved from providers only with edition and rights metadata. No full corpus is copied by default.
+
+## ADR-0012 — Scripture provider adapters are planned, not yet connected
+
+- **Status:** Accepted as implementation truth.
+- **Decision:** Catalog Quran Foundation, Tanzil, Sefaria and eBible/World English Bible guidance with proposed adapter contracts.
+- **Consequence:** Provider access, credentials, quotas, exact terms and runtime behavior must be verified during implementation. Do not claim a live connector exists.
