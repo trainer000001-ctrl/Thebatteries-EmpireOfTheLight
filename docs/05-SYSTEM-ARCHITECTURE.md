@@ -33,7 +33,7 @@ This is a logical module map, not a microservice mandate.
 | Context | Owns | Must not own |
 |---|---|---|
 | Subject Core | Subject, brief, lifecycle, outcome | Agent-provider secrets |
-| Human Governance | owner, approvals, permissions, audit | Agent runtime state |
+| Human Governance | owner, approvals, permissions, audit | Agent runtime state |\n| Protection & Resilience | protected interests, Protection Cases, threat models, controls, recovery and verification | Unlimited action authority or automated claims of zero risk |
 | MYLUFT Orchestration | Pack selection, DAG, work orders, delegation | Unverified runtime capabilities |
 | Batteries Registry | teams, role templates, packs, Agent Run ledger | Divine or religious authority |
 | Agent Runtime Adapter | host capability, spawn/message/wait/status | Global mission policy |
@@ -49,7 +49,7 @@ This is a logical module map, not a microservice mandate.
 
 ## 4. Runtime flow
 
-Subject intake → context brief → capability and permission discovery → governance preflight → Pack selection → task DAG/work orders → parallel independent waves → delegated child tasks if approved → integration → critic/security/verifier → Angelic Gate evaluations → human approval where required → authorized delivery → source/decision archive.
+Subject intake → context brief → capability and permission discovery → Protection Preflight (when material) → governance preflight → Pack selection → task DAG/work orders → parallel independent waves → delegated child tasks if approved → integration → critic/security/verifier → Angelic Gate evaluations → human approval where required → authorized delivery → source/decision archive.
 
 ## 5. Adapter boundaries
 
@@ -82,3 +82,10 @@ Separate human-owner authority from agent runtime permissions. Role labels do no
 ## 8. Architecture decision gate
 
 Before choosing stack, answer: local-first or hosted; first-class agent host; real concurrent tasks/agent runs; data sensitivity/encryption; validated first workflow; integration needs; scripture content rights; recovery and deployment constraints. Do not introduce microservices, queues, event buses, vector databases or orchestration frameworks without evidence.
+
+
+## 9. Protection & Resilience context
+
+The Protection context stores protected-interest references, owner/steward, authority basis, consent status, scope and exclusions, threat model, evidence references, planned controls, prohibited side effects, verification/recovery plan, approval record and residual risks. It is the policy boundary inherited by Mission Packs and child work orders.
+
+Controls should be least-harmful, proportionate and reversible where practical. The architecture must separate passive observation, authorized testing, containment, remediation and production mutation. It must not enable unauthorized surveillance, intrusion, retaliation, coercion, evidence destruction or concealment of misconduct. Keep monitoring and security adapters disabled until explicit scope, permission and credentials are verified.
