@@ -1,0 +1,2 @@
+# Blueprint schema validation dependency
+jsonschema==4.23.0
