@@ -72,4 +72,4 @@ This repository is a system constitution and blueprint with machine-readable reg
 python3 scripts/validate_blueprint.py
 ```
 
-The validator checks repository structure, registry counts, schema and local links. It does not prove live agent spawning, threat detection, provider availability, religious interpretation, or runtime behavior.
+The validator checks repository structure, registry counts, schema and local links, and verifies that AGENTS-PORTABLE.md remains self-contained and synchronized with the canonical role and archive registries. It does not prove live agent spawning, threat detection, provider availability, religious interpretation, or runtime behavior.

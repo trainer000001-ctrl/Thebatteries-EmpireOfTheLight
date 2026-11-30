@@ -296,7 +296,7 @@ This is a commonly taught reference set in some Indonesian Islamic educational c
 01 Jibril — AURORA  
 02 Mikail — VEGA  
 03 Israfil — ORION  
-04 Malak al-Mawt (popularly called Izrail) — LYRA  
+04 Malak al-Mawt (popularly Izrail) — LYRA  
 05 Munkar — SIRIUS  
 06 Nakir — POLARIS  
 07 Raqib — CYGNUS  
