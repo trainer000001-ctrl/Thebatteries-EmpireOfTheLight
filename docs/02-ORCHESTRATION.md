@@ -76,3 +76,12 @@ Report role templates, requested runs, actual spawned runs, active/completed/fai
 ## 9. Runtime adapter policy
 
 Use the task tracker, agent host and coordination tools the actual workspace provides. TaskOS/Observatory may be used when installed, authorized and verified, but neither is a universal assumption. Discover CLI versions, schemas and permissions before execution. No prose file creates spawn permissions, tools, services or concurrency.
+
+
+## 10. Protection Preflight — Protecting What Should Be Protected
+
+Before selecting a Mission Pack for material safety, security, privacy, incident, data, access, production or asset-protection work, MYLUFT creates or updates a Protection Case. Identify the legitimate protected interests, accountable owner/steward, authority/consent/jurisdiction, scope/exclusions, evidence-backed threat model, least-harmful controls, unacceptable side effects, verification plan, recovery path and required human approvals.
+
+The Pack and every child work order inherit the same protected-interest references, allowed scope, prohibited actions and permission limits. A child receives no more authority than its parent has. MYLUFT authorizes each child spawn and checks that the requested action is necessary, proportionate and within the Protection Case.
+
+If authority, consent, ownership, jurisdiction or scope is unclear, pause and escalate. Use passive review, synthetic data or an isolated test environment rather than probing third-party systems. Protection does not authorize retaliation, intrusion, surveillance, coercion, censorship or concealment of misconduct. See `docs/13-PROTECTION-DOCTRINE.md` and `data/protection-principles.json`.
