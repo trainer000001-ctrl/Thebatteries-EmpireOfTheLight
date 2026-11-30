@@ -38,7 +38,8 @@ REQUIRED = [
     "data/mission-pack-registry.json", "data/angelic-gate-registry.json",
     "data/scripture-tools-registry.json",
     "schemas/agent-work-order.schema.json", "schemas/task.schema.json",
-    "schemas/knowledge-source.schema.json",
+    "schemas/knowledge-source.schema.json", "schemas/subject-brief.schema.json",
+    "schemas/mission-pack.schema.json", "schemas/gate-evaluation.schema.json",
 ]
 
 for rel in REQUIRED:
