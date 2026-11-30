@@ -58,6 +58,10 @@ Independent adversarial review, P0-P3 findings, acceptance criteria, verificatio
 ### 3.12 Delivery & Learning
 Atomic commits, authorized push, exact-SHA CI, release gates, audit trail, handoff, source provenance and institutional learning.
 
+### 3.13 Protection & Resilience
+
+Protection Case intake; protected-interest register; authority/consent/scope checks; threat model and evidence; proportional containment; authorized removal of harmful mechanisms; restoration; security/privacy/human-impact verification; residual-risk register; review and recovery. This module protects legitimate interests and does not conceal misconduct or authorize retaliation, intrusion, coercion or unauthorized surveillance.
+
 ## 4. Primary user journeys
 
 1. **Investigate:** intake → context → capability discovery → relevant research → evidence-based answer.
