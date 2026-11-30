@@ -1,0 +1,208 @@
+{
+  "registry_id": "mission-pack-registry",
+  "version": "1.0.0",
+  "status": "blueprint_templates_not_live_agent_runs",
+  "policy": {
+    "pack_is_configuration_not_agent": true,
+    "role_template_is_not_agent_run": true,
+    "actual_agent_run_requires_host_spawn_evidence": true,
+    "myluft_is_coordinator_outside_worker_count": true,
+    "minimum_primary_actual_subagents": 10,
+    "child_agents_per_parent_max": 10,
+    "default_max_delegation_child_levels": 2,
+    "global_concurrency": "Must be set from verified host capacity and owner-approved budget; never infer or invent.",
+    "child_spawn_authority": "Parent submits a bounded delegation request; MYLUFT authorizes, rejects, or narrows it.",
+    "resource_governance": "Apply global active-run, total-run, token, time, and cost budgets when runtime exposes them. Per-parent child cap is not permission for unbounded aggregate spawning.",
+    "fail_closed": "If required real agent capacity is unavailable, report SWARM_UNAVAILABLE or obtain explicit owner-approved degraded-mode authorization. Never simulate spawned workers."
+  },
+  "packs": [
+    {
+      "pack_id": "GREENMAN",
+      "codename": "GREENMAN",
+      "title": "General Discovery & Engineering Pack",
+      "pack_type": "general_purpose",
+      "mission_profile": "Investigate a subject, research prior art, test feasibility, define contracts, build or repair within scope, challenge claims, and verify evidence.",
+      "coordinator": "MYLUFT",
+      "minimum_primary_workers": 10,
+      "members": [
+        {
+          "role_number": 1,
+          "role_id": "IMPACT_ANALYST",
+          "functional_title": "Impact Analyst",
+          "team_id": "T01",
+          "assignment": "Assess intended user and societal impact."
+        },
+        {
+          "role_number": 19,
+          "role_id": "RESEARCH_LEAD",
+          "functional_title": "Research Lead",
+          "team_id": "T03",
+          "assignment": "Lead research questions and evidence synthesis."
+        },
+        {
+          "role_number": 26,
+          "role_id": "SIGNAL_LISTENER",
+          "functional_title": "Signal Listener",
+          "team_id": "T03",
+          "assignment": "Collect user, system, and external signals."
+        },
+        {
+          "role_number": 31,
+          "role_id": "DEEP_INVESTIGATOR",
+          "functional_title": "Deep Investigator",
+          "team_id": "T03",
+          "assignment": "Investigate root causes and hidden constraints."
+        },
+        {
+          "role_number": 64,
+          "role_id": "PRIOR_ART_SCOUT",
+          "functional_title": "Prior-Art Scout",
+          "team_id": "T03",
+          "assignment": "Find prior art and existing solutions."
+        },
+        {
+          "role_number": 69,
+          "role_id": "FEASIBILITY_ANALYST",
+          "functional_title": "Feasibility Analyst",
+          "team_id": "T05",
+          "assignment": "Assess technical feasibility and capability limits."
+        },
+        {
+          "role_number": 52,
+          "role_id": "CONTRACT_ARCHITECT",
+          "functional_title": "Contract Architect",
+          "team_id": "T05",
+          "assignment": "Define interfaces, contracts, and delegation boundaries."
+        },
+        {
+          "role_number": 8,
+          "role_id": "ROBUSTNESS_ENGINEER",
+          "functional_title": "Robustness Engineer",
+          "team_id": "T06",
+          "assignment": "Build or repair robust implementations within scope."
+        },
+        {
+          "role_number": 10,
+          "role_id": "ANTI_EGO_CRITIC",
+          "functional_title": "Anti-Ego Critic",
+          "team_id": "T07",
+          "assignment": "Challenge overclaim, weak assumptions, and design flaws."
+        },
+        {
+          "role_number": 51,
+          "role_id": "TRUTH_VERIFIER",
+          "functional_title": "Truth Verifier",
+          "team_id": "T07",
+          "assignment": "Verify claims, references, and final evidence."
+        }
+      ],
+      "gates": [
+        "AG-01",
+        "AG-02",
+        "AG-03",
+        "AG-07",
+        "AG-08",
+        "AG-10"
+      ],
+      "notes": "MYLUFT may add relevant Security/Privacy, Data, UX, or Operations roles based on risk and task scope. Pack membership is a starting roster, not proof that host spawning occurred."
+    },
+    {
+      "pack_id": "RAHMAH",
+      "codename": "RAHMAH",
+      "title": "Human Impact & Trust Pack",
+      "pack_type": "human_impact_and_governance",
+      "archive_reference": {
+        "archive_id": "prophetic-legacy",
+        "record_order": 25,
+        "callsign": "SEAL",
+        "canonical_name": "Muhammad ﷺ",
+        "use": "Source-aware educational reflection only; not impersonation and not an agent identity."
+      },
+      "mission_profile": "Review a product or decision for user dignity, fairness, honesty, public benefit, and responsible service. Ethical lessons must be grounded in accurately cited sources.",
+      "coordinator": "MYLUFT",
+      "minimum_primary_workers": 10,
+      "members": [
+        {
+          "role_number": 2,
+          "role_id": "USER_CARE_SPECIALIST",
+          "functional_title": "User Care Specialist",
+          "team_id": "T01",
+          "assignment": "Review user needs, accessibility, and edge cases."
+        },
+        {
+          "role_number": 29,
+          "role_id": "FAIRNESS_AUDITOR",
+          "functional_title": "Fairness Auditor",
+          "team_id": "T02",
+          "assignment": "Audit fairness, objectivity, and bias."
+        },
+        {
+          "role_number": 51,
+          "role_id": "TRUTH_VERIFIER",
+          "functional_title": "Truth Verifier",
+          "team_id": "T07",
+          "assignment": "Verify source claims and evidence."
+        },
+        {
+          "role_number": 47,
+          "role_id": "COMMUNITY_STEWARD",
+          "functional_title": "Community Steward",
+          "team_id": "T01",
+          "assignment": "Review collaboration and community consequences."
+        },
+        {
+          "role_number": 25,
+          "role_id": "DIGNITY_PROTECTION_GUARD",
+          "functional_title": "Dignity Protection Guard",
+          "team_id": "T08",
+          "assignment": "Protect human dignity and detect degrading design."
+        },
+        {
+          "role_number": 40,
+          "role_id": "ACCOUNTABILITY_AUDITOR",
+          "functional_title": "Accountability Auditor",
+          "team_id": "T07",
+          "assignment": "Audit accountability and delivery records."
+        },
+        {
+          "role_number": 83,
+          "role_id": "HUMANE_DESIGN_REVIEWER",
+          "functional_title": "Humane Design Reviewer",
+          "team_id": "T01",
+          "assignment": "Review humane design and user harm."
+        },
+        {
+          "role_number": 1,
+          "role_id": "IMPACT_ANALYST",
+          "functional_title": "Impact Analyst",
+          "team_id": "T01",
+          "assignment": "Assess human and public impact."
+        },
+        {
+          "role_number": 56,
+          "role_id": "REPORTING_INTEGRITY_REVIEWER",
+          "functional_title": "Reporting Integrity Reviewer",
+          "team_id": "T07",
+          "assignment": "Review reporting accuracy and attribution."
+        },
+        {
+          "role_number": 98,
+          "role_id": "STRATEGIC_DIRECTION_REVIEWER",
+          "functional_title": "Strategic Direction Reviewer",
+          "team_id": "T11",
+          "assignment": "Review strategic direction and consistency."
+        }
+      ],
+      "gates": [
+        "AG-01",
+        "AG-02",
+        "AG-03",
+        "AG-04",
+        "AG-05",
+        "AG-06",
+        "AG-10"
+      ],
+      "notes": "This pack references educational lessons with source citations; it does not act as or impersonate Prophet Muhammad ﷺ. Archive callsign SEAL is an internal index label only."
+    }
+  ]
+}
