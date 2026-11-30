@@ -40,7 +40,7 @@ REQUIRED = [
     "schemas/agent-work-order.schema.json", "schemas/task.schema.json",
     "schemas/knowledge-source.schema.json", "schemas/subject-brief.schema.json",
     "schemas/mission-pack.schema.json", "schemas/gate-evaluation.schema.json", "schemas/protection-case.schema.json",
-    "schemas/protection-case.schema.json", "data/protection-principles.json",
+    "data/protection-principles.json",
     "docs/13-PROTECTION-DOCTRINE.md",
 ]
 
