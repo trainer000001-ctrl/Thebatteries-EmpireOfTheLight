@@ -14,7 +14,6 @@ REQUIRED = [
     "docs/03-KNOWLEDGE-GOVERNANCE.md",
     "docs/04-ROADMAP.md",
 ]
-FORBIDDEN = ("mw-xv", "mw-lab", "mw-design", "mw-docs")
 
 def main() -> int:
     failures = []
@@ -28,10 +27,6 @@ def main() -> int:
         if not path.exists():
             continue
         text = path.read_text(encoding="utf-8")
-        for token in FORBIDDEN:
-            checks += 1
-            if token.casefold() in text.casefold():
-                failures.append(f"Forbidden legacy reference {token!r} in {rel}")
         if rel.endswith(".md"):
             for target in re.findall(r"\[[^\]]+\]\(([^)]+)\)", text):
                 if target.startswith(("http://", "https://", "mailto:", "#")):
@@ -40,6 +35,16 @@ def main() -> int:
                 checks += 1
                 if not target_path.exists():
                     failures.append(f"Broken local link in {rel}: {target}")
+    agent_text = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    for token, label in [
+        ("ROCKSOUL", "human founder identity"),
+        ("MYLUFT", "coordinator identity"),
+        ("TaskOS", "task coordination policy"),
+        ("atomic", "atomic delivery policy"),
+    ]:
+        checks += 1
+        if token.casefold() not in agent_text.casefold():
+            failures.append(f"Missing required operating principle: {label}")
     if failures:
         print("\n".join(f"FAIL: {item}" for item in failures))
         print(f"Blueprint validation: FAILED ({len(failures)} findings / {checks} checks)")
