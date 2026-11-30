@@ -55,3 +55,10 @@ ROCKSOUL is human founder and vision owner. MYLUFT is software coordinator with 
 - The Batteries is an ordinary software role catalogue.
 - ANGELIC GATE is a ten-checkpoint software assurance framework, not angels or simulated angelic duties.
 - Mission Pack labels and archive callsigns are metadata, not permissions or spiritual identities.
+
+
+## 10. Protecting knowledge integrity
+
+Knowledge is a protected interest, but protection means fidelity and accountable stewardship—not censorship or concealment. Preserve original wording, exact locator, edition, translator/editor, source URL, license, retrieval date, review status, uncertainty and interpretation boundaries. Protect scripture and scholarly records from silent alteration, fabricated quotations, missing context, unlicensed redistribution and loss of provenance.
+
+Do not destroy or suppress legitimate critique, historical disagreement, scholarly review, whistleblowing or evidence of wrongdoing. Corrections should be versioned and traceable; restricted content should be handled according to lawful rights, privacy and licensing conditions. See `docs/13-PROTECTION-DOCTRINE.md`.
