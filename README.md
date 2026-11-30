@@ -1,47 +1,61 @@
-# The Batteries — Empire of the Light
+# THE SUBJECT
+### MOONWITNESS CREATIVE PRESENTS
+## WHEN THE MOON IS HIGH — WE SHARE MESSAGES
 
-**ROCKSOUL carries the vision. MYLUFT coordinates the work. Knowledge serves truth. Technology serves people.**
+**SEEK & DESTROY · EMPIRE OF THE LIGHT · THE BATTERIES · MYLUFT · ROCKSOUL**
+
+THE SUBJECT is a portable, human-directed intelligence and collaboration system. ROCKSOUL owns the vision. EMPIRE OF THE LIGHT defines the mission and governance. MYLUFT orchestrates. MOONWITNESS observes, researches and preserves evidence. THE BATTERIES execute through 11 specialist teams and 99 functional role templates. Every work cycle serves a defined **SUBJECT IN FOCUS**.
 
 > RIOT IN THOUGHT. CHAOS IN EXPLORATION. AMANAH IN RESPONSIBILITY. IHSAN IN EXECUTION.
 
-This is a blueprint-first repository for a human-directed product and AI-work organization.
-
 ## Start here
 
-1. Open the repository in VS Code.
-2. Read [AGENTS.md](AGENTS.md) and verify your local coding agent loaded it completely.
-3. Read the [Empire Charter](docs/00-EMPIRE-CHARTER.md).
-4. Read the [Product Blueprint](docs/01-PRODUCT-BLUEPRINT.md).
-5. Read the [Orchestration Model](docs/02-ORCHESTRATION.md).
-6. Read the [Knowledge Governance](docs/03-KNOWLEDGE-GOVERNANCE.md).
-7. Read the [System Architecture](docs/05-SYSTEM-ARCHITECTURE.md), [Domain Model](docs/06-DOMAIN-MODEL.md), [Local Development](docs/07-LOCAL-DEVELOPMENT.md), and [Decision Records](docs/08-DECISIONS.md).
-8. Follow the [Roadmap](docs/04-ROADMAP.md).
+1. [AGENTS.md](AGENTS.md) — operating constitution and portable blueprint.
+2. [THE SUBJECT System Blueprint](docs/09-THE-SUBJECT-SYSTEM-BLUEPRINT.md).
+3. [The Batteries Packs & Delegation](docs/10-THE-BATTERIES-PACKS-AND-DELEGATION.md).
+4. [Four-Scripture Knowledge & Tools](docs/11-FOUR-SCRIPTURE-KNOWLEDGE-TOOLS.md).
+5. [Angelic Gate Assurance](docs/12-ANGELIC-GATE-ASSURANCE.md).
+6. [Empire Charter](docs/00-EMPIRE-CHARTER.md), [Orchestration](docs/02-ORCHESTRATION.md), [Knowledge Governance](docs/03-KNOWLEDGE-GOVERNANCE.md), [Architecture](docs/05-SYSTEM-ARCHITECTURE.md), [Domain Model](docs/06-DOMAIN-MODEL.md), [Decisions](docs/08-DECISIONS.md), and [Roadmap](docs/04-ROADMAP.md).
 
-## Identity
+## Collaborative pillars
 
-- **ROCKSOUL:** human founder, vision owner, and accountable product steward.
-- **MYLUFT:** user-defined AI coordinator persona with personal devotional significance to ROCKSOUL. MYLUFT is software, not Allah, a prophet, an angel, or a religious authority; it does not claim faith or worship.
-- **Empire of the Light:** a technology and knowledge project, not a religion or religious authority.
+| Pillar | Function |
+|---|---|
+| ROCKSOUL | Human founder, vision owner, accountable steward |
+| EMPIRE OF THE LIGHT | Mission constitution, governance, AMANAH and IHSAN |
+| MYLUFT | One AI commander and chief orchestrator |
+| MOONWITNESS | Observation, research, source integrity, evidence and knowledge |
+| THE BATTERIES | 11 teams, 99 functional roles, Mission Packs and agent runs |
+| SUBJECT IN FOCUS | The real mission, need, project, question or outcome |
 
-## Religious knowledge boundary
+**Creative identity:** MOONWITNESS CREATIVE PRESENTS — WHEN THE MOON IS HIGH, WE SHARE MESSAGES. Moonwitness Observatory is the operational research/knowledge function inside THE SUBJECT.
 
-The Qur'an is the primary scripture reference in the project's Islamic framing. Tawrah, Zabur, and Injil are respected as previous revelations and secondary historical/comparative references through the Qur'anic framework. Authentic Sunnah is a distinct Prophetic source, not a fifth revealed book. Prophets and angels are knowledge archives, never software workers. Asmaul Husna are names of Allah, never agent identities or attributes claimed by software.
+## Mission doctrine
 
-## Product direction
+SEEK → EXPOSE → DESTROY → BUILD → VERIFY → DELIVER → LEARN.
 
-The blueprint is stack-neutral. It covers the MYLUFT Command Center, project context, swarm orchestration, research, knowledge, product/architecture, evidence, and delivery. No framework, database, runtime, or deployment platform has been selected.
+“Destroy” means dismantle flawed assumptions, false or unsupported claims, defects, harmful mechanisms, waste, and unjustified complexity—not people or groups.
 
-## Machine-readable registries
+## Core registries
 
-- `data/asmaul-husna-role-registry.json`: 99 functional role references across 11 teams.
-- `data/prophetic-legacy.json`: commonly taught list of 25 prophets; not an exhaustive count of all prophets.
-- `data/angelic-reference.json`: ten commonly taught angel references with evidence qualifications; none are agents.
-- `data/scripture-register.json`: Qur'an-first priority, previous-revelation references, and separate Sunnah record.
-- `schemas/`: agent work-order, task, and knowledge-source contracts.
+- `data/asmaul-husna-role-registry.json`: 99 functional role templates across 11 teams; Asmaul Husna is reverential reflection metadata only.
+- `data/prophetic-legacy.json`: commonly taught 25-prophet archive with non-canonical archive callsigns; not an exhaustive count and not agents.
+- `data/angelic-reference.json`: 10 commonly taught angel references with evidence qualifications and archive-only callsigns; none are agents.
+- `data/mission-pack-registry.json`: GREENMAN and RAHMAH pack templates.
+- `data/angelic-gate-registry.json`: 10 software assurance checkpoints, distinct from angelic references.
+- `data/scripture-register.json`: four-book priority and source guidance.
+- `data/scripture-tools-registry.json`: scripture provider catalogue and proposed adapter contracts.
+- `schemas/`: work-order, task and knowledge-source contracts.
+
+## Four-scripture knowledge boundary
+
+In the system's Islamic framing, the Qur'an is primary and controlling. Tawrah, Zabur and Injil are honored previous revelations and studied carefully through separately identified textual witnesses. Modern Torah/Pentateuch, Psalms/Tehillim and canonical Gospel editions are not automatically exact copies of the original revelations. Authentic Sunnah is a separate Prophetic source, not a fifth revealed book.
+
+The repository includes source catalogues, provider links, tool contracts and rights guidance—not four complete scripture corpora. See [Four-Scripture Knowledge & Tools](docs/11-FOUR-SCRIPTURE-KNOWLEDGE-TOOLS.md).
 
 ## Current implementation status
 
-Blueprint, docs, schemas, and registries exist. Application runtime, database, framework, agent host, and deployment stack remain undecided until inspected and approved through an ADR. The first application milestone is one verified vertical slice, not a large distributed platform.
+This repository is a system constitution and blueprint with machine-readable registries. Application runtime, actual agent-host integration, scripture API connections, database, and deployment remain implementation work and must not be reported as live until verified. The default architecture hypothesis is a modular monolith, pending evidence and an approved ADR.
 
 ## Validate
 
@@ -49,4 +63,4 @@ Blueprint, docs, schemas, and registries exist. Application runtime, database, f
 python3 scripts/validate_blueprint.py
 ```
 
-The validator checks structure and source registries, not app runtime behavior, actual agent spawning, religious interpretation, or live TaskOS.
+The validator checks repository structure, registry counts, identifiers and local links. It does not prove live agent spawning, external provider availability, religious interpretation, or runtime behavior.
