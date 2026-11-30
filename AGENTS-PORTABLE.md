@@ -249,9 +249,13 @@ Every Task selects an explicit execution mode: **STANDARD** (default) or **FULL_
 - Reject duplicate, unsafe, out-of-scope, unauthorized, or over-budget requests.
 - Child scope may stay equal only where explicitly justified; it may never expand parent authority.
 
-Every delegation request includes parent/task/run IDs, role, objective, reason, context, included and excluded scope, owner, dependencies, allowed tools, acceptance criteria, required evidence, remaining depth, resource budget, and cancellation route.
+Every delegation request includes a unique request ID, task and parent AgentRun IDs, requested role/team, objective, reason, context, included and excluded scope, dependencies, allowed tools, acceptance criteria, required evidence, remaining depth, resource budget, and cancellation route. MYLUFT records the decision; a request or approval is not proof of spawn.
 
-Every worker receives a unique run identity, bounded work order, distinct deliverable, owner, dependencies, non-overlapping scope, allowed tools, acceptance criteria, and evidence requirements. Keep builder, critic, and verifier roles independent where practical. If host capacity or independent review is unavailable, disclose the gap.
+A WorkOrder has its own ID, task, accountable owner, role/team template, scope/owned resources, tools, dependencies, acceptance criteria, evidence requirements, budget and status. It may exist before spawn. Its `actual_agent_run_id` remains null until it is linked to an actual AgentRun ledger record.
+
+An AgentRun exists only after host evidence is observed. Keep the THE SUBJECT ledger ID distinct from the host-generated run ID and role-template ID. Record provider, host run ID, spawn observation evidence, status, timestamps, parent, depth, outputs and terminal reason. Never infer an AgentRun from a Pack member or work order.
+
+Every worker receives a bounded work order, distinct deliverable, owner, dependencies, non-overlapping scope, allowed tools, acceptance criteria, and evidence requirements. Keep builder, critic, and verifier roles independent where practical. If host capacity or independent review is unavailable, disclose the gap.
 
 ## 7. KNOWLEDGE ARCHIVES — PROPHETIC LEGACY & ANGELIC DUTY
 

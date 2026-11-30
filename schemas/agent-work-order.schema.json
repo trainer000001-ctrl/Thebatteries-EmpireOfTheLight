@@ -1,45 +1,31 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:the-subject:schema:agent-work-order:1.1.0",
-  "title": "THE SUBJECT Agent Work Order",
+  "$id": "urn:the-subject:schema:agent-work-order:1.2.0",
+  "title": "THE SUBJECT Work Order",
   "type": "object",
   "additionalProperties": false,
   "required": [
+    "work_order_id",
     "task_id",
-    "agent_id",
+    "role_id",
+    "team_id",
     "objective",
     "scope",
     "acceptance_criteria",
-    "evidence_required"
+    "evidence_required",
+    "status",
+    "accountable_owner_id"
   ],
   "properties": {
+    "work_order_id": {
+      "type": "string",
+      "minLength": 1
+    },
     "task_id": {
       "type": "string",
       "minLength": 1
     },
     "parent_task_id": {
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "agent_id": {
-      "type": "string",
-      "minLength": 1
-    },
-    "agent_run_id": {
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "parent_agent_run_id": {
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "pack_id": {
       "type": [
         "string",
         "null"
@@ -53,10 +39,33 @@
       "type": "string",
       "minLength": 1
     },
+    "pack_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "parent_agent_run_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "actual_agent_run_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
     "delegation_depth": {
       "type": "integer",
       "minimum": 0,
-      "maximum": 2
+      "maximum": 2,
+      "default": 0
+    },
+    "accountable_owner_id": {
+      "type": "string",
+      "minLength": 1
     },
     "objective": {
       "type": "string",
@@ -65,11 +74,13 @@
     "context_refs": {
       "type": "array",
       "items": {
-        "type": "string"
+        "type": "string",
+        "minLength": 1
       }
     },
     "scope": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
         "include",
         "exclude"
@@ -77,26 +88,31 @@
       "properties": {
         "include": {
           "type": "array",
+          "minItems": 1,
           "items": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           }
         },
         "exclude": {
           "type": "array",
           "items": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           }
         },
         "owner_files": {
           "type": "array",
           "items": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           }
         },
         "owner_globs": {
           "type": "array",
           "items": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           }
         }
       }
@@ -104,27 +120,31 @@
     "dependency_ids": {
       "type": "array",
       "items": {
-        "type": "string"
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "tools_allowed": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
       }
     },
     "acceptance_criteria": {
       "type": "array",
       "minItems": 1,
       "items": {
-        "type": "string"
+        "type": "string",
+        "minLength": 1
       }
     },
     "evidence_required": {
       "type": "array",
       "minItems": 1,
       "items": {
-        "type": "string"
-      }
-    },
-    "tools_allowed": {
-      "type": "array",
-      "items": {
-        "type": "string"
+        "type": "string",
+        "minLength": 1
       }
     },
     "max_direct_children": {
@@ -134,6 +154,7 @@
     },
     "resource_budget": {
       "type": "object",
+      "additionalProperties": false,
       "properties": {
         "time_limit_seconds": {
           "type": "integer",
@@ -151,8 +172,7 @@
           "type": "integer",
           "minimum": 1
         }
-      },
-      "additionalProperties": false
+      }
     },
     "status": {
       "enum": [
@@ -166,5 +186,34 @@
         "CANCELLED"
       ]
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "ACTIVE",
+              "REVIEW",
+              "ACCEPTED"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "actual_agent_run_id"
+        ],
+        "properties": {
+          "actual_agent_run_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
 }

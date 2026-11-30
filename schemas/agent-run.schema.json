@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:the-subject:schema:agent-run:1.0.0",
+  "title": "THE SUBJECT Agent Run",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "agent_run_id",
+    "task_id",
+    "work_order_id",
+    "role_id",
+    "status",
+    "spawn_evidence"
+  ],
+  "properties": {
+    "agent_run_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "THE SUBJECT ledger identifier for this observed run record; distinct from the host-generated run ID."
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "work_order_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Reusable role-template reference; not an agent/run identity."
+    },
+    "status": {
+      "enum": [
+        "QUEUED",
+        "ACTIVE",
+        "COMPLETED",
+        "FAILED",
+        "INTERRUPTED",
+        "CANCELLED"
+      ]
+    },
+    "parent_agent_run_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "delegation_depth": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2,
+      "default": 0
+    },
+    "spawn_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "host_provider",
+        "host_run_id",
+        "observed_at"
+      ],
+      "properties": {
+        "host_provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "host_run_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The exact host-generated execution identifier."
+        },
+        "host_session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "evidence_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "queued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ended_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "capabilities_observed": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "tools_used": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "output_id",
+          "description"
+        ],
+        "properties": {
+          "output_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "failure_reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "interruption_reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cancellation_reason": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "ACTIVE",
+              "COMPLETED",
+              "FAILED",
+              "INTERRUPTED",
+              "CANCELLED"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "started_at"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "COMPLETED",
+              "FAILED",
+              "INTERRUPTED",
+              "CANCELLED"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "ended_at"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "FAILED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "failure_reason"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "INTERRUPTED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "interruption_reason"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "CANCELLED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "cancellation_reason"
+        ]
+      }
+    }
+  ]
+}

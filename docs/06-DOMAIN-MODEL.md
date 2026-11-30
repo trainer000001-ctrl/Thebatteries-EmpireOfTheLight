@@ -25,15 +25,21 @@ pack_id, version, mission_profile, role_ids, required_gates, allowed_tools, dele
 
 ### AgentRole / AgentRun
 - AgentRole is a reusable functional template from the 99-role registry.
-- AgentRun is an actual host-spawned execution with provider, session/run ID, parent run ID, depth, start/end, status, capabilities and outputs.
-- Never count a template or planned worker as an actual run.
+- AgentRun is created only after the actual host has accepted/queued a spawn and supplied verifiable execution identity.
+- `agent_run_id` is THE SUBJECT ledger ID; `spawn_evidence.host_run_id` is the exact host-generated run ID. They are not interchangeable with `role_id` or `work_order_id`.
+- AgentRun records host provider, spawn observation timestamp/evidence, parent run, delegation depth, queued/start/end timestamps, observed capabilities/tools, outputs, and terminal reason.
+- The AgentRun status is QUEUED, ACTIVE, COMPLETED, FAILED, INTERRUPTED, or CANCELLED. A role template or planned worker alone cannot create an AgentRun.
 
 ### Task / WorkOrder
-Task: task_id, subject_id, goal, status, priority, acceptance_criteria, dependency_ids, owner, risk_level, timestamps.  
-WorkOrder: work_order_id, task_id, actual_agent_run_id, pack_id, role_id, parent_agent_run_id, delegation_depth, objective, scope, owned resources, allowed tools, dependency_ids, acceptance_criteria, evidence_required, status.
+Task: task_id, subject_id, goal, status, priority, execution_mode, minimum_primary_actual_runs, acceptance_criteria, dependency_ids, owner, risk_level, timestamps.  
+WorkOrder: work_order_id, task_id, accountable_owner_id, role_id, team_id, actual_agent_run_id (nullable until a real run is linked), parent_agent_run_id, delegation_depth, pack_id, objective, scope/owned resources, allowed tools, dependency_ids, acceptance_criteria, evidence_required, resource_budget, status.
+
+A WorkOrder is a bounded assignment and may exist before a worker is spawned. `role_id` identifies the reusable job template; `actual_agent_run_id` is a nullable reference to a separate AgentRun ledger record. The old ambiguous `agent_id` and `agent_run_id` WorkOrder fields are not canonical.
 
 ### DelegationRequest
-delegation_id, parent_agent_run_id, requested_role_id, objective, scope, dependency_ids, requested_child_depth, resource_budget, status, authorized_by, decision_at.
+delegation_id, task_id, parent_agent_run_id, requested_role_id/team_id, objective, reason, context_refs, scope, dependency_ids, requested_child_depth, allowed_tools, acceptance_criteria, evidence_required, resource_budget, status, requested_at, decision_by, decision_at, decision_reason, resulting_work_order_id, cancellation metadata.
+
+A DelegationRequest is only a request. MYLUFT decides AUTHORIZED, REJECTED, or NARROWED; it does not prove a child AgentRun has been spawned. Scope may only stay equal where justified or become narrower, never broader than parent authority.
 
 ### GateEvaluation
 gate_evaluation_id, subject_id, task_id, gate_id, owner, reviewer, status, evidence_refs, findings, disposition, disposition_authority, not_applicable_reason, block_reason, evaluated_at. PASS requires reviewer and non-empty evidence. CONDITIONAL also requires an authorized mitigation/disposition. FAIL requires evidence, findings and disposition. BLOCKED requires a reason. NOT_APPLICABLE requires reviewer and a non-empty rationale. Reviewer independence from owner is an identity/runtime check, not a JSON Schema guarantee.

@@ -74,18 +74,15 @@ A primary agent may request a smaller independent child task; it cannot silently
 
 Ten is a ceiling, not a quota. MYLUFT can reject, narrow, defer, or approve a request. Parents do not receive unrestricted recursive spawn authority.
 
-Each delegation request includes:
-- task and parent task IDs;
-- parent Agent Run ID;
-- requested role and objective;
-- why a child is necessary;
-- context and input references;
-- included/excluded scope and owned files/resources;
-- dependencies;
-- allowed tools and permissions;
-- acceptance criteria and required evidence;
-- resource/time budget and remaining depth;
-- report path and cancellation/recovery conditions.
+Each DelegationRequest records:
+- unique delegation ID, task ID and parent AgentRun ID;
+- requested role/team and objective, with a clear reason a child is necessary;
+- context/input references, included/excluded scope and owned files/resources;
+- dependencies, allowed tools/permissions, acceptance criteria and required evidence;
+- requested child depth, resource/time budget, and cancellation/recovery route;
+- status and MYLUFT decision identity/timestamp/reason.
+
+Authorization creates or links a WorkOrder; it does not by itself prove the host spawned a child. The WorkOrder has its own `work_order_id` and may be READY before a run exists. Link `actual_agent_run_id` only after the host provides evidence.
 
 MYLUFT checks host capability, authorization, duplication, scope, dependency order, concurrency, budget, and safety before spawning.
 
