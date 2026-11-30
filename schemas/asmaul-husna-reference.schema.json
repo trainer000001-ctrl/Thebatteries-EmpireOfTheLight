@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:the-subject:schema:asmaul-husna-reference:1.0.0",
+  "title": "THE SUBJECT Asmaul Husna Reference Metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "original_display_transliteration",
+    "selected_arabic_orthography",
+    "selected_transliteration",
+    "source_list_id",
+    "transliteration_convention",
+    "review_status",
+    "source_observations",
+    "review_note"
+  ],
+  "properties": {
+    "original_display_transliteration": {
+      "type": "string",
+      "minLength": 1
+    },
+    "selected_arabic_orthography": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "selected_transliteration": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "source_list_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "transliteration_convention": {
+      "type": "string",
+      "minLength": 1
+    },
+    "review_status": {
+      "enum": [
+        "NEEDS_REVIEW",
+        "OWNER_SOURCE_SELECTION_REQUIRED",
+        "OWNER_CONFIRMED",
+        "QUALIFIED_REVIEWED"
+      ]
+    },
+    "source_observations": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "source_type",
+          "title",
+          "source_url",
+          "locator",
+          "role_number_in_source",
+          "observed_transliteration",
+          "observed_arabic_orthography",
+          "notes"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_type": {
+            "enum": [
+              "academic_book_comparative_study",
+              "secondary_educational_web_article",
+              "official_reference",
+              "qualified_scholarly_review"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 1
+          },
+          "published_at": {
+            "type": "string",
+            "minLength": 4
+          },
+          "isbn": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role_number_in_source": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          },
+          "observed_transliteration": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observed_arabic_orthography": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "review_note": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "review_status": {
+            "enum": [
+              "NEEDS_REVIEW",
+              "OWNER_SOURCE_SELECTION_REQUIRED"
+            ]
+          }
+        },
+        "required": [
+          "review_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "selected_arabic_orthography": {
+            "type": "null"
+          },
+          "selected_transliteration": {
+            "type": "null"
+          },
+          "source_list_id": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "review_status": {
+            "enum": [
+              "OWNER_CONFIRMED",
+              "QUALIFIED_REVIEWED"
+            ]
+          }
+        },
+        "required": [
+          "review_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "selected_arabic_orthography": {
+            "type": "string",
+            "minLength": 1
+          },
+          "selected_transliteration": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_list_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}
