@@ -222,6 +222,62 @@ def validate_cross_registry_integrity(roles_doc, packs_doc, gates_doc, scripture
                       f"Scripture provider {provider_id}: unknown/invalid scripture_id {scripture_id!r}")
 
 
+def validate_asmaul_husna_reference_metadata(roles_doc):
+    """Validate provenance metadata for duplicate Asmaul Husna display forms."""
+    if not isinstance(roles_doc, dict):
+        return
+    policy = roles_doc.get("reference_metadata_policy", {})
+    check(policy.get("status") == "owner_source_selection_required_for_duplicate_display_forms",
+          "Asmaul Husna reference policy must keep duplicate display forms under owner source selection")
+    check(policy.get("owner_numbering_policy", "").startswith("Never renumber or alter"),
+          "Asmaul Husna reference policy must preserve owner numbering and role identity")
+
+    metadata_schema = load_json(
+        "schemas/asmaul-husna-reference.schema.json",
+        required_keys=("$schema", "$id", "type", "properties", "required"),
+        required_types={"$schema": str, "$id": str, "type": str, "properties": dict, "required": list},
+    )
+    if not metadata_schema:
+        return
+    metadata_validator = Draft202012Validator(
+        metadata_schema,
+        format_checker=Draft202012Validator.FORMAT_CHECKER,
+    )
+
+    roles = roles_doc.get("roles", [])
+    by_display = {}
+    for role in roles:
+        display = role.get("transliteration")
+        if isinstance(display, str):
+            by_display.setdefault(display.casefold(), []).append(role)
+
+    duplicate_groups = [group for group in by_display.values() if len(group) > 1]
+    check(bool(duplicate_groups), "Asmaul Husna registry must detect duplicate display transliterations")
+    for group in duplicate_groups:
+        display = group[0].get("transliteration")
+        for role in group:
+            number = role.get("number")
+            metadata = role.get("reference_metadata")
+            check(isinstance(metadata, dict),
+                  f"Asmaul Husna role #{number} ({display}) must include reference_metadata for its duplicate display form")
+            if not isinstance(metadata, dict):
+                continue
+            try:
+                metadata_validator.validate(metadata)
+                check(True, f"Asmaul Husna role #{number}: reference metadata schema valid")
+            except Exception as exc:
+                check(False, f"Asmaul Husna role #{number}: invalid reference metadata: {exc}")
+                continue
+            check(metadata.get("original_display_transliteration") == display,
+                  f"Asmaul Husna role #{number}: metadata must preserve the current display transliteration")
+            check(metadata.get("review_status") == "OWNER_SOURCE_SELECTION_REQUIRED",
+                  f"Asmaul Husna role #{number}: unresolved duplicate must await owner source selection")
+            check(metadata.get("selected_arabic_orthography") is None
+                  and metadata.get("selected_transliteration") is None
+                  and metadata.get("source_list_id") is None,
+                  f"Asmaul Husna role #{number}: selected form/list must remain unset pending owner decision")
+
+
 
 def validate_lifecycle_contracts(lifecycle_doc):
     """Check lifecycle status vocabularies and transition edges against schemas."""
@@ -304,6 +360,7 @@ REQUIRED = [
     "docs/13-PROTECTION-DOCTRINE.md",
     "data/lifecycle-registry.json",
     "schemas/subject.schema.json", "schemas/critic-finding.schema.json",
+    "schemas/asmaul-husna-reference.schema.json",
     "schemas/verification-run.schema.json", "schemas/delivery-record.schema.json",
 ]
 
@@ -320,7 +377,7 @@ for rel in REQUIRED:
     except Exception as exc:
         check(False, f"{rel} invalid JSON: {exc}")
 
-roles_doc = load_json("data/asmaul-husna-role-registry.json", required_keys=("roles", "teams", "runtime_policy"), required_types={"roles": list, "teams": list, "runtime_policy": dict}, record_arrays=("roles", "teams"))
+roles_doc = load_json("data/asmaul-husna-role-registry.json", required_keys=("roles", "teams", "runtime_policy", "reference_metadata_policy"), required_types={"roles": list, "teams": list, "runtime_policy": dict, "reference_metadata_policy": dict}, record_arrays=("roles", "teams"))
 prophets = load_json("data/prophetic-legacy.json", required_keys=("records", "codename_policy"), required_types={"records": list, "codename_policy": dict}, record_arrays=("records",))
 angels = load_json("data/angelic-reference.json", required_keys=("records", "codename_policy"), required_types={"records": list, "codename_policy": dict}, record_arrays=("records",))
 scriptures = load_json("data/scripture-register.json", required_keys=("sources", "priority_policy"), required_types={"sources": list, "priority_policy": dict}, record_arrays=("sources",))
@@ -333,6 +390,7 @@ lifecycle_doc = load_json("data/lifecycle-registry.json", required_keys=("schema
 
 validate_schema_documents()
 validate_cross_registry_integrity(roles_doc, packs_doc, gates_doc, scriptures, tools_doc)
+validate_asmaul_husna_reference_metadata(roles_doc)
 validate_lifecycle_contracts(lifecycle_doc)
 
 portable_path = ROOT / "AGENTS-PORTABLE.md"
