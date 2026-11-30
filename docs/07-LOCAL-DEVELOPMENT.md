@@ -37,7 +37,7 @@ Run:
 python3 scripts/validate_blueprint.py
 ```
 
-The validator checks registries and document links. It does not prove provider connectivity, actual agent spawning, religious interpretation, or production behavior.
+The validator checks required files, registry invariants, portable-constitution completeness and registry parity, repository-local Markdown links, and Protection Case contracts. It does not prove provider connectivity, actual agent spawning, religious interpretation, or production behavior.
 
 ## 6. First implementation task
 
