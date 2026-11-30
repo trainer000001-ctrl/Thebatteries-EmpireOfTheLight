@@ -3,7 +3,7 @@
 **System:** THE SUBJECT  
 **Creative presentation:** MOONWITNESS CREATIVE PRESENTS  
 **Tagline:** WHEN THE MOON IS HIGH — WE SHARE MESSAGES  
-**Mission doctrine:** SEEK & DESTROY  
+**Mission doctrine:** SEEK & DESTROY — PROTECTING WHAT SHOULD BE PROTECTED  
 **Human founder:** ROCKSOUL  
 **AI commander:** MYLUFT  
 **Mission constitution:** EMPIRE OF THE LIGHT  
@@ -71,7 +71,7 @@ MYLUFT selects a versioned Mission Pack for the Subject in Focus. A Pack is a re
 
 See `data/mission-pack-registry.json` and `docs/10-THE-BATTERIES-PACKS-AND-DELEGATION.md`.
 
-## 6. Prophetic and Angelic archives
+## 7. Prophetic and Angelic archives
 
 - The Prophetic Legacy archive contains a commonly taught list of 25 prophets; it is not an exhaustive count.
 - The Angelic Duty archive contains 10 references commonly taught in Indonesian Islamic education; evidence status differs by entry.
@@ -79,7 +79,7 @@ See `data/mission-pack-registry.json` and `docs/10-THE-BATTERIES-PACKS-AND-DELEG
 - Prophets and angels are never spawned as agents, portrayed as employees, impersonated, or given fabricated dialogue.
 - **ANGELIC GATE** is a separate software assurance framework with ten checkpoints. It does not simulate angels or represent their duties.
 
-## 7. Four-scripture governance
+## 8. Four-scripture governance
 
 In this system's Islamic framing:
 1. Al-Qur'an is the primary and controlling scripture reference.
@@ -90,7 +90,7 @@ In this system's Islamic framing:
 
 The repository holds access guidance and source/tool catalogues, not four complete scripture corpora. See `docs/11-FOUR-SCRIPTURE-KNOWLEDGE-TOOLS.md`, `data/scripture-register.json`, and `data/scripture-tools-registry.json`.
 
-## 8. Ten Angelic Gate checkpoints
+## 9. Ten Angelic Gate checkpoints
 
 ANGELIC GATE is a neutral software assurance name:
 - AG-01 Source Integrity
@@ -106,7 +106,7 @@ ANGELIC GATE is a neutral software assurance name:
 
 The ten angel archive records remain separate. Every gate records owner, reviewer, status, evidence, and disposition. NOT_APPLICABLE requires a reason. P0 blocks completion; P1 requires repair or authorized risk acceptance.
 
-## 9. Logical product architecture
+## 10. Logical product architecture
 
 Start with a modular monolith and explicit contracts unless measured needs justify another shape.
 
@@ -120,24 +120,24 @@ Start with a modular monolith and explicit contracts unless measured needs justi
 | Moonwitness Observatory | Research, source retrieval, evidence, knowledge archive |
 | Scripture Knowledge Gateway | Four-book metadata, source adapters, edition and rights tracking |
 | Prophetic & Angelic Archives | 25 and 10 source-aware records with archive-only callsigns |
-| Empire Governance | Mission principles, risk policy, human approval |
+| Empire Governance | Mission principles, risk policy, human approval |\n| Protection & Resilience | Protected interests, Protection Cases, threat models, safeguards, recovery and verification |
 | Critic & Verification | Adversarial review, security, acceptance and evidence |
 | Delivery Operations | Git, CI, release, deployment, rollback adapters |
 | Learning & Audit | Decisions, metrics, provenance, correction, continuity |
 
 Do not create one microservice per role, archive entry, pack, or checkpoint. Maintain one source of truth per entity.
 
-## 10. End-to-end Subject Cycle
+## 11. End-to-end Subject Cycle
 
-ROCKSOUL intent → Subject Brief → Moonwitness observation → Empire governance → capability discovery → MYLUFT Pack selection → bounded work orders and DAG → Batteries execution → authorized recursive delegation → integration and critic → Angelic Gate evaluation → independent verification → human approval where required → delivery → Moonwitness archive and learning.
+ROCKSOUL intent → Subject Brief → Moonwitness observation → Protection Preflight when material → Empire governance → capability discovery → MYLUFT Pack selection → bounded work orders and DAG → Batteries execution → authorized recursive delegation → integration and critic → Angelic Gate evaluation → independent verification → human approval where required → delivery → Moonwitness archive and learning.
 
-## 11. Lifecycle states
+## 12. Lifecycle states
 
 `INTAKE`, `CONTEXT`, `DISCOVERY`, `RESEARCH`, `DECISION`, `READY`, `EXECUTING`, `INTEGRATING`, `REVIEW`, `VERIFIED`, `APPROVAL`, `DELIVERY`, `LEARNED`, `BLOCKED`, `CANCELLED`.
 
 A builder's statement is not verification. Acceptance criteria and independent evidence control transitions.
 
-## 12. Implementation guardrails
+## 13. Implementation guardrails
 
 - Stay stack-neutral until context and runtime inspection justify an ADR.
 - Prefer a modular monolith as the starting hypothesis.
@@ -148,13 +148,13 @@ A builder's statement is not verification. Acceptance criteria and independent e
 - Do not implement adapters before validating the first end-to-end workflow.
 - A prompt or blueprint does not create runtime capability, spawn authority, credentials, CI, or deployment.
 
-## 13. First vertical slice
+## 14. First vertical slice
 
 Create a Subject in Focus; generate a brief and acceptance criteria; discover host capability; select GREENMAN or RAHMAH; create ten bounded primary work orders where real host capacity supports them; record actual agent runs; demonstrate a MYLUFT-approved child delegation; run relevant gates; independently verify outcome; deliver via authorized Git/CI; archive source provenance and lessons.
 
 The 99-role catalogue does not mean 99 concurrent processes. Ten child slots per parent are a cap, not a command to spawn ten children automatically.
 
-## 14. Source map
+## 15. Source map
 
 - `AGENTS.md`: operating constitution and portable rules.
 - `docs/00-EMPIRE-CHARTER.md`: identity, mission, ethical boundary.
@@ -162,7 +162,7 @@ The 99-role catalogue does not mean 99 concurrent processes. Ten child slots per
 - `docs/03-KNOWLEDGE-GOVERNANCE.md`: provenance and religious knowledge rules.
 - `docs/10-THE-BATTERIES-PACKS-AND-DELEGATION.md`: detailed Pack protocol.
 - `docs/11-FOUR-SCRIPTURE-KNOWLEDGE-TOOLS.md`: scripture provider and tool guide.
-- `docs/12-ANGELIC-GATE-ASSURANCE.md`: ten assurance checkpoints.
+- `docs/12-ANGELIC-GATE-ASSURANCE.md`: ten assurance checkpoints.\n- `docs/13-PROTECTION-DOCTRINE.md`: Protecting What Should Be Protected.\n- `data/protection-principles.json` and `schemas/protection-case.schema.json`: machine-readable Protection Case contract.
 - `data/`: machine-readable roles, archives, packs, gates, and source/tool registers.
 - `schemas/`: task, work-order and knowledge-source contracts.
 
