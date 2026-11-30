@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:thebatteries-empire-of-the-light:schema:agent-work-order:1.0.0",
-  "title": "Agent Work Order",
+  "$id": "urn:the-subject:schema:agent-work-order:1.1.0",
+  "title": "THE SUBJECT Agent Work Order",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -27,9 +27,36 @@
       "type": "string",
       "minLength": 1
     },
+    "agent_run_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "parent_agent_run_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pack_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "role_id": {
+      "type": "string",
+      "minLength": 1
+    },
     "team_id": {
       "type": "string",
       "minLength": 1
+    },
+    "delegation_depth": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2
     },
     "objective": {
       "type": "string",
@@ -99,6 +126,33 @@
       "items": {
         "type": "string"
       }
+    },
+    "max_direct_children": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "resource_budget": {
+      "type": "object",
+      "properties": {
+        "time_limit_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "token_budget": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cost_limit": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tool_call_limit": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
     },
     "status": {
       "enum": [
