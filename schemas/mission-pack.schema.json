@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:the-subject:schema:mission-pack:1.0.0",
+  "$id": "urn:the-subject:schema:mission-pack:1.1.0",
   "title": "THE SUBJECT Mission Pack",
   "type": "object",
   "additionalProperties": false,
@@ -10,7 +10,7 @@
     "title",
     "mission_profile",
     "coordinator",
-    "minimum_primary_workers",
+    "full_swarm_minimum_primary_workers",
     "members"
   ],
   "properties": {
@@ -35,10 +35,6 @@
     },
     "coordinator": {
       "const": "MYLUFT"
-    },
-    "minimum_primary_workers": {
-      "type": "integer",
-      "minimum": 10
     },
     "members": {
       "type": "array",
@@ -72,7 +68,8 @@
           }
         },
         "additionalProperties": false
-      }
+      },
+      "description": "Reusable role-template catalogue. The roster size does not prove that any Agent Run exists or require every role to be spawned in STANDARD mode."
     },
     "gates": {
       "type": "array",
@@ -86,6 +83,12 @@
     },
     "notes": {
       "type": "string"
+    },
+    "full_swarm_minimum_primary_workers": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 10,
+      "description": "Target actual primary runs only for FULL_BATTERIES_SWARM. STANDARD tasks may select fewer role templates and spawn fewer workers."
     }
   }
 }

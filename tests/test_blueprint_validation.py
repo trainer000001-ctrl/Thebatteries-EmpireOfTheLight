@@ -44,6 +44,8 @@ def schema_samples():
             "title": "Validate source references",
             "status": "INTAKE",
             "owner": "myluft",
+            "execution_mode": "STANDARD",
+            "minimum_primary_actual_runs": 0,
             "acceptance_criteria": ["All references resolve."],
         },
         "knowledge-source.schema.json": {
@@ -68,7 +70,7 @@ def schema_samples():
             "title": "Sample Pack",
             "mission_profile": "Schema fixture only.",
             "coordinator": "MYLUFT",
-            "minimum_primary_workers": 10,
+            "full_swarm_minimum_primary_workers": 10,
             "members": members,
         },
         "gate-evaluation.schema.json": {
@@ -299,6 +301,46 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         not_applicable["not_applicable_reason"] = ""
         with self.assertRaises(ValidationError):
             validator.validate(not_applicable)
+
+    def test_full_batteries_swarm_requires_ten_actual_primary_runs(self):
+        schema = json.loads((SCHEMA_DIR / "task.schema.json").read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema)
+        task = {
+            "task_id": "TASK-SWARM",
+            "title": "Full Batteries mission",
+            "status": "READY",
+            "owner": "human-owner",
+            "execution_mode": "FULL_BATTERIES_SWARM",
+            "minimum_primary_actual_runs": 10,
+            "acceptance_criteria": ["Ten real primary AgentRuns are evidenced."]
+        }
+        validator.validate(task)
+        task["minimum_primary_actual_runs"] = 9
+        with self.assertRaises(ValidationError):
+            validator.validate(task)
+
+    def test_standard_task_does_not_inherit_ten_run_minimum(self):
+        schema = json.loads((SCHEMA_DIR / "task.schema.json").read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema)
+        task = {
+            "task_id": "TASK-STANDARD",
+            "title": "Bounded standard task",
+            "status": "READY",
+            "owner": "human-owner",
+            "execution_mode": "STANDARD",
+            "minimum_primary_actual_runs": 1,
+            "acceptance_criteria": ["A bounded task output is accepted."]
+        }
+        validator.validate(task)
+        task["minimum_primary_actual_runs"] = 10
+        with self.assertRaises(ValidationError):
+            validator.validate(task)
+
+    def test_mission_pack_templates_are_not_marked_as_worker_count(self):
+        schema = json.loads((SCHEMA_DIR / "mission-pack.schema.json").read_text(encoding="utf-8"))
+        self.assertIn("full_swarm_minimum_primary_workers", schema["required"])
+        self.assertNotIn("minimum_primary_workers", schema["properties"])
+        self.assertIn("reusable role-template catalogue", schema["properties"]["members"]["description"].casefold())
 
     def test_empty_registry_object_fails_closed(self):
         def mutate(root):

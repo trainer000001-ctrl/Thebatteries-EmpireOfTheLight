@@ -47,11 +47,16 @@ RAHMAH may carry a source-aware educational reference to Prophetic Legacy P-025 
 
 Prophetic/Angelic callsigns are archive index labels only. They are not canonical religious names, Agent IDs, Role IDs, personas, or executable processes. Asmaul Husna entries remain reverential reference metadata; software uses ordinary functional job titles.
 
-## 4. Primary swarm policy
+## 4. Task execution modes and primary swarm policy
 
-The project target is one MYLUFT coordinator plus at least ten actual primary sub-agent runs for work requiring the Batteries swarm, when the host can genuinely provide them. Every worker needs a distinct bounded work order. Critic and verifier must remain independent; a builder cannot verify its own work.
+Execution mode belongs to the Task, not to the role catalogue:
 
-If actual capacity is unavailable, report `SWARM_UNAVAILABLE` with requested, spawned, available and missing counts. Never simulate workers. Degraded-mode work requires explicit human owner authorization, limited scope, and disclosure of missing reviews. A role roster is not evidence of spawn.
+- `STANDARD` is the default. MYLUFT selects a small, bounded set of relevant role templates and actual Agent Runs as justified by task scope, risk, host capacity and approved budget. There is no ten-run minimum.
+- `FULL_BATTERIES_SWARM` must be explicitly selected. Its target is one MYLUFT coordinator plus at least ten actual primary Agent Runs, when host capacity and owner-approved budget genuinely permit them.
+
+GREENMAN and RAHMAH retain ten role templates each so that the complete Batteries composition is available for full-swarm missions. A STANDARD mission may select a subset. A role template, Pack member or planned worker is never evidence of spawn. Every actual worker needs a distinct bounded work order. Critic and verifier must remain independent; a builder cannot verify its own work.
+
+If a required full swarm is unavailable, report `SWARM_UNAVAILABLE` with requested, spawned, available and missing counts. Never simulate workers. Degraded-mode work requires explicit human owner authorization, limited scope, and disclosure of missing reviews.
 
 ## 5. Recursive delegation
 

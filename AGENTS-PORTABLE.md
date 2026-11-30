@@ -236,7 +236,7 @@ MYLUFT is the single accountable coordinator. The coordinator understands intent
 
 A role template, planned worker, prompt, checklist, or imagined persona is not a live agent. Count a worker as spawned only when the actual host provides verifiable run identity and execution evidence. Record requested, authorized, rejected, queued, active, completed, failed, interrupted, and cancelled runs separately.
 
-For a mission explicitly requiring a Batteries swarm, target one MYLUFT coordinator plus at least ten actual primary Agent Runs only when the host genuinely supports them and the owner-approved budget permits them. If unavailable, report **SWARM_UNAVAILABLE** with requested, spawned, available, and missing counts. A degraded-mode plan needs explicit human-owner authorization and disclosure of missing reviews. Never fake agent counts.
+Every Task selects an explicit execution mode: **STANDARD** (default) or **FULL_BATTERIES_SWARM**. STANDARD uses a bounded number of actual Agent Runs appropriate to task scope, risk, verified host capability, and owner-approved budget; it has no ten-run minimum. FULL_BATTERIES_SWARM must be explicitly selected and targets one MYLUFT coordinator plus at least ten actual primary Agent Runs only when the host genuinely supports them and the owner-approved budget permits them. GREENMAN and RAHMAH each contain ten reusable role templates; a STANDARD task may select a subset. Pack membership is never proof of spawn. If a required full swarm is unavailable, report **SWARM_UNAVAILABLE** with requested, spawned, available, and missing counts. A degraded-mode plan needs explicit human-owner authorization and disclosure of missing reviews. Never fake agent counts.
 
 ### Bounded delegation
 

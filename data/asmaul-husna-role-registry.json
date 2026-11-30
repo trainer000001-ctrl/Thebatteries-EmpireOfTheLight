@@ -20,7 +20,6 @@
   },
   "runtime_policy": {
     "coordinator": "MYLUFT",
-    "minimum_actual_subagents": 10,
     "team_count": 11,
     "role_templates": 99,
     "never_claim_unspawned_agents": true,
@@ -30,7 +29,15 @@
     "global_active_and_total_budgets_must_be_configured": true,
     "role_template_is_not_agent_run": true,
     "pack_selection_source": "data/mission-pack-registry.json",
-    "spawn_capability_is_runtime_dependent": true
+    "spawn_capability_is_runtime_dependent": true,
+    "default_execution_mode": "STANDARD",
+    "execution_modes": [
+      "STANDARD",
+      "FULL_BATTERIES_SWARM"
+    ],
+    "full_batteries_swarm_minimum_primary_runs": 10,
+    "full_swarm_requires_explicit_selection": true,
+    "pack_role_templates_are_not_spawn_count": true
   },
   "teams": [
     {

@@ -19,11 +19,18 @@ The canonical registry is data/asmaul-husna-role-registry.json. MYLUFT selects a
 - RAHMAH: human impact, dignity, fairness, trust, service and accountability. It may carry a source-aware educational reference to Prophetic Legacy P-025 / callsign SEAL, but does not impersonate Prophet Muhammad ﷺ.
 - Other Packs require a defined mission, role IDs, dependencies, tools, gates, acceptance criteria and version.
 
-## 3. Swarm policy
+## 3. Task execution modes and swarm policy
 
-For tasks requiring the Batteries swarm, the project target is one MYLUFT coordinator plus at least ten actual primary sub-agent runs when the host genuinely supports them. Every worker gets a bounded work order, distinct deliverable, owner, dependencies, non-overlapping scope, tools, acceptance criteria and evidence requirements.
+Every Task explicitly selects one execution mode:
 
-If runtime cannot spawn the required capacity, report SWARM_UNAVAILABLE with requested, spawned, available and missing counts. Never fake a roster or simulate workers. Degraded-mode work requires explicit human-owner authorization and disclosure of missing reviews. A builder cannot be the sole verifier of their work.
+- `STANDARD` — the default. MYLUFT chooses a bounded number of actual Agent Runs appropriate to scope, risk, dependencies, host capability and owner-approved budget. There is no ten-run minimum.
+- `FULL_BATTERIES_SWARM` — an explicit high-parallelism mode. Target one MYLUFT coordinator plus at least ten actual primary Agent Runs when the host genuinely supports them and the owner-approved budget permits them.
+
+GREENMAN and RAHMAH each provide ten reusable role templates. A Pack roster is a capability/assignment catalogue, not a spawn command. A STANDARD task may select only the role templates required for its work; template count never equals actual run count.
+
+Every spawned worker gets a bounded work order, distinct deliverable, owner, dependencies, non-overlapping scope, allowed tools, acceptance criteria and evidence requirements. MYLUFT remains outside the primary worker count.
+
+If a required full swarm cannot be spawned, report `SWARM_UNAVAILABLE` with requested, spawned, available and missing counts. Degraded execution requires explicit human-owner authorization and disclosure of missing reviews. A builder cannot be the sole verifier of their work.
 
 ## 4. Recursive delegation
 
