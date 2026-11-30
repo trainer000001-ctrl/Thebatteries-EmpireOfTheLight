@@ -74,3 +74,12 @@
 - **Status:** Accepted as implementation truth.
 - **Decision:** Catalog Quran Foundation, Tanzil, Sefaria and eBible/World English Bible guidance with proposed adapter contracts.
 - **Consequence:** Provider access, credentials, quotas, exact terms and runtime behavior must be verified during implementation. Do not claim a live connector exists.
+
+
+## ADR-0013 — Protection-first SEEK & DESTROY doctrine
+
+- **Status:** Accepted for the system blueprint.
+- **Decision:** THE SUBJECT mission is “SEEK & DESTROY — Protecting What Should Be Protected.” Protection is the outcome; SEEK & DESTROY is the disciplined method for identifying legitimate interests, discovering/exposing threats, dismantling harmful mechanisms within authorized scope, restoring assets, and verifying safeguards.
+- **Controls:** Protection Cases record owner/steward, authority, consent, scope, evidence-backed threat model, least-harmful controls, side effects, verification, recovery, approvals and residual risk.
+- **Boundary:** Protection is not concealment, retaliation, intrusion, unauthorized surveillance, coercion, unlawful censorship, sabotage or destruction of evidence. Legitimate audit, reporting, criticism and due process remain protected.
+- **Consequence:** Add a Protection & Resilience domain, data registry and schema. Runtime threat detection/response is not claimed implemented.
