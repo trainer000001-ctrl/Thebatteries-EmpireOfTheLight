@@ -39,7 +39,9 @@ REQUIRED = [
     "data/scripture-tools-registry.json",
     "schemas/agent-work-order.schema.json", "schemas/task.schema.json",
     "schemas/knowledge-source.schema.json", "schemas/subject-brief.schema.json",
-    "schemas/mission-pack.schema.json", "schemas/gate-evaluation.schema.json",
+    "schemas/mission-pack.schema.json", "schemas/gate-evaluation.schema.json", "schemas/protection-case.schema.json",
+    "schemas/protection-case.schema.json", "data/protection-principles.json",
+    "docs/13-PROTECTION-DOCTRINE.md",
 ]
 
 for rel in REQUIRED:
@@ -60,6 +62,7 @@ prophets = load_json("data/prophetic-legacy.json")
 angels = load_json("data/angelic-reference.json")
 scriptures = load_json("data/scripture-register.json")
 packs_doc = load_json("data/mission-pack-registry.json")
+protection_doc = load_json("data/protection-principles.json")
 gates_doc = load_json("data/angelic-gate-registry.json")
 tools_doc = load_json("data/scripture-tools-registry.json")
 
@@ -113,6 +116,21 @@ if packs_doc:
     check(policy.get("default_max_delegation_child_levels") == 2, "Delegation depth default missing")
     check(policy.get("child_spawn_authority") == "Parent submits a bounded delegation request; MYLUFT authorizes, rejects, or narrows it.", "MYLUFT child-spawn authorization rule missing")
 
+if protection_doc:
+    interests = protection_doc.get("protected_interests", [])
+    check(len(interests) >= 8, "Protection registry must define the protected-interest categories")
+    check(protection_doc.get("doctrine") == "SEEK & DESTROY — Protecting What Should Be Protected", "Protection doctrine title mismatch")
+    check(len(protection_doc.get("mission_cycle", [])) == 10, "Protection cycle must contain ten defined stages")
+    check(protection_doc.get("review_policy", {}).get("no_claim_of_zero_risk") is True, "Protection policy must prohibit zero-risk claims")
+    check(any("not concealment" in x.lower() for x in protection_doc.get("operating_principles", [])), "Protection registry must distinguish protection from concealment")
+    check(len(protection_doc.get("prohibited_interpretations", [])) >= 5, "Protection registry must define prohibited interpretations")
+
+if packs_doc:
+    protection_policy = packs_doc.get("protection_policy", {})
+    check(protection_policy.get("inherit_to_all_children") is True, "Mission Packs must inherit protection scope to child agents")
+    check(protection_policy.get("authority_check_required") is True, "Mission Packs must require authority checks")
+    check(all(p.get("protection_focus") and p.get("protection_rule") for p in packs_doc.get("packs", [])), "Every Mission Pack must define protection focus/rule")
+
 if gates_doc:
     gates = gates_doc.get("gates", [])
     ids = [x.get("gate_id") for x in gates]
@@ -132,7 +150,7 @@ if tools_doc:
     check(tools_doc.get("policy", {}).get("these_are_not_claimed_as_connected_tools") is True, "Unconnected tools must not be represented as live integrations")
 
 agent = (ROOT / "AGENTS.md").read_text(encoding="utf-8") if (ROOT / "AGENTS.md").exists() else ""
-for token in ("THE SUBJECT","ROCKSOUL","MYLUFT","MOONWITNESS","THE BATTERIES","SEEK & DESTROY","ANGELIC GATE","scripture"):
+for token in ("THE SUBJECT","ROCKSOUL","MYLUFT","MOONWITNESS","THE BATTERIES","SEEK & DESTROY","PROTECTING WHAT SHOULD BE PROTECTED","ANGELIC GATE","scripture","PROTECTION PREFLIGHT"):
     check(token.casefold() in agent.casefold(), f"Missing system constitution principle: {token}")
 
 for rel in REQUIRED:
