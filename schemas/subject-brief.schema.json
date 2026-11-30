@@ -122,6 +122,30 @@
     "version": {
       "type": "integer",
       "minimum": 1
+    },
+    "protection_case_id": {
+      "type": "string"
+    },
+    "protected_interest_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "authority_basis": {
+      "type": "string"
+    },
+    "consent_status": {
+      "enum": [
+        "OBTAINED",
+        "NOT_REQUIRED_WITH_BASIS",
+        "PENDING",
+        "NOT_OBTAINED",
+        "UNKNOWN"
+      ]
+    },
+    "protection_review_required": {
+      "type": "boolean"
     }
   }
 }
