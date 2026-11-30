@@ -197,7 +197,7 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
             path.write_text(json.dumps(payload), encoding="utf-8")
         result = self.run_in_sandbox(mutate)
         self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("unknown gate ID", result.stdout)
+        self.assertIn("unknown/invalid gate ID", result.stdout)
 
     def test_team_must_have_exactly_nine_roles_even_when_team_id_is_valid(self):
         def mutate(root):
@@ -272,7 +272,7 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
             path.write_text(json.dumps(payload), encoding="utf-8")
         result = self.run_in_sandbox(mutate)
         self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("unknown team_id", result.stdout)
+        self.assertIn("unknown/invalid team_id", result.stdout)
 
 
 if __name__ == "__main__":
