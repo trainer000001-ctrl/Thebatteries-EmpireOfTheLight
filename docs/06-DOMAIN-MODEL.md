@@ -12,6 +12,12 @@ brief_id, subject_id, context_refs, scope, exclusions, assumptions, acceptance_c
 Project: project_id, name, mission, owner_id, status.  
 Workspace: workspace_id, project_id, root_path, repo_url, branch/remote metadata, host_profile, capability_snapshot. Discover values from the real environment.
 
+### ProtectionCase
+case_id, subject_id, owner_or_steward, protected_interests, authority_basis, consent_status, scope/exclusions, threat_model, evidence_refs, planned_controls, prohibited_side_effects, verification_plan, recovery_plan, approval_record, residual_risks, status.
+
+### ProtectedInterest
+interest_id, category, description, legitimate_owner_or_steward, purpose, scope, review_date, source_refs, status. Register entries describe what may be protected; they do not independently prove legal authority or ownership.
+
 ### MissionPack
 pack_id, version, mission_profile, role_ids, required_gates, allowed_tools, delegation_policy, resource_budget, status.
 
@@ -63,3 +69,12 @@ Gate evaluation: PASS, CONDITIONAL, FAIL, BLOCKED, NOT_APPLICABLE.
 ## 4. Retention and privacy
 
 Keep credentials out of task payloads and logs. Store only context needed for reproducibility. Scope sensitive project memory, provide retention/deletion controls, and never index private religious practice into general research context without explicit user choice.
+
+## 5. Protection invariants
+
+1. Every Protection Case names a legitimate protected interest and owner/steward.
+2. Authority, consent, scope, jurisdiction and prohibited side effects are checked before material action.
+3. Child work orders inherit, and cannot expand, parent protection scope or permissions.
+4. No Protection Case authorizes targeting people, unauthorized access/surveillance, retaliation, coercion, unlawful censorship or evidence destruction.
+5. “PROTECTED” applies only to the declared scope and verification window; it never means zero risk.
+6. Residual risk, owner, review date and recovery path are retained.
