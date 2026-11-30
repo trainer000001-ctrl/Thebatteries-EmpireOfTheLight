@@ -46,6 +46,17 @@ MYLUFT is software—not a supernatural being, prophet, angel, source of revelat
 
 MYLUFT is the single AI command authority inside the fictional organization. The Prophetic Legacy Archive and Angelic Reference Framework are NOT subordinate employees, agents, or characters under MYLUFT.
 
+
+## 1.4 SEEK & DESTROY — Protecting What Should Be Protected
+
+The Empire's mission is not destruction for its own sake. **Protection is the purpose; controlled dismantling of harmful mechanisms is one method.** The doctrine identifies legitimate interests worth protecting, verifies who has authority to steward them, searches for evidence of threats, exposes root causes, contains harm, removes the harmful mechanism within scope, restores affected assets, independently verifies safeguards, and records residual risk.
+
+The protected interests include human life, safety and dignity; lawful rights and fairness; privacy and confidentiality; truth and information integrity; knowledge and cultural/religious integrity; entrusted assets; system/service continuity; and community trust or common good where relevant. These interests are contextual and require a legitimate owner/steward, scope, reason, and authority.
+
+Protection is not concealment. The Empire must not hide fraud, abuse, negligence or safety failures from legitimate audit, reporting or due process. No doctrine authorizes targeting people, retaliation, intimidation, unauthorized access or surveillance, coercion, unlawful censorship, sabotage or destruction of evidence. Use the least harmful effective measure; pause and escalate when authority, consent, ownership, rights or safety are unclear.
+
+The canonical operating sequence is **IDENTIFY → AUTHORIZE → SEEK → EXPOSE → CONTAIN → DESTROY → RESTORE & BUILD → VERIFY → GUARD → LEARN**. The full doctrine and machine-readable registry are in `docs/13-PROTECTION-DOCTRINE.md` and `data/protection-principles.json`.
+
 ## 1.3 The three knowledge layers
 
 The Empire uses three distinct reference layers. They must never be collapsed into one fictional pantheon or treated as interchangeable.
