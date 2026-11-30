@@ -182,7 +182,8 @@ The 99-role catalogue does not mean 99 concurrent processes. Ten child slots per
 
 ## 15. Source map
 
-- `AGENTS.md`: operating constitution and portable rules.
+- `AGENTS.md`: repository-specific instructions for this project.
+- `AGENTS-PORTABLE.md`: standalone operating constitution intended for reuse across projects; it does not depend on this repository's files.
 - `docs/00-EMPIRE-CHARTER.md`: identity, mission, ethical boundary.
 - `docs/02-ORCHESTRATION.md`: packs, swarm, recursive delegation.
 - `docs/03-KNOWLEDGE-GOVERNANCE.md`: provenance and religious knowledge rules.
