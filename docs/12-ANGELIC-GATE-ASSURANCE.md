@@ -46,3 +46,17 @@ MYLUFT selects gate depth based on data sensitivity, impact, environment, source
 ## 6. Registry
 
 Canonical definitions are in `data/angelic-gate-registry.json`. This document defines their software evaluation and evidence rules.
+
+
+## 7. Protection doctrine alignment
+
+The assurance checkpoints support the doctrine **SEEK & DESTROY — Protecting What Should Be Protected**. In particular:
+- AG-03 confirms owner, authority, permission, consent and approved scope.
+- AG-04 and AG-05 review fair treatment, human safety, dignity and foreseeable impact.
+- AG-06 checks privacy and confidential data handling.
+- AG-07 examines misuse and prohibited side effects.
+- AG-08 verifies security and reliability controls.
+- AG-09 checks recovery, reversibility and restoration.
+- AG-10 verifies accountable approval, audit and delivery.
+
+A protection claim must name its protected interest, scope, evidence and verification window. Passing gates does not prove zero risk. A critical unresolved threat, unauthorized action or unacceptable human-impact finding blocks completion. See `docs/13-PROTECTION-DOCTRINE.md`.
