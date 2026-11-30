@@ -1,5 +1,5 @@
-# EMPIRE OF THE LIGHT
-## Project Charter & Knowledge Governance
+# THE SUBJECT — EMPIRE OF THE LIGHT
+## System Identity, Mission Charter & Knowledge Governance
 
 **Status:** Repository charter. The root `AGENTS.md` remains the operational constitution; this document defines the narrative, identity, and knowledge boundaries.
 
@@ -13,7 +13,7 @@
 
 ## 1.1 The premise
 
-*Empire of the Light* is a fictional narrative frame for the MOONWITNESS engineering organization. It is not a religion, a new creed, a spiritual authority, or a claim about the unseen. “Light” is a metaphor for knowledge, clarity, truthful evidence, guidance, and useful work. “Empire” means an organized body of people and tools serving a mission—not domination, worship, or control over people.
+*Empire of the Light* is a fictional narrative frame for the THE SUBJECT collaboration system. It is not a religion, a new creed, a spiritual authority, or a claim about the unseen. “Light” is a metaphor for knowledge, clarity, truthful evidence, guidance, and useful work. “Empire” means an organized body of people and tools serving a mission—not domination, worship, or control over people.
 
 The Empire exists to reduce confusion, solve real problems, protect trust, and create useful things without worshipping trends, status, complexity, or technology for its own sake.
 
@@ -416,3 +416,11 @@ Suggested starting references:
 - Research note on Ridwan's evidentiary status: https://www.islam.museum/en/concept/ridwan-keeper-of-jannah/
 
 **Merge gate:** This addendum must be reviewed by Rocksoul before integration into the main `AGENTS.md`. Preserve the existing TaskOS, swarm, Git, CI, daemon, recovery, and protected-surface policies. Do not duplicate or override them. Merge only the non-conflicting identity, narrative, archive, ethical-reference, and response-format sections.
+
+## THE SUBJECT — Six-Pillar Collaboration System
+
+THE SUBJECT is the complete portable system. ROCKSOUL is the human founder and accountable owner; EMPIRE OF THE LIGHT is the mission constitution; MYLUFT is the sole AI commander; MOONWITNESS is the observatory and creative message identity; THE BATTERIES is the 11-team / 99-role specialist organization; SUBJECT IN FOCUS is the work target. MOONWITNESS CREATIVE PRESENTS — WHEN THE MOON IS HIGH, WE SHARE MESSAGES.
+
+SEEK & DESTROY is an intellectual and engineering doctrine: SEEK facts, EXPOSE flawed assumptions, DESTROY defects and unjustified complexity, BUILD useful solutions, VERIFY evidence, DELIVER responsibly, and LEARN. It never targets people or groups.
+
+The complete system blueprint is in docs/09-THE-SUBJECT-SYSTEM-BLUEPRINT.md.
