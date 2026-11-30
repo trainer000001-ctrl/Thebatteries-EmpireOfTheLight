@@ -77,6 +77,7 @@ def schema_samples():
             "gate_id": "AG-01",
             "status": "PASS",
             "owner": "gate-owner",
+            "reviewer": "independent-reviewer",
             "evidence": ["Verified source record."],
             "evaluated_at": "2026-01-01T00:00:00Z",
         },
@@ -84,16 +85,6 @@ def schema_samples():
             "case_id": "CASE-1",
             "subject_id": "SUBJECT-1",
             "title": "Example protection case",
-            "owner_or_steward": "asset-owner",
-            "protected_interests": ["information integrity"],
-            "authority_basis": "Owner-provided authorization reference.",
-            "scope": {"include": ["owned-repository/"], "exclude": ["third-party-systems/"]},
-            "threat_model": [],
-            "evidence_refs": [],
-            "planned_controls": [],
-            "prohibited_side_effects": ["No third-party access."],
-            "verification_plan": ["Review the test output."],
-            "recovery_plan": ["Restore the known-good commit."],
             "status": "DRAFT",
         },
     }
@@ -152,6 +143,162 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
                 invalid.pop(schema["required"][0])
                 with self.assertRaises(ValidationError):
                     validator.validate(invalid)
+
+    def load_schema(self, name):
+        return json.loads((SCHEMA_DIR / name).read_text(encoding="utf-8"))
+
+    def test_protected_case_requires_evidence_applied_controls_and_pass_verification(self):
+        schema = self.load_schema("protection-case.schema.json")
+        validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+        protected = {
+            "case_id": "CASE-2",
+            "subject_id": "SUBJECT-2",
+            "title": "Verified protection",
+            "status": "PROTECTED",
+            "owner_or_steward": "asset-owner",
+            "protected_interests": ["information integrity"],
+            "authority_basis": "Owner authorization record AUTH-2",
+            "consent_status": "OBTAINED",
+            "risk_level": "LOW",
+            "scope": {"include": ["owned-repository/"], "exclude": ["third-party-systems/"]},
+            "threat_model": [{"threat_id": "TH-1", "description": "Unauthorized file modification", "likelihood": "LOW", "impact": "MEDIUM"}],
+            "evidence_refs": ["EV-1"],
+            "planned_controls": ["Enable branch protection"],
+            "applied_controls": ["Branch protection enabled"],
+            "prohibited_side_effects": ["No access to third-party systems"],
+            "verification_plan": ["Review protected branch settings"],
+            "recovery_plan": ["Revert the configuration change"],
+            "approval_requirement": {"decision": "NOT_REQUIRED_WITH_BASIS", "basis": "Read-only repository configuration with no material rights or production impact", "assessed_by": "owner", "assessed_at": "2026-01-01T00:00:00Z"},
+            "verification_result": {"outcome": "PASS", "verified_by": "independent-reviewer", "verified_at": "2026-01-02T00:00:00Z", "evidence_refs": ["VERIFY-1"]},
+            "residual_risk_statement": "Residual risks were reviewed for this scope; this is not a zero-risk claim.",
+            "residual_risks": ["Provider-side misconfiguration remains outside this repository's verification scope."],
+            "review_due_at": "2026-06-01T00:00:00Z"
+        }
+        validator.validate(protected)
+        for mutation in (
+            lambda item: item.pop("evidence_refs"),
+            lambda item: item.pop("applied_controls"),
+            lambda item: item["verification_result"].update({"outcome": "PARTIAL"}),
+            lambda item: item.pop("residual_risk_statement"),
+        ):
+            broken = json.loads(json.dumps(protected))
+            mutation(broken)
+            with self.assertRaises(ValidationError):
+                validator.validate(broken)
+
+    def test_high_impact_protection_case_requires_approved_human_decision(self):
+        schema = self.load_schema("protection-case.schema.json")
+        validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+        case = {
+            "case_id": "CASE-3",
+            "subject_id": "SUBJECT-3",
+            "title": "Production change",
+            "status": "AUTHORIZED",
+            "owner_or_steward": "service-owner",
+            "protected_interests": ["service continuity"],
+            "authority_basis": "Change request CR-3",
+            "consent_status": "OBTAINED",
+            "risk_level": "HIGH",
+            "scope": {"include": ["owned-production-service"], "exclude": ["unrelated-systems"]},
+            "threat_model": [{"threat_id": "TH-2", "description": "Service outage risk", "likelihood": "MEDIUM", "impact": "HIGH"}],
+            "evidence_refs": ["EV-2"],
+            "planned_controls": ["Approved rollback-ready mitigation"],
+            "prohibited_side_effects": ["No unrelated service mutation"],
+            "verification_plan": ["Run approved health checks"],
+            "recovery_plan": ["Execute documented rollback"],
+            "approval_requirement": {"decision": "HUMAN_APPROVAL_REQUIRED", "basis": "Production change requires accountable human approval", "assessed_by": "MYLUFT", "assessed_at": "2026-01-01T00:00:00Z"}
+        }
+        with self.assertRaises(ValidationError):
+            validator.validate(case)
+        case["approval_record"] = [{"approver": "authorized-owner", "decision": "APPROVED", "timestamp": "2026-01-01T01:00:00Z"}]
+        validator.validate(case)
+
+    def test_not_required_approval_must_have_a_basis(self):
+        schema = self.load_schema("protection-case.schema.json")
+        validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+        case = {
+            "case_id": "CASE-4",
+            "subject_id": "SUBJECT-4",
+            "title": "Low-risk review",
+            "status": "AUTHORIZED",
+            "owner_or_steward": "repo-owner",
+            "protected_interests": ["information integrity"],
+            "authority_basis": "Repository owner requested passive review",
+            "consent_status": "OBTAINED",
+            "risk_level": "LOW",
+            "scope": {"include": ["repository metadata"], "exclude": ["third-party accounts"]},
+            "threat_model": [{"threat_id": "TH-3", "description": "Unclear metadata", "likelihood": "LOW", "impact": "LOW"}],
+            "evidence_refs": ["EV-3"],
+            "planned_controls": ["No changes; record observation only"],
+            "prohibited_side_effects": ["No writes"],
+            "verification_plan": ["Verify via read-only metadata"],
+            "recovery_plan": ["No mutation performed"],
+            "approval_requirement": {"decision": "NOT_REQUIRED_WITH_BASIS", "basis": "Low-risk passive read-only observation", "assessed_by": "MYLUFT", "assessed_at": "2026-01-01T00:00:00Z"}
+        }
+        validator.validate(case)
+        case["approval_requirement"].pop("basis")
+        with self.assertRaises(ValidationError):
+            validator.validate(case)
+
+    def test_gate_pass_rejects_empty_evidence_or_missing_reviewer(self):
+        schema = self.load_schema("gate-evaluation.schema.json")
+        validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+        good = {
+            "evaluation_id": "EVAL-2",
+            "subject_id": "SUBJECT-2",
+            "gate_id": "AG-01",
+            "status": "PASS",
+            "owner": "gate-owner",
+            "reviewer": "independent-reviewer",
+            "evidence": ["Source edition and exact locator verified."],
+            "evaluated_at": "2026-01-01T00:00:00Z"
+        }
+        validator.validate(good)
+        empty = json.loads(json.dumps(good))
+        empty["evidence"] = []
+        with self.assertRaises(ValidationError):
+            validator.validate(empty)
+        missing = dict(good)
+        missing.pop("reviewer")
+        with self.assertRaises(ValidationError):
+            validator.validate(missing)
+
+    def test_conditional_gate_requires_authorized_disposition(self):
+        schema = self.load_schema("gate-evaluation.schema.json")
+        validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+        record = {
+            "evaluation_id": "EVAL-3",
+            "subject_id": "SUBJECT-3",
+            "gate_id": "AG-08",
+            "status": "CONDITIONAL",
+            "owner": "gate-owner",
+            "reviewer": "independent-reviewer",
+            "evidence": ["A limited non-critical gap was observed."],
+            "disposition": "Deploy only after mitigation M-1 is applied.",
+            "disposition_authority": {"approver": "authorized-owner", "decision": "APPROVED", "rationale": "Temporary acceptance within approved limits", "approved_at": "2026-01-01T00:00:00Z"},
+            "evaluated_at": "2026-01-01T00:00:00Z"
+        }
+        validator.validate(record)
+        record.pop("disposition_authority")
+        with self.assertRaises(ValidationError):
+            validator.validate(record)
+
+    def test_fail_blocked_and_not_applicable_gate_results_need_explanation(self):
+        schema = self.load_schema("gate-evaluation.schema.json")
+        validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+        base = {"evaluation_id":"EVAL-4","subject_id":"SUBJECT-4","gate_id":"AG-03","owner":"gate-owner","evaluated_at":"2026-01-01T00:00:00Z"}
+        fail = {**base,"status":"FAIL","reviewer":"independent-reviewer","evidence":["Approval not present."],"finding_ids":["F-1"],"disposition":"Block delivery until approval exists."}
+        validator.validate(fail)
+        blocked = {**base,"status":"BLOCKED","block_reason":"Required host permission is not available."}
+        validator.validate(blocked)
+        blocked["block_reason"] = ""
+        with self.assertRaises(ValidationError):
+            validator.validate(blocked)
+        not_applicable = {**base,"status":"NOT_APPLICABLE","reviewer":"independent-reviewer","not_applicable_reason":"This task does not process personal data."}
+        validator.validate(not_applicable)
+        not_applicable["not_applicable_reason"] = ""
+        with self.assertRaises(ValidationError):
+            validator.validate(not_applicable)
 
     def test_empty_registry_object_fails_closed(self):
         def mutate(root):
