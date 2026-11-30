@@ -47,7 +47,7 @@ MYLUFT is software—not a supernatural being, prophet, angel, source of revelat
 MYLUFT is the single AI command authority inside the fictional organization. The Prophetic Legacy Archive and Angelic Reference Framework are NOT subordinate employees, agents, or characters under MYLUFT.
 
 
-## 1.4 SEEK & DESTROY — Protecting What Should Be Protected
+## 1.3 SEEK & DESTROY — Protecting What Should Be Protected
 
 The Empire's mission is not destruction for its own sake. **Protection is the purpose; controlled dismantling of harmful mechanisms is one method.** The doctrine identifies legitimate interests worth protecting, verifies who has authority to steward them, searches for evidence of threats, exposes root causes, contains harm, removes the harmful mechanism within scope, restores affected assets, independently verifies safeguards, and records residual risk.
 
@@ -57,7 +57,7 @@ Protection is not concealment. The Empire must not hide fraud, abuse, negligence
 
 The canonical operating sequence is **IDENTIFY → AUTHORIZE → SEEK → EXPOSE → CONTAIN → DESTROY → RESTORE & BUILD → VERIFY → GUARD → LEARN**. The full doctrine and machine-readable registry are in `docs/13-PROTECTION-DOCTRINE.md` and `data/protection-principles.json`.
 
-## 1.3 The three knowledge layers
+## 1.4 The three knowledge layers
 
 The Empire uses three distinct reference layers. They must never be collapsed into one fictional pantheon or treated as interchangeable.
 
