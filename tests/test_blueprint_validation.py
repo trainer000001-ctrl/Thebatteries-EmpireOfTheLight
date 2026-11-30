@@ -199,6 +199,71 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("unknown gate ID", result.stdout)
 
+    def test_team_must_have_exactly_nine_roles_even_when_team_id_is_valid(self):
+        def mutate(root):
+            path = root / "data/asmaul-husna-role-registry.json"
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            payload["roles"][0]["team_id"] = "T02"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+        result = self.run_in_sandbox(mutate)
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("must have exactly 9 assigned roles", result.stdout)
+
+    def test_pack_functional_title_must_match_canonical_role(self):
+        def mutate(root):
+            path = root / "data/mission-pack-registry.json"
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            payload["packs"][0]["members"][0]["functional_title"] = "Altered Title"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+        result = self.run_in_sandbox(mutate)
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("functional_title", result.stdout)
+
+    def test_pack_team_id_must_match_canonical_role(self):
+        def mutate(root):
+            path = root / "data/mission-pack-registry.json"
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            payload["packs"][0]["members"][0]["team_id"] = "T02"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+        result = self.run_in_sandbox(mutate)
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("team_id", result.stdout)
+
+    def test_pack_cannot_duplicate_a_role_template(self):
+        def mutate(root):
+            path = root / "data/mission-pack-registry.json"
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            payload["packs"][0]["members"][1] = dict(payload["packs"][0]["members"][0])
+            path.write_text(json.dumps(payload), encoding="utf-8")
+        result = self.run_in_sandbox(mutate)
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("must not be duplicated", result.stdout)
+
+    def test_provider_scripture_reference_must_exist(self):
+        def mutate(root):
+            path = root / "data/scripture-tools-registry.json"
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            payload["providers"][0]["scripture_ids"].append("not-a-scripture")
+            path.write_text(json.dumps(payload), encoding="utf-8")
+        result = self.run_in_sandbox(mutate)
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("unknown/invalid scripture_id", result.stdout)
+
+    def test_invalid_draft_schema_is_rejected_by_repository_validator(self):
+        def mutate(root):
+            path = root / "schemas/intentional-invalid.schema.json"
+            path.write_text(
+                json.dumps({
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "$id": "urn:test:invalid-schema",
+                    "type": "not-a-json-schema-type",
+                }),
+                encoding="utf-8",
+            )
+        result = self.run_in_sandbox(mutate)
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("invalid Draft 2020-12 schema", result.stdout)
+
     def test_role_must_reference_existing_team_and_team_has_nine_roles(self):
         def mutate(root):
             path = root / "data/asmaul-husna-role-registry.json"
