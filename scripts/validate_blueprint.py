@@ -96,39 +96,38 @@ def validate_cross_registry_integrity(roles_doc, packs_doc, gates_doc, scripture
     # The role catalogue is the canonical source for role and team identity.
     team_ids = [team.get("team_id") for team in teams]
     team_names = [team.get("name") for team in teams]
-    check(len(team_ids) == len(set(team_ids)), "Role registry: team IDs must be unique")
-    check(len(team_names) == len(set(team_names)), "Role registry: team names must be unique")
+    valid_team_ids = [value for value in team_ids if isinstance(value, str) and value]
+    valid_team_names = [value for value in team_names if isinstance(value, str) and value]
+    check(len(valid_team_ids) == len(team_ids), "Role registry: every team must have a non-empty string team_id")
+    check(len(valid_team_names) == len(team_names), "Role registry: every team must have a non-empty string name")
+    check(len(valid_team_ids) == len(set(valid_team_ids)), "Role registry: team IDs must be unique")
+    check(len(valid_team_names) == len(set(valid_team_names)), "Role registry: team names must be unique")
 
-    known_team_ids = {team_id for team_id in team_ids if isinstance(team_id, str) and team_id}
+    known_team_ids = set(valid_team_ids)
     role_by_number = {}
-    role_by_id = {}
     assigned_counts = {team_id: 0 for team_id in known_team_ids}
 
     for index, role in enumerate(roles):
         role_number = role.get("number")
         role_id = role.get("functional_role_id")
         team_id = role.get("team_id")
-        check(isinstance(role_number, int) and not isinstance(role_number, bool),
-              f"Role registry: role at index {index} must have an integer number")
-        check(isinstance(role_id, str) and bool(role_id),
-              f"Role registry: role at index {index} must have a non-empty functional_role_id")
-        check(team_id in known_team_ids,
-              f"Role registry: role #{role_number} references unknown team_id {team_id!r}")
-        if isinstance(role_number, int) and not isinstance(role_number, bool):
-            check(role_number not in role_by_number,
-                  f"Role registry: duplicate role number {role_number}")
+        number_is_valid = isinstance(role_number, int) and not isinstance(role_number, bool)
+        role_id_is_valid = isinstance(role_id, str) and bool(role_id)
+        team_id_is_valid = isinstance(team_id, str) and team_id in known_team_ids
+        check(number_is_valid, f"Role registry: role at index {index} must have an integer number")
+        check(role_id_is_valid, f"Role registry: role at index {index} must have a non-empty functional_role_id")
+        check(team_id_is_valid, f"Role registry: role #{role_number} references unknown/invalid team_id {team_id!r}")
+
+        if number_is_valid:
+            check(role_number not in role_by_number, f"Role registry: duplicate role number {role_number}")
             role_by_number.setdefault(role_number, role)
-        if isinstance(role_id, str) and role_id:
-            check(role_id not in role_by_id,
-                  f"Role registry: duplicate functional_role_id {role_id}")
-            role_by_id.setdefault(role_id, role)
-        if team_id in assigned_counts:
+        if team_id_is_valid:
             assigned_counts[team_id] += 1
 
     for team in teams:
         team_id = team.get("team_id")
-        if isinstance(team_id, str) and team_id:
-            actual_count = assigned_counts.get(team_id, 0)
+        if isinstance(team_id, str) and team_id in assigned_counts:
+            actual_count = assigned_counts[team_id]
             check(actual_count == 9,
                   f"Role registry: team {team_id} must have exactly 9 assigned roles; found {actual_count}")
             check(team.get("role_count") == actual_count,
@@ -136,22 +135,33 @@ def validate_cross_registry_integrity(roles_doc, packs_doc, gates_doc, scripture
 
     # Every Pack member must resolve to exactly one canonical role record.
     pack_ids = [pack.get("pack_id") for pack in packs]
-    check(len(pack_ids) == len(set(pack_ids)), "Mission Pack registry: pack IDs must be unique")
+    valid_pack_ids = [value for value in pack_ids if isinstance(value, str) and value]
+    check(len(valid_pack_ids) == len(pack_ids), "Mission Pack registry: every Pack must have a non-empty string pack_id")
+    check(len(valid_pack_ids) == len(set(valid_pack_ids)), "Mission Pack registry: pack IDs must be unique")
+
     for pack in packs:
         pack_id = pack.get("pack_id", "<unknown>")
         members = pack.get("members", [])
+        if not isinstance(members, list) or any(not isinstance(member, dict) for member in members):
+            check(False, f"Mission Pack {pack_id}: members must be an array of objects")
+            continue
+
         member_numbers = [member.get("role_number") for member in members]
         member_ids = [member.get("role_id") for member in members]
-        check(len(member_numbers) == len(set(member_numbers)),
+        valid_numbers = [value for value in member_numbers if isinstance(value, int) and not isinstance(value, bool)]
+        valid_ids = [value for value in member_ids if isinstance(value, str) and value]
+        check(len(valid_numbers) == len(member_numbers), f"Mission Pack {pack_id}: every role_number must be an integer")
+        check(len(valid_ids) == len(member_ids), f"Mission Pack {pack_id}: every role_id must be a non-empty string")
+        check(len(valid_numbers) == len(set(valid_numbers)),
               f"Mission Pack {pack_id}: role_number values must not be duplicated")
-        check(len(member_ids) == len(set(member_ids)),
+        check(len(valid_ids) == len(set(valid_ids)),
               f"Mission Pack {pack_id}: role_id values must not be duplicated")
 
         for member in members:
             role_number = member.get("role_number")
-            canonical = role_by_number.get(role_number)
+            canonical = role_by_number.get(role_number) if isinstance(role_number, int) and not isinstance(role_number, bool) else None
             if canonical is None:
-                check(False, f"Mission Pack {pack_id}: unknown role_number {role_number!r}")
+                check(False, f"Mission Pack {pack_id}: unknown/invalid role_number {role_number!r}")
                 continue
             for field, canonical_field in (
                 ("role_id", "functional_role_id"),
@@ -163,24 +173,47 @@ def validate_cross_registry_integrity(roles_doc, packs_doc, gates_doc, scripture
                 check(actual == expected,
                       f"Mission Pack {pack_id}: role #{role_number} {field}={actual!r}; canonical value is {expected!r}")
 
+        pack_gates = pack.get("gates", [])
+        if not isinstance(pack_gates, list):
+            check(False, f"Mission Pack {pack_id}: gates must be an array")
+            continue
+        for gate_id in pack_gates:
+            check(isinstance(gate_id, str) and gate_id in known_gate_ids,
+                  f"Mission Pack {pack_id}: unknown/invalid gate ID {gate_id!r}")
+
     # Pack gate references must resolve to the canonical Angelic Gate registry.
     gate_ids = [gate.get("gate_id") for gate in gates]
-    check(len(gate_ids) == len(set(gate_ids)), "Angelic Gate registry: gate IDs must be unique")
-    known_gate_ids = {gate_id for gate_id in gate_ids if isinstance(gate_id, str)}
+    valid_gate_ids = [value for value in gate_ids if isinstance(value, str) and value]
+    check(len(valid_gate_ids) == len(gate_ids), "Angelic Gate registry: every gate must have a non-empty string gate_id")
+    check(len(valid_gate_ids) == len(set(valid_gate_ids)), "Angelic Gate registry: gate IDs must be unique")
+    known_gate_ids = set(valid_gate_ids)
+    # Pack gates are checked after the canonical set is assembled.
     for pack in packs:
-        for gate_id in pack.get("gates", []):
-            check(gate_id in known_gate_ids,
-                  f"Mission Pack {pack.get('pack_id', '<unknown>')}: unknown gate ID {gate_id!r}")
+        pack_gates = pack.get("gates", [])
+        if isinstance(pack_gates, list):
+            for gate_id in pack_gates:
+                check(isinstance(gate_id, str) and gate_id in known_gate_ids,
+                      f"Mission Pack {pack.get('pack_id', '<unknown>')}: unknown/invalid gate ID {gate_id!r}")
 
     # Provider scripture references must resolve to registered scripture IDs.
     scripture_ids = {
         source.get("id") for source in sources
         if isinstance(source.get("id"), str) and source.get("id")
     }
+    source_ids = [source.get("id") for source in sources]
+    valid_source_ids = [value for value in source_ids if isinstance(value, str) and value]
+    check(len(valid_source_ids) == len(source_ids), "Scripture registry: every source must have a non-empty string id")
+    check(len(valid_source_ids) == len(set(valid_source_ids)), "Scripture registry: source IDs must be unique")
+
     provider_ids = [provider.get("provider_id") for provider in providers]
+    valid_provider_ids = [value for value in provider_ids if isinstance(value, str) and value]
     tool_ids = [tool.get("tool_id") for tool in proposed_tools]
-    check(len(provider_ids) == len(set(provider_ids)), "Scripture tools registry: provider IDs must be unique")
-    check(len(tool_ids) == len(set(tool_ids)), "Scripture tools registry: proposed tool IDs must be unique")
+    valid_tool_ids = [value for value in tool_ids if isinstance(value, str) and value]
+    check(len(valid_provider_ids) == len(provider_ids), "Scripture tools registry: every provider must have a non-empty string provider_id")
+    check(len(valid_tool_ids) == len(tool_ids), "Scripture tools registry: every proposed tool must have a non-empty string tool_id")
+    check(len(valid_provider_ids) == len(set(valid_provider_ids)), "Scripture tools registry: provider IDs must be unique")
+    check(len(valid_tool_ids) == len(set(valid_tool_ids)), "Scripture tools registry: proposed tool IDs must be unique")
+
     for provider in providers:
         provider_id = provider.get("provider_id", "<unknown>")
         referenced_ids = provider.get("scripture_ids", [])
@@ -188,8 +221,8 @@ def validate_cross_registry_integrity(roles_doc, packs_doc, gates_doc, scripture
               f"Scripture provider {provider_id}: scripture_ids must be an array")
         if isinstance(referenced_ids, list):
             for scripture_id in referenced_ids:
-                check(scripture_id in scripture_ids,
-                      f"Scripture provider {provider_id}: unknown scripture_id {scripture_id!r}")
+                check(isinstance(scripture_id, str) and scripture_id in scripture_ids,
+                      f"Scripture provider {provider_id}: unknown/invalid scripture_id {scripture_id!r}")
 
 REQUIRED = [
     "AGENTS.md", "AGENTS-PORTABLE.md", "README.md",
