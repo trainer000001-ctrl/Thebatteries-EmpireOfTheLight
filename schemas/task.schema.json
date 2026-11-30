@@ -105,6 +105,24 @@
     },
     "delivery": {
       "type": "object"
+    },
+    "protection_case_id": {
+      "type": "string"
+    },
+    "protected_interest_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "authority_scope": {
+      "type": "string"
+    },
+    "prohibited_side_effects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     }
   }
 }

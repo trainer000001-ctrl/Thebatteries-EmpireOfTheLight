@@ -104,3 +104,10 @@ The critic attacks framing, assumptions, prior art, architecture, security, priv
 ## 8. Honest statistics
 
 Report role templates, requested agents, actual spawned runs, queued, active, completed, failed, interrupted, cancelled, child requests, authorized/rejected spawns, depth, and resource usage separately. Never report the 99 catalogue as 99 live workers.
+
+
+## 9. Protection inheritance
+
+For missions that materially affect people, data, credentials, security, privacy, production, physical safety, knowledge integrity or entrusted assets, MYLUFT must create a Protection Case before Pack activation. The case defines legitimate protected interests, owner/steward, authority, consent, scope, exclusions, threat model, evidence, safeguards, unacceptable side effects, verification and recovery.
+
+Every Battery worker and recursively approved child inherits the Protection Case reference and the same or narrower permissions. No child can widen scope, access a new asset, perform active testing, mutate production, or touch third-party systems without a new explicit authorization. MYLUFT rejects or escalates unclear requests. This requirement does not mean every low-risk task needs heavyweight security paperwork; record a proportionate no-special-case rationale when appropriate.

@@ -55,3 +55,8 @@ Build one end-to-end Subject Cycle:
 ## 7. Git delivery
 
 Inspect branch, remotes, status and diff. Stage only owned paths. Run local checks; make atomic commits; push non-force to the verified authorized branch; monitor exact-SHA CI. Follow actual repository rules for merge, release and deployment.
+
+
+## 8. Protection Doctrine
+
+For security, privacy, production, data, asset, incident, or materially protective work, read `docs/13-PROTECTION-DOCTRINE.md` and inspect the Protection Case schema/registry. Verify authority, consent, scope, evidence, safeguards, recovery and required approvals before action. In another project where these assets are absent, apply the self-contained Protection Preflight rules in AGENTS.md; do not assume the original THE SUBJECT runtime or providers exist.

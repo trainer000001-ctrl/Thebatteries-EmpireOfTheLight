@@ -1,0 +1,218 @@
+{
+  "registry_id": "protection-principles",
+  "version": "1.0.0",
+  "system": "THE SUBJECT",
+  "doctrine": "SEEK & DESTROY — Protecting What Should Be Protected",
+  "purpose": "Identify and protect legitimate human, informational, operational, and entrusted interests by finding threats, exposing causes, safely dismantling harmful mechanisms, restoring what matters, and verifying the protection.",
+  "definition": {
+    "seek": "Find what is valuable, what is entrusted, what is at risk, and what evidence shows the threat.",
+    "expose": "Make the root cause, attack path, failure mode, misinformation, misuse, or harmful mechanism understandable and reviewable.",
+    "destroy": "Dismantle or remove the harmful mechanism, defect, false assumption, unsafe process, or unjustified exposure within authorized scope. Never target people or groups.",
+    "protect": "Preserve or restore the legitimate interest with proportionate, least-harmful, reversible controls and accountable stewardship."
+  },
+  "protected_interests": [
+    {
+      "id": "PI-HUMAN-DIGNITY",
+      "name": "Human life, safety and dignity",
+      "description": "Physical and psychological safety, dignity, consent, autonomy, accessibility and freedom from exploitation.",
+      "examples": [
+        "safe user experience",
+        "harm prevention",
+        "dignified treatment",
+        "consent-respecting workflows"
+      ]
+    },
+    {
+      "id": "PI-RIGHTS-JUSTICE",
+      "name": "Rights, fairness and due process",
+      "description": "Lawful rights, fair treatment, accountability, non-discrimination and legitimate review.",
+      "examples": [
+        "fair access",
+        "appeal and correction paths",
+        "proportionate enforcement",
+        "accountability records"
+      ]
+    },
+    {
+      "id": "PI-PRIVACY",
+      "name": "Privacy and confidentiality",
+      "description": "Personal information, private communications and entrusted confidential data, subject to lawful duties and legitimate accountability.",
+      "examples": [
+        "data minimization",
+        "access control",
+        "retention limits",
+        "consent and purpose limitation"
+      ]
+    },
+    {
+      "id": "PI-TRUTH",
+      "name": "Truth and information integrity",
+      "description": "Accuracy, evidence, provenance, honest metrics, source fidelity and protection from fraud or misinformation.",
+      "examples": [
+        "verified claims",
+        "traceable evidence",
+        "anti-fraud controls",
+        "transparent corrections"
+      ]
+    },
+    {
+      "id": "PI-KNOWLEDGE",
+      "name": "Knowledge and cultural/religious integrity",
+      "description": "Accurate preservation, attribution, contextual handling and lawful use of scripture, scholarship, cultural records and intellectual work.",
+      "examples": [
+        "scripture source fidelity",
+        "edition/rights metadata",
+        "citation integrity",
+        "preservation of source context"
+      ]
+    },
+    {
+      "id": "PI-TRUSTED-ASSETS",
+      "name": "Entrusted assets and resources",
+      "description": "Data, credentials, intellectual property, funds, equipment and other assets entrusted to a legitimate owner or steward.",
+      "examples": [
+        "secrets protection",
+        "asset inventory",
+        "least privilege",
+        "authorized custody"
+      ]
+    },
+    {
+      "id": "PI-CONTINUITY",
+      "name": "System and service continuity",
+      "description": "Availability, reliability, recoverability, resilience and safe operation of services on which people depend.",
+      "examples": [
+        "backup and restore",
+        "incident recovery",
+        "dependency resilience",
+        "rollback"
+      ]
+    },
+    {
+      "id": "PI-COMMON-GOOD",
+      "name": "Community trust and common good",
+      "description": "Fair collaboration, public benefit, accessibility, healthy shared spaces and environmental or community interests where relevant.",
+      "examples": [
+        "abuse prevention",
+        "accessible systems",
+        "transparent governance",
+        "sustainable resource use"
+      ]
+    }
+  ],
+  "operating_principles": [
+    "Protection must have a named legitimate interest, owner or accountable steward, scope, and reason.",
+    "Protection is not concealment: do not shield wrongdoing, fraud, abuse, negligence, or unlawful conduct from legitimate reporting, audit, criticism, or accountability.",
+    "Use the least harmful effective measure; prefer prevention, containment, repair, and reversible controls over destructive changes.",
+    "Verify authority, permission, consent, jurisdiction, and ownership before inspecting or changing protected assets.",
+    "Do not infer that ownership of a system grants permission to access unrelated people, accounts, networks, or data.",
+    "Do not conduct unauthorized surveillance, retaliation, coercion, doxxing, credential theft, intrusion, sabotage, or censorship.",
+    "A security test must be explicitly authorized, scoped, and controlled; otherwise use passive review, synthetic data, or a safe reproduction environment.",
+    "Record uncertainty, side effects, residual risk, and the person responsible for approval.",
+    "When human safety, rights, or privacy conflict, pause and escalate to the proper human authority rather than silently choosing.",
+    "Protection does not mean preserving every existing process; harmful or illegitimate practices may require correction and accountable change."
+  ],
+  "mission_cycle": [
+    {
+      "step": 1,
+      "code": "IDENTIFY",
+      "action": "Define the Subject in Focus and the legitimate interests that need protection."
+    },
+    {
+      "step": 2,
+      "code": "AUTHORIZE",
+      "action": "Confirm owner, authority, consent, scope, jurisdiction, and prohibited actions."
+    },
+    {
+      "step": 3,
+      "code": "SEEK",
+      "action": "Gather proportionate evidence about assets, threats, weaknesses, and context."
+    },
+    {
+      "step": 4,
+      "code": "EXPOSE",
+      "action": "Explain root cause, exploitability, failure mode, impact, uncertainty, and affected interests."
+    },
+    {
+      "step": 5,
+      "code": "CONTAIN",
+      "action": "Limit ongoing harm with the least disruptive authorized control."
+    },
+    {
+      "step": 6,
+      "code": "DESTROY",
+      "action": "Remove or dismantle the harmful mechanism or defect within the approved environment and scope."
+    },
+    {
+      "step": 7,
+      "code": "RESTORE & BUILD",
+      "action": "Recover affected assets and implement durable, proportionate safeguards."
+    },
+    {
+      "step": 8,
+      "code": "VERIFY",
+      "action": "Test effectiveness, regression, recovery, rights, privacy, and unintended side effects."
+    },
+    {
+      "step": 9,
+      "code": "GUARD",
+      "action": "Define monitoring, owner, expiry/review date, and escalation path where needed."
+    },
+    {
+      "step": 10,
+      "code": "LEARN",
+      "action": "Record evidence, decisions, outcomes, residual risks, and lessons with appropriate retention."
+    }
+  ],
+  "prohibited_interpretations": [
+    "SEEK & DESTROY does not mean targeting, harming, intimidating, or attacking people or groups.",
+    "Protection does not authorize retaliation, vigilantism, unlawful censorship, coercive control, or intrusive surveillance.",
+    "Do not destroy, alter, or erase evidence to protect a reputation or conceal accountability.",
+    "Do not perform real-world intrusion or offensive action without explicit legal authorization and a bounded test environment.",
+    "Do not claim complete protection or zero risk; describe tested scope and residual risk."
+  ],
+  "required_case_fields": [
+    "case_id",
+    "subject_id",
+    "protected_interests",
+    "owner_or_steward",
+    "authority_basis",
+    "scope",
+    "threat_model",
+    "evidence_refs",
+    "planned_controls",
+    "prohibited_side_effects",
+    "verification_plan",
+    "recovery_plan",
+    "approval_record",
+    "status"
+  ],
+  "status_values": [
+    "DRAFT",
+    "INTAKE",
+    "AUTHORITY_REVIEW",
+    "THREAT_MODEL",
+    "MITIGATION_PLANNED",
+    "AUTHORIZED",
+    "EXECUTING",
+    "VERIFYING",
+    "PROTECTED",
+    "PARTIALLY_PROTECTED",
+    "BLOCKED",
+    "CLOSED"
+  ],
+  "review_policy": {
+    "human_approval_required_for": [
+      "high-impact changes",
+      "production actions",
+      "destructive or irreversible actions",
+      "sensitive personal data",
+      "third-party systems or assets",
+      "lawful rights or safety trade-offs"
+    ],
+    "critical_unresolved_harm_blocks_completion": true,
+    "residual_risk_must_be_recorded": true,
+    "no_claim_of_zero_risk": true,
+    "revalidation_required_after_material_change": true
+  }
+}

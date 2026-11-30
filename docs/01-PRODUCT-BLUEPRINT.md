@@ -3,6 +3,7 @@
 **Creative presentation:** MOONWITNESS CREATIVE PRESENTS  
 **Tagline:** WHEN THE MOON IS HIGH — WE SHARE MESSAGES  
 **System:** THE SUBJECT · **Mission:** SEEK & DESTROY  
+**Purpose:** PROTECTING WHAT SHOULD BE PROTECTED  
 **Human owner:** ROCKSOUL · **AI commander:** MYLUFT
 
 ## 1. Product thesis
@@ -58,13 +59,18 @@ Independent adversarial review, P0-P3 findings, acceptance criteria, verificatio
 ### 3.12 Delivery & Learning
 Atomic commits, authorized push, exact-SHA CI, release gates, audit trail, handoff, source provenance and institutional learning.
 
+### 3.13 Protection & Resilience
+
+Protection Case intake; protected-interest register; authority/consent/scope checks; threat model and evidence; proportional containment; authorized removal of harmful mechanisms; restoration; security/privacy/human-impact verification; residual-risk register; review and recovery. This module protects legitimate interests and does not conceal misconduct or authorize retaliation, intrusion, coercion or unauthorized surveillance.
+
 ## 4. Primary user journeys
 
 1. **Investigate:** intake → context → capability discovery → relevant research → evidence-based answer.
 2. **Explore a product:** problem → prior art → user reality → options → critic → build/no-build decision → experiment.
 3. **Implement:** Subject Brief → Pack → work orders/DAG → parallel execution → integration → independent verification → gates → approval → delivery.
-4. **Study scripture:** identify source type → retrieve exact passage/edition → verify locator and rights → separate text, translation and interpretation → cite uncertainty.
-5. **Recover:** detect → preserve state → classify → assign bounded repair → verify → update lifecycle and learning record.
+4. **Protect an interest:** identify legitimate protected interests → verify authority, consent and scope → seek/expose threats → contain and dismantle harmful mechanisms → restore → independently verify → record residual risk.
+5. **Study scripture:** identify source type → retrieve exact passage/edition → verify locator and rights → separate text, translation and interpretation → cite uncertainty.
+6. **Recover:** detect → preserve state → classify → assign bounded repair → verify → update lifecycle and learning record.
 
 ## 5. Core domain entities
 
