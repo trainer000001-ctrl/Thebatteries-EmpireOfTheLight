@@ -76,4 +76,4 @@ python3 -m unittest discover -s tests -v
 python3 scripts/validate_blueprint.py
 ```
 
-The validator fails closed when required registries are missing, empty, malformed, or have the wrong root/field types. It validates every `schemas/*.schema.json` document against JSON Schema Draft 2020-12 and checks canonical cross-references between role/team registries, Mission Packs, Angelic Gates, and scripture providers. Regression tests include valid and invalid schema instances and deliberately corrupted registry copies.
+The validator fails closed when required registries are missing, empty, malformed, or have the wrong root/field types. It validates every `schemas/*.schema.json` document against JSON Schema Draft 2020-12 and checks canonical cross-references between role/team registries, Mission Packs, Angelic Gates, and scripture providers. Regression tests include valid and invalid schema instances and deliberately corrupted registry copies. These checks do not prove live agent spawning, threat detection, provider availability, religious interpretation, or runtime behavior.
