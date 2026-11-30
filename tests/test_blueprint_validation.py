@@ -529,7 +529,7 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         verify_sample = schema_samples()["verification-run.schema.json"]
         delivery_sample = schema_samples()["delivery-record.schema.json"]
         verify.validate(verify_sample)
-        delivery.validate(delivery_sample)
+        deliver.validate(delivery_sample)
         broken_verify = dict(verify_sample)
         broken_verify["commit_sha"] = "not-a-sha"
         with self.assertRaises(ValidationError):
