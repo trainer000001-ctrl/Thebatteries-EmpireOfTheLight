@@ -1,0 +1,440 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "lifecycle-registry",
+  "purpose": "Canonical state vocabularies and permitted transitions. Schema validation checks state membership; runtime guards must enforce transition authorization and record transition history.",
+  "state_machines": [
+    {
+      "aggregate": "Subject",
+      "schema_path": "schemas/subject.schema.json",
+      "status_property": "status",
+      "states": [
+        "INTAKE",
+        "CONTEXT",
+        "DISCOVERY",
+        "RESEARCH",
+        "DECISION",
+        "READY",
+        "EXECUTING",
+        "INTEGRATING",
+        "REVIEW",
+        "VERIFIED",
+        "APPROVAL",
+        "DELIVERY",
+        "LEARNED",
+        "BLOCKED",
+        "CANCELLED"
+      ],
+      "terminal_states": [
+        "LEARNED",
+        "CANCELLED"
+      ],
+      "transitions": {
+        "INTAKE": [
+          "CONTEXT",
+          "BLOCKED",
+          "CANCELLED"
+        ],
+        "CONTEXT": [
+          "DISCOVERY",
+          "BLOCKED",
+          "CANCELLED"
+        ],
+        "DISCOVERY": [
+          "RESEARCH",
+          "DECISION",
+          "BLOCKED",
+          "CANCELLED"
+        ],
+        "RESEARCH": [
+          "DECISION",
+          "BLOCKED",
+          "CANCELLED"
+        ],
+        "DECISION": [
+          "READY",
+          "BLOCKED",
+          "CANCELLED"
+        ],
+        "READY": [
+          "EXECUTING",
+          "BLOCKED",
+          "CANCELLED"
+        ],
+        "EXECUTING": [
+          "INTEGRATING",
+          "BLOCKED",
+          "CANCELLED"
+        ],
+        "INTEGRATING": [
+          "REVIEW",
+          "BLOCKED",
+          "CANCELLED"
+        ],
+        "REVIEW": [
+          "EXECUTING",
+          "VERIFIED",
+          "BLOCKED",
+          "CANCELLED"
+        ],
+        "VERIFIED": [
+          "APPROVAL",
+          "DELIVERY",
+          "BLOCKED"
+        ],
+        "APPROVAL": [
+          "DELIVERY",
+          "BLOCKED"
+        ],
+        "DELIVERY": [
+          "LEARNED",
+          "BLOCKED"
+        ],
+        "LEARNED": [],
+        "BLOCKED": [
+          "CONTEXT",
+          "DISCOVERY",
+          "RESEARCH",
+          "DECISION",
+          "READY",
+          "EXECUTING",
+          "INTEGRATING",
+          "REVIEW",
+          "VERIFIED",
+          "APPROVAL",
+          "DELIVERY",
+          "CANCELLED"
+        ],
+        "CANCELLED": []
+      },
+      "guards": {
+        "READY->EXECUTING": "Subject Brief is accepted; scope, owner, budget and required Protection Case/authority preflight are complete.",
+        "REVIEW->VERIFIED": "Acceptance evidence and required independent verification are present.",
+        "VERIFIED->APPROVAL": "Use when consequential human approval is required.",
+        "VERIFIED->DELIVERY": "Allowed only when no separate approval is required or approval is already recorded.",
+        "DELIVERY->LEARNED": "Exact delivery commit and observed CI/delivery state are recorded.",
+        "BLOCKED->*": "A named owner records the blocker resolution and the last safe resume point."
+      }
+    },
+    {
+      "aggregate": "Task",
+      "schema_path": "schemas/task.schema.json",
+      "status_property": "status",
+      "states": [
+        "READY",
+        "CLAIMED",
+        "ACTIVE",
+        "BLOCKED",
+        "REVIEW",
+        "ACCEPTED",
+        "FAILED",
+        "CANCELLED"
+      ],
+      "terminal_states": [
+        "ACCEPTED",
+        "FAILED",
+        "CANCELLED"
+      ],
+      "transitions": {
+        "READY": [
+          "CLAIMED",
+          "BLOCKED",
+          "CANCELLED"
+        ],
+        "CLAIMED": [
+          "ACTIVE",
+          "READY",
+          "BLOCKED",
+          "CANCELLED"
+        ],
+        "ACTIVE": [
+          "BLOCKED",
+          "REVIEW",
+          "FAILED",
+          "CANCELLED"
+        ],
+        "BLOCKED": [
+          "READY",
+          "CLAIMED",
+          "CANCELLED"
+        ],
+        "REVIEW": [
+          "ACTIVE",
+          "ACCEPTED",
+          "BLOCKED",
+          "FAILED"
+        ],
+        "ACCEPTED": [],
+        "FAILED": [],
+        "CANCELLED": []
+      },
+      "guards": {
+        "READY->CLAIMED": "Dependencies are accepted, an accountable owner exists, and execution mode/budget are explicit.",
+        "CLAIMED->ACTIVE": "At least one required WorkOrder is active and references a host-evidenced AgentRun.",
+        "ACTIVE->REVIEW": "Required outputs and evidence references are attached.",
+        "REVIEW->ACCEPTED": "Acceptance criteria, required VerificationRuns and applicable GateEvaluations pass; no unresolved blocking finding remains.",
+        "BLOCKED->*": "A named owner records blocker resolution and re-authorization."
+      }
+    },
+    {
+      "aggregate": "WorkOrder",
+      "schema_path": "schemas/agent-work-order.schema.json",
+      "status_property": "status",
+      "states": [
+        "READY",
+        "CLAIMED",
+        "ACTIVE",
+        "BLOCKED",
+        "REVIEW",
+        "ACCEPTED",
+        "FAILED",
+        "CANCELLED"
+      ],
+      "terminal_states": [
+        "ACCEPTED",
+        "FAILED",
+        "CANCELLED"
+      ],
+      "transitions": {
+        "READY": [
+          "CLAIMED",
+          "BLOCKED",
+          "CANCELLED"
+        ],
+        "CLAIMED": [
+          "ACTIVE",
+          "READY",
+          "BLOCKED",
+          "CANCELLED"
+        ],
+        "ACTIVE": [
+          "BLOCKED",
+          "REVIEW",
+          "FAILED",
+          "CANCELLED"
+        ],
+        "BLOCKED": [
+          "READY",
+          "CLAIMED",
+          "CANCELLED"
+        ],
+        "REVIEW": [
+          "ACTIVE",
+          "ACCEPTED",
+          "BLOCKED",
+          "FAILED"
+        ],
+        "ACCEPTED": [],
+        "FAILED": [],
+        "CANCELLED": []
+      },
+      "guards": {
+        "CLAIMED->ACTIVE": "actual_agent_run_id links to a separate AgentRun record with host spawn evidence.",
+        "ACTIVE->REVIEW": "The assigned worker has delivered outputs and the required evidence.",
+        "REVIEW->ACCEPTED": "Acceptance criteria are independently checked; the assigned worker cannot self-verify.",
+        "BLOCKED->*": "A named owner approves resumption within the same or narrower scope."
+      }
+    },
+    {
+      "aggregate": "AgentRun",
+      "schema_path": "schemas/agent-run.schema.json",
+      "status_property": "status",
+      "states": [
+        "QUEUED",
+        "ACTIVE",
+        "COMPLETED",
+        "FAILED",
+        "INTERRUPTED",
+        "CANCELLED"
+      ],
+      "terminal_states": [
+        "COMPLETED",
+        "FAILED",
+        "INTERRUPTED",
+        "CANCELLED"
+      ],
+      "transitions": {
+        "QUEUED": [
+          "ACTIVE",
+          "FAILED",
+          "CANCELLED"
+        ],
+        "ACTIVE": [
+          "COMPLETED",
+          "FAILED",
+          "INTERRUPTED",
+          "CANCELLED"
+        ],
+        "COMPLETED": [],
+        "FAILED": [],
+        "INTERRUPTED": [],
+        "CANCELLED": []
+      },
+      "guards": {
+        "QUEUED->ACTIVE": "The host confirms the same host_run_id has started.",
+        "ACTIVE->COMPLETED": "Host reports completion and the output/evidence ledger is captured.",
+        "ACTIVE->FAILED": "The host reports failure and failure_reason is recorded.",
+        "ACTIVE->INTERRUPTED": "The host/observer records interruption and interruption_reason.",
+        "ACTIVE->CANCELLED": "A valid cancellation authority is recorded and cancellation_reason is captured."
+      }
+    },
+    {
+      "aggregate": "DelegationRequest",
+      "schema_path": "schemas/delegation-request.schema.json",
+      "status_property": "status",
+      "states": [
+        "REQUESTED",
+        "AUTHORIZED",
+        "REJECTED",
+        "NARROWED",
+        "CANCELLED"
+      ],
+      "terminal_states": [
+        "AUTHORIZED",
+        "REJECTED",
+        "CANCELLED"
+      ],
+      "transitions": {
+        "REQUESTED": [
+          "AUTHORIZED",
+          "REJECTED",
+          "NARROWED",
+          "CANCELLED"
+        ],
+        "AUTHORIZED": [],
+        "REJECTED": [],
+        "NARROWED": [
+          "AUTHORIZED",
+          "REJECTED",
+          "CANCELLED"
+        ],
+        "CANCELLED": []
+      },
+      "guards": {
+        "REQUESTED->AUTHORIZED": "MYLUFT verifies host capability, permission, budget, non-duplication, scope and parent authority.",
+        "REQUESTED->NARROWED": "MYLUFT records the narrowed scope and reason; the requester must accept through a follow-up authorization decision.",
+        "NARROWED->AUTHORIZED": "MYLUFT records explicit acceptance of the narrowed work order/scope and authorizes the resulting WorkOrder."
+      }
+    },
+    {
+      "aggregate": "ProtectionCase",
+      "schema_path": "schemas/protection-case.schema.json",
+      "status_property": "status",
+      "states": [
+        "DRAFT",
+        "INTAKE",
+        "AUTHORITY_REVIEW",
+        "THREAT_MODEL",
+        "MITIGATION_PLANNED",
+        "AUTHORIZED",
+        "EXECUTING",
+        "VERIFYING",
+        "PROTECTED",
+        "PARTIALLY_PROTECTED",
+        "BLOCKED",
+        "CLOSED"
+      ],
+      "terminal_states": [
+        "CLOSED"
+      ],
+      "transitions": {
+        "DRAFT": [
+          "INTAKE",
+          "BLOCKED",
+          "CLOSED"
+        ],
+        "INTAKE": [
+          "AUTHORITY_REVIEW",
+          "BLOCKED",
+          "CLOSED"
+        ],
+        "AUTHORITY_REVIEW": [
+          "THREAT_MODEL",
+          "BLOCKED",
+          "CLOSED"
+        ],
+        "THREAT_MODEL": [
+          "MITIGATION_PLANNED",
+          "BLOCKED",
+          "CLOSED"
+        ],
+        "MITIGATION_PLANNED": [
+          "AUTHORIZED",
+          "BLOCKED",
+          "CLOSED"
+        ],
+        "AUTHORIZED": [
+          "EXECUTING",
+          "BLOCKED",
+          "CLOSED"
+        ],
+        "EXECUTING": [
+          "VERIFYING",
+          "BLOCKED",
+          "CLOSED"
+        ],
+        "VERIFYING": [
+          "PROTECTED",
+          "PARTIALLY_PROTECTED",
+          "MITIGATION_PLANNED",
+          "BLOCKED",
+          "CLOSED"
+        ],
+        "PROTECTED": [
+          "THREAT_MODEL",
+          "MITIGATION_PLANNED",
+          "BLOCKED",
+          "CLOSED"
+        ],
+        "PARTIALLY_PROTECTED": [
+          "MITIGATION_PLANNED",
+          "VERIFYING",
+          "BLOCKED",
+          "CLOSED"
+        ],
+        "BLOCKED": [
+          "INTAKE",
+          "AUTHORITY_REVIEW",
+          "THREAT_MODEL",
+          "MITIGATION_PLANNED",
+          "CLOSED"
+        ],
+        "CLOSED": []
+      },
+      "guards": {
+        "MITIGATION_PLANNED->AUTHORIZED": "Approval assessment is present; if human approval is required, an APPROVED human record exists.",
+        "VERIFYING->PROTECTED": "Applied controls and PASS verification evidence support only the declared scope/window; residual risk and review date are present.",
+        "VERIFYING->PARTIALLY_PROTECTED": "Applied controls and PARTIAL verification evidence record the remaining gaps and residual risk.",
+        "BLOCKED->*": "Authority, owner/steward and blocker resolution are recorded before resuming."
+      }
+    },
+    {
+      "aggregate": "GateEvaluation",
+      "schema_path": "schemas/gate-evaluation.schema.json",
+      "status_property": "status",
+      "states": [
+        "PASS",
+        "CONDITIONAL",
+        "FAIL",
+        "BLOCKED",
+        "NOT_APPLICABLE"
+      ],
+      "terminal_states": [
+        "PASS",
+        "CONDITIONAL",
+        "FAIL",
+        "BLOCKED",
+        "NOT_APPLICABLE"
+      ],
+      "transitions": {
+        "PASS": [],
+        "CONDITIONAL": [],
+        "FAIL": [],
+        "BLOCKED": [],
+        "NOT_APPLICABLE": []
+      },
+      "guards": {
+        "record_policy": "Gate evaluations are immutable review records. Correct or supersede an evaluation with a new evaluation ID; do not rewrite history."
+      }
+    }
+  ]
+}

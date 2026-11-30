@@ -79,11 +79,63 @@ def schema_samples():
         "task.schema.json": {
             "task_id": "TASK-1",
             "title": "Validate source references",
-            "status": "INTAKE",
+            "status": "READY",
             "owner": "myluft",
             "execution_mode": "STANDARD",
             "minimum_primary_actual_runs": 0,
             "acceptance_criteria": ["All references resolve."],
+            "critic_finding_ids": [],
+            "verification_run_ids": [],
+            "work_order_ids": [],
+            "agent_run_ids": [],
+        },
+        "subject.schema.json": {
+            "subject_id": "SUBJECT-1",
+            "name": "Contract integrity review",
+            "subject_type": "project",
+            "intent": "Resolve model contract ambiguity.",
+            "owner_id": "human-owner",
+            "status": "INTAKE",
+            "desired_outcome": "Consistent validated contracts.",
+            "risk_level": "LOW"
+        },
+        "critic-finding.schema.json": {
+            "finding_id": "F-1",
+            "task_id": "TASK-1",
+            "severity": "P2",
+            "summary": "A contract field is underspecified.",
+            "affected_scope": {"include": ["schemas/task.schema.json"], "exclude": ["runtime/"]},
+            "evidence_refs": ["EV-1"],
+            "recommended_fix": "Document the field and add a schema constraint.",
+            "owner": "contract-owner",
+            "status": "OPEN"
+        },
+        "verification-run.schema.json": {
+            "verification_run_id": "VERIFY-1",
+            "target_type": "TASK",
+            "target_id": "TASK-1",
+            "command": ["python3", "-m", "unittest", "discover", "-s", "tests"],
+            "environment": {"platform": "ubuntu-latest", "runtime": "CPython", "runtime_version": "3.12"},
+            "commit_sha": "0123456789abcdef0123456789abcdef01234567",
+            "status": "PASS",
+            "started_at": "2026-01-01T00:00:00Z",
+            "completed_at": "2026-01-01T00:01:00Z",
+            "evidence_refs": ["CI-LOG-1"],
+            "summary": "All regression tests passed."
+        },
+        "delivery-record.schema.json": {
+            "delivery_id": "DELIVERY-1",
+            "task_id": "TASK-1",
+            "commit_sha": "0123456789abcdef0123456789abcdef01234567",
+            "remote": "origin",
+            "remote_url": "https://github.com/example/project.git",
+            "branch": "main",
+            "push_status": "PUSHED",
+            "pushed_at": "2026-01-01T00:02:00Z",
+            "ci_state": "PASS",
+            "ci_workflow_url": "https://github.com/example/project/actions/runs/1",
+            "ci_verified_at": "2026-01-01T00:03:00Z",
+            "recorded_at": "2026-01-01T00:03:00Z"
         },
         "knowledge-source.schema.json": {
             "source_id": "SRC-1",
@@ -423,6 +475,69 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         rejected = json.loads(json.dumps(request))
         rejected.update({"status":"REJECTED","decision_by":"MYLUFT","decision_at":"2026-01-01T00:01:00Z","decision_reason":"No independent scope remains."})
         validator.validate(rejected)
+
+    def test_subject_and_task_status_vocabularies_are_separate(self):
+        subject_schema = json.loads((SCHEMA_DIR / "subject.schema.json").read_text(encoding="utf-8"))
+        task_schema = json.loads((SCHEMA_DIR / "task.schema.json").read_text(encoding="utf-8"))
+        subject_validator = Draft202012Validator(subject_schema)
+        task_validator = Draft202012Validator(task_schema)
+        subject = schema_samples()["subject.schema.json"]
+        task = schema_samples()["task.schema.json"]
+        subject_validator.validate(subject)
+        task_validator.validate(task)
+        task_with_subject_state = dict(task)
+        task_with_subject_state["status"] = "INTAKE"
+        with self.assertRaises(ValidationError):
+            task_validator.validate(task_with_subject_state)
+        subject_with_execution_state = dict(subject)
+        subject_with_execution_state["status"] = "CLAIMED"
+        with self.assertRaises(ValidationError):
+            subject_validator.validate(subject_with_execution_state)
+
+    def test_task_rejects_unstructured_embedded_evidence_objects(self):
+        schema = json.loads((SCHEMA_DIR / "task.schema.json").read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema)
+        task = schema_samples()["task.schema.json"]
+        validator.validate(task)
+        embedded = dict(task)
+        embedded["findings"] = [{"arbitrary": "untyped"}]
+        with self.assertRaises(ValidationError):
+            validator.validate(embedded)
+
+    def test_lifecycle_registry_statuses_and_transitions_match_schema_contracts(self):
+        registry = json.loads((REPO_ROOT / "data/lifecycle-registry.json").read_text(encoding="utf-8"))
+        self.assertEqual(
+            {machine["aggregate"] for machine in registry["state_machines"]},
+            {"Subject","Task","WorkOrder","AgentRun","DelegationRequest","ProtectionCase","GateEvaluation"}
+        )
+        for machine in registry["state_machines"]:
+            with self.subTest(aggregate=machine["aggregate"]):
+                schema = json.loads((REPO_ROOT / machine["schema_path"]).read_text(encoding="utf-8"))
+                declared = set(schema["properties"][machine["status_property"]]["enum"])
+                self.assertEqual(set(machine["states"]), declared)
+                self.assertEqual(set(machine["transitions"]), declared)
+                for state, targets in machine["transitions"].items():
+                    self.assertTrue(set(targets) <= declared, f"Unknown target state from {state}")
+                for terminal in machine["terminal_states"]:
+                    self.assertEqual(machine["transitions"][terminal], [])
+
+    def test_verification_and_delivery_records_require_exact_commit_and_observed_result(self):
+        verify_schema = json.loads((SCHEMA_DIR / "verification-run.schema.json").read_text(encoding="utf-8"))
+        deliver_schema = json.loads((SCHEMA_DIR / "delivery-record.schema.json").read_text(encoding="utf-8"))
+        verify = Draft202012Validator(verify_schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+        deliver = Draft202012Validator(deliver_schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+        verify_sample = schema_samples()["verification-run.schema.json"]
+        delivery_sample = schema_samples()["delivery-record.schema.json"]
+        verify.validate(verify_sample)
+        deliver.validate(delivery_sample)
+        broken_verify = dict(verify_sample)
+        broken_verify["commit_sha"] = "not-a-sha"
+        with self.assertRaises(ValidationError):
+            verify.validate(broken_verify)
+        broken_delivery = dict(delivery_sample)
+        broken_delivery.pop("ci_workflow_url")
+        with self.assertRaises(ValidationError):
+            deliver.validate(broken_delivery)
 
     def test_empty_registry_object_fails_closed(self):
         def mutate(root):

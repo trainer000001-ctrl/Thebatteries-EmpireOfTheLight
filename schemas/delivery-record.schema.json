@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:the-subject:schema:delivery-record:1.0.0",
+  "title": "THE SUBJECT Delivery Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "delivery_id",
+    "task_id",
+    "commit_sha",
+    "remote",
+    "branch",
+    "push_status",
+    "ci_state",
+    "recorded_at"
+  ],
+  "properties": {
+    "delivery_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "commit_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40,64}$"
+    },
+    "remote": {
+      "type": "string",
+      "minLength": 1
+    },
+    "remote_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "branch": {
+      "type": "string",
+      "minLength": 1
+    },
+    "push_status": {
+      "enum": [
+        "NOT_PUSHED",
+        "PUSHED",
+        "REJECTED",
+        "UNKNOWN"
+      ]
+    },
+    "pushed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "rejection_reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ci_state": {
+      "enum": [
+        "NOT_RUN",
+        "PENDING",
+        "PASS",
+        "FAIL",
+        "CANCELLED"
+      ]
+    },
+    "ci_workflow_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "ci_verified_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "release_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "push_status": {
+            "const": "PUSHED"
+          }
+        },
+        "required": [
+          "push_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "pushed_at"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "push_status": {
+            "const": "REJECTED"
+          }
+        },
+        "required": [
+          "push_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "rejection_reason"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ci_state": {
+            "const": "PASS"
+          }
+        },
+        "required": [
+          "ci_state"
+        ]
+      },
+      "then": {
+        "required": [
+          "ci_workflow_url",
+          "ci_verified_at"
+        ]
+      }
+    }
+  ]
+}

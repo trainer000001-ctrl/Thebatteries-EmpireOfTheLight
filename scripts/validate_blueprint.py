@@ -221,6 +221,67 @@ def validate_cross_registry_integrity(roles_doc, packs_doc, gates_doc, scripture
                 check(isinstance(scripture_id, str) and scripture_id in scripture_ids,
                       f"Scripture provider {provider_id}: unknown/invalid scripture_id {scripture_id!r}")
 
+
+
+def validate_lifecycle_contracts(lifecycle_doc):
+    """Check lifecycle status vocabularies and transition edges against schemas."""
+    if not isinstance(lifecycle_doc, dict):
+        return
+
+    machines = lifecycle_doc.get("state_machines", [])
+    aggregate_names = [machine.get("aggregate") for machine in machines]
+    required_aggregates = {
+        "Subject", "Task", "WorkOrder", "AgentRun",
+        "DelegationRequest", "ProtectionCase", "GateEvaluation"
+    }
+    check(set(aggregate_names) == required_aggregates and len(aggregate_names) == len(set(aggregate_names)),
+          "Lifecycle registry must define each core aggregate exactly once")
+
+    for machine in machines:
+        aggregate = machine.get("aggregate", "<unknown>")
+        schema_path = machine.get("schema_path")
+        status_property = machine.get("status_property", "status")
+        states = machine.get("states", [])
+        terminal_states = machine.get("terminal_states", [])
+        transitions = machine.get("transitions", {})
+        check(isinstance(schema_path, str) and schema_path.endswith(".schema.json"),
+              f"Lifecycle {aggregate}: schema_path must reference a JSON schema")
+        check(isinstance(states, list) and bool(states) and len(states) == len(set(states)),
+              f"Lifecycle {aggregate}: states must be a non-empty unique list")
+        check(isinstance(transitions, dict) and set(transitions) == set(states),
+              f"Lifecycle {aggregate}: every state must have exactly one transitions entry")
+        check(set(terminal_states) <= set(states),
+              f"Lifecycle {aggregate}: terminal_states contains an unknown state")
+
+        if not isinstance(schema_path, str):
+            continue
+        schema = load_json(schema_path, required_keys=("$schema", "$id", "properties"),
+                           required_types={"$schema": str, "$id": str, "properties": dict})
+        if not schema:
+            continue
+        status_enum = schema.get("properties", {}).get(status_property, {}).get("enum")
+        check(isinstance(status_enum, list) and set(status_enum) == set(states),
+              f"Lifecycle {aggregate}: registry states must exactly match {schema_path} properties.{status_property}.enum")
+
+        if not isinstance(transitions, dict):
+            continue
+        for state, targets in transitions.items():
+            if not isinstance(targets, list):
+                check(False, f"Lifecycle {aggregate}: transitions for {state} must be an array")
+                continue
+            check(set(targets) <= set(states),
+                  f"Lifecycle {aggregate}: transition from {state} targets an unknown state")
+            if state in terminal_states:
+                check(len(targets) == 0,
+                      f"Lifecycle {aggregate}: terminal state {state} cannot have outgoing transitions")
+            check(state not in targets,
+                  f"Lifecycle {aggregate}: self-transition for {state} must be explicit in a future decision, not implicit")
+
+        guards = machine.get("guards", {})
+        check(isinstance(guards, dict) and bool(guards),
+              f"Lifecycle {aggregate}: transition guards or immutable-record policy must be documented")
+
+
 REQUIRED = [
     "AGENTS.md", "AGENTS-PORTABLE.md", "README.md",
     "docs/00-EMPIRE-CHARTER.md", "docs/01-PRODUCT-BLUEPRINT.md",
@@ -241,6 +302,9 @@ REQUIRED = [
     "schemas/mission-pack.schema.json", "schemas/gate-evaluation.schema.json", "schemas/protection-case.schema.json",
     "data/protection-principles.json",
     "docs/13-PROTECTION-DOCTRINE.md",
+    "data/lifecycle-registry.json",
+    "schemas/subject.schema.json", "schemas/critic-finding.schema.json",
+    "schemas/verification-run.schema.json", "schemas/delivery-record.schema.json",
 ]
 
 for rel in REQUIRED:
@@ -265,9 +329,11 @@ protection_doc = load_json("data/protection-principles.json", required_keys=("do
 protection_schema = load_json("schemas/protection-case.schema.json", required_keys=("$schema", "$id", "type", "properties", "required"), required_types={"$schema": str, "$id": str, "type": str, "properties": dict, "required": list})
 gates_doc = load_json("data/angelic-gate-registry.json", required_keys=("status", "evaluation_states", "rules", "gates"), required_types={"status": str, "evaluation_states": list, "rules": dict, "gates": list}, record_arrays=("gates",))
 tools_doc = load_json("data/scripture-tools-registry.json", required_keys=("policy", "providers", "proposed_tools"), required_types={"policy": dict, "providers": list, "proposed_tools": list}, record_arrays=("providers", "proposed_tools"))
+lifecycle_doc = load_json("data/lifecycle-registry.json", required_keys=("schema_version", "state_machines"), required_types={"schema_version": str, "state_machines": list}, record_arrays=("state_machines",))
 
 validate_schema_documents()
 validate_cross_registry_integrity(roles_doc, packs_doc, gates_doc, scriptures, tools_doc)
+validate_lifecycle_contracts(lifecycle_doc)
 
 portable_path = ROOT / "AGENTS-PORTABLE.md"
 portable_agent = portable_path.read_text(encoding="utf-8") if portable_path.is_file() else ""
