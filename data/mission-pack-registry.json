@@ -104,7 +104,14 @@
         "AG-08",
         "AG-10"
       ],
-      "notes": "MYLUFT may add relevant Security/Privacy, Data, UX, or Operations roles based on risk and task scope. Pack membership is a starting roster, not proof that host spawning occurred."
+      "notes": "MYLUFT may add relevant Security/Privacy, Data, UX, or Operations roles based on risk and task scope. Pack membership is a starting roster, not proof that host spawning occurred.",
+      "protection_focus": [
+        "trusted assets",
+        "system continuity",
+        "truth and evidence integrity",
+        "authorized security and reliability review"
+      ],
+      "protection_rule": "Inherit an approved Protection Case when relevant. A pack or role never expands authority beyond verified host permissions and owner-approved scope."
     },
     {
       "pack_id": "RAHMAH",
@@ -202,7 +209,37 @@
         "AG-06",
         "AG-10"
       ],
-      "notes": "This pack references educational lessons with source citations; it does not act as or impersonate Prophet Muhammad ﷺ. Archive callsign SEAL is an internal index label only."
+      "notes": "This pack references educational lessons with source citations; it does not act as or impersonate Prophet Muhammad ﷺ. Archive callsign SEAL is an internal index label only.",
+      "protection_focus": [
+        "human dignity and safety",
+        "rights and fairness",
+        "privacy and confidentiality",
+        "community trust",
+        "truthful accountability"
+      ],
+      "protection_rule": "Inherit an approved Protection Case when relevant. A pack or role never expands authority beyond verified host permissions and owner-approved scope."
     }
-  ]
+  ],
+  "protection_policy": {
+    "preflight_required_for": [
+      "security",
+      "privacy",
+      "safety",
+      "incident_response",
+      "data_access",
+      "credential_access",
+      "production_changes",
+      "third_party_assets",
+      "material_asset_protection"
+    ],
+    "low_risk_exception": "MYLUFT may record a proportionate no-special-case rationale for ordinary low-risk work.",
+    "inherit_to_all_children": true,
+    "child_scope_may_only_narrow": true,
+    "authority_check_required": true,
+    "least_harmful_effective_control": true,
+    "no_concealment_of_misconduct": true,
+    "doctrine_reference": "docs/13-PROTECTION-DOCTRINE.md",
+    "machine_policy_reference": "data/protection-principles.json",
+    "case_schema": "schemas/protection-case.schema.json"
+  }
 }
