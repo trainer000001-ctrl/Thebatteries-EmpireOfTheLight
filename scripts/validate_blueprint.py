@@ -302,6 +302,7 @@ REQUIRED = [
     "schemas/mission-pack.schema.json", "schemas/gate-evaluation.schema.json", "schemas/protection-case.schema.json",
     "data/protection-principles.json",
     "docs/13-PROTECTION-DOCTRINE.md",
+    "docs/14-FIRST-VERTICAL-SLICE-ENTRY-GATE.md",
     "data/lifecycle-registry.json",
     "schemas/subject.schema.json", "schemas/critic-finding.schema.json",
     "schemas/verification-run.schema.json", "schemas/delivery-record.schema.json",
@@ -412,6 +413,20 @@ if portable_agent:
 
 check(project_agent.startswith("# THE BATTERIES — Repository Agent Instructions"), "Root AGENTS.md must remain explicitly project-specific")
 check("AGENTS-PORTABLE.md" in project_agent and "repository-specific" in project_agent, "Project AGENTS.md must explain the portable/project distinction")
+
+entry_gate_path = ROOT / "docs/14-FIRST-VERTICAL-SLICE-ENTRY-GATE.md"
+if entry_gate_path.is_file():
+    entry_gate_doc = entry_gate_path.read_text(encoding="utf-8")
+    check("First Vertical Slice GO / NO-GO checklist" in entry_gate_doc,
+          "First Vertical Slice entry gate must include the GO/NO-GO checklist")
+    check("NO-GO — OWNER ACTION REQUIRED" in entry_gate_doc,
+          "Entry gate must not imply owner approval that has not been recorded")
+    check("FULL_BATTERIES_SWARM" in entry_gate_doc and "STANDARD" in entry_gate_doc,
+          "Entry gate must preserve explicit execution-mode policy")
+    check("Rulesets" in entry_gate_doc and "Block force pushes" in entry_gate_doc,
+          "Entry gate must document repository protection owner actions")
+    check("human-owner decision" in entry_gate_doc.casefold() or "human owner decision" in entry_gate_doc.casefold(),
+          "Entry gate must require explicit human owner decision")
 
 charter_path = ROOT / "docs/00-EMPIRE-CHARTER.md"
 roadmap_path = ROOT / "docs/04-ROADMAP.md"
