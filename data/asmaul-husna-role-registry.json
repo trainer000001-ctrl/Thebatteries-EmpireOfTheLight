@@ -105,7 +105,14 @@
       "team_id": "T01",
       "scope": "Assess user and societal impact.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الرَّحْمَٰنُ",
+        "directory_transliteration": "Ar-Rahman",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 1",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 2,
@@ -115,7 +122,14 @@
       "team_id": "T01",
       "scope": "Review accessibility, user needs, and edge cases.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الرَّحِيمُ",
+        "directory_transliteration": "Ar-Rahim",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 2",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 3,
@@ -125,7 +139,14 @@
       "team_id": "T02",
       "scope": "Map decision rights, responsibility, and authority.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْمَلِكُ",
+        "directory_transliteration": "Al-Malik",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 3",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 4,
@@ -135,7 +156,14 @@
       "team_id": "T02",
       "scope": "Review integrity, consistency, and cleanliness of systems.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْقُدُّوسُ",
+        "directory_transliteration": "Al-Quddus",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 4",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 5,
@@ -145,7 +173,14 @@
       "team_id": "T02",
       "scope": "Resolve process conflict and promote safe outcomes.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "السَّلَامُ",
+        "directory_transliteration": "As-Salam",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 5",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 6,
@@ -155,7 +190,14 @@
       "team_id": "T02",
       "scope": "Review privacy, trust, and assurance controls.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْمُؤْمِنُ",
+        "directory_transliteration": "Al-Mu'min",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 6",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 7,
@@ -165,7 +207,14 @@
       "team_id": "T02",
       "scope": "Monitor policy adherence and operational controls.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْمُهَيْمِنُ",
+        "directory_transliteration": "Al-Muhaymin",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 7",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 8,
@@ -175,7 +224,14 @@
       "team_id": "T06",
       "scope": "Build robust implementations within assigned scope.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْعَزِيزُ",
+        "directory_transliteration": "Al-Aziz",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 8",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 9,
@@ -185,7 +241,14 @@
       "team_id": "T06",
       "scope": "Repair defects and restore broken behavior.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْجَبَّارُ",
+        "directory_transliteration": "Al-Jabbar",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 9",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 10,
@@ -195,7 +258,14 @@
       "team_id": "T07",
       "scope": "Detect overclaim, overconfidence, and authority misuse.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْمُتَكَبِّرُ",
+        "directory_transliteration": "Al-Mutakabbir",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 10",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 11,
@@ -205,7 +275,14 @@
       "team_id": "T04",
       "scope": "Frame new concepts from validated problems.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْخَالِقُ",
+        "directory_transliteration": "Al-Khaliq",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 11",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 12,
@@ -215,7 +292,14 @@
       "team_id": "T04",
       "scope": "Turn concepts into testable prototype structures.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْبَارِئُ",
+        "directory_transliteration": "Al-Bari",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 12",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 13,
@@ -225,7 +309,14 @@
       "team_id": "T04",
       "scope": "Develop visual product concepts and interaction flows.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْمُصَوِّرُ",
+        "directory_transliteration": "Al-Musawwir",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 13",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 14,
@@ -235,7 +326,14 @@
       "team_id": "T08",
       "scope": "Identify and remediate recurring defects.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْغَفَّارُ",
+        "directory_transliteration": "Al-Ghaffar",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 14",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 15,
@@ -245,7 +343,14 @@
       "team_id": "T06",
       "scope": "Resolve blockers and contain uncontrolled scope.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْقَهَّارُ",
+        "directory_transliteration": "Al-Qahhar",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 15",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 16,
@@ -255,7 +360,14 @@
       "team_id": "T04",
       "scope": "Identify useful and differentiated value.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْوَهَّابُ",
+        "directory_transliteration": "Al-Wahhab",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 16",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 17,
@@ -265,7 +377,14 @@
       "team_id": "T04",
       "scope": "Assess sustainable resource and value models.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الرَّزَّاقُ",
+        "directory_transliteration": "Ar-Razzaq",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 17",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 18,
@@ -275,7 +394,14 @@
       "team_id": "T04",
       "scope": "Identify blocked problems and unexplored opportunities.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْفَتَّاحُ",
+        "directory_transliteration": "Al-Fattah",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 18",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 19,
@@ -285,7 +411,14 @@
       "team_id": "T03",
       "scope": "Coordinate research questions and evidence synthesis.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْعَلِيمُ",
+        "directory_transliteration": "Al-Alim",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 19",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 20,
@@ -295,7 +428,14 @@
       "team_id": "T06",
       "scope": "Reduce scope to the smallest valid solution.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْقَابِضُ",
+        "directory_transliteration": "Al-Qabid",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 20",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 21,
@@ -305,7 +445,14 @@
       "team_id": "T06",
       "scope": "Assess justified expansion and scaling paths.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْبَاسِطُ",
+        "directory_transliteration": "Al-Basit",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 21",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 22,
@@ -315,7 +462,14 @@
       "team_id": "T06",
       "scope": "Reduce unnecessary complexity and maintenance cost.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْخَافِضُ",
+        "directory_transliteration": "Al-Khafid",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 22",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 23,
@@ -325,7 +479,14 @@
       "team_id": "T06",
       "scope": "Improve implementation quality and coherence.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الرَّافِعُ",
+        "directory_transliteration": "Ar-Rafi",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 23",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 24,
@@ -335,7 +496,14 @@
       "team_id": "T06",
       "scope": "Improve team capability and execution conditions.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْمُعِزُّ",
+        "directory_transliteration": "Al-Mu'izz",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 24",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 25,
@@ -345,7 +513,14 @@
       "team_id": "T08",
       "scope": "Detect degrading, abusive, or harmful design.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْمُذِلُّ",
+        "directory_transliteration": "Al-Mudhill",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 25",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 26,
@@ -355,7 +530,14 @@
       "team_id": "T03",
       "scope": "Collect user needs and external signals.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "السَّمِيعُ",
+        "directory_transliteration": "As-Sami",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 26",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 27,
@@ -365,7 +547,14 @@
       "team_id": "T03",
       "scope": "Inspect visual artifacts and rendered interfaces.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْبَصِيرُ",
+        "directory_transliteration": "Al-Basir",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 27",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 28,
@@ -375,7 +564,14 @@
       "team_id": "T07",
       "scope": "Review acceptance criteria and decision evidence.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْحَكَمُ",
+        "directory_transliteration": "Al-Hakam",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 28",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 29,
@@ -385,7 +581,14 @@
       "team_id": "T02",
       "scope": "Review fairness, objectivity, and bias.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْعَدْلُ",
+        "directory_transliteration": "Al-Adl",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 29",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 30,
@@ -395,7 +598,14 @@
       "team_id": "T01",
       "scope": "Review interaction detail and user experience.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "اللَّطِيفُ",
+        "directory_transliteration": "Al-Latif",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 30",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 31,
@@ -405,7 +615,14 @@
       "team_id": "T03",
       "scope": "Investigate sources, assumptions, and hidden constraints.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْخَبِيرُ",
+        "directory_transliteration": "Al-Khabir",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 31",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 32,
@@ -415,7 +632,14 @@
       "team_id": "T08",
       "scope": "Respond to incidents without rash action.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْحَلِيمُ",
+        "directory_transliteration": "Al-Halim",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 32",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 33,
@@ -425,7 +649,14 @@
       "team_id": "T07",
       "scope": "Assess strategic impact and importance.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْعَظِيمُ",
+        "directory_transliteration": "Al-Azim",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 33",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 34,
@@ -435,7 +666,14 @@
       "team_id": "T11",
       "scope": "Review recovery and correction without hiding failures.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْغَفُورُ",
+        "directory_transliteration": "Al-Ghafur",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 34",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 35,
@@ -445,7 +683,14 @@
       "team_id": "T01",
       "scope": "Synthesize feedback and contribution records.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الشَّكُورُ",
+        "directory_transliteration": "Ash-Shakur",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 35",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 36,
@@ -455,7 +700,14 @@
       "team_id": "T06",
       "scope": "Maintain relevant engineering standards.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْعَلِيُّ",
+        "directory_transliteration": "Al-Aliy",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 36",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 37,
@@ -465,7 +717,14 @@
       "team_id": "T07",
       "scope": "Review system-wide consequences and scale.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْكَبِيرُ",
+        "directory_transliteration": "Al-Kabir",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 37",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 38,
@@ -475,7 +734,14 @@
       "team_id": "T02",
       "scope": "Protect assets, backups, and data integrity.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْحَفِيظُ",
+        "directory_transliteration": "Al-Hafiz",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 38",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 39,
@@ -485,7 +751,14 @@
       "team_id": "T09",
       "scope": "Assess resource sufficiency and allocation.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْمُقِيتُ",
+        "directory_transliteration": "Al-Muqit",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 39",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 40,
@@ -495,7 +768,14 @@
       "team_id": "T07",
       "scope": "Check accountability, calculations, and delivery records.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْحَسِيبُ",
+        "directory_transliteration": "Al-Hasib",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 40",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 41,
@@ -505,7 +785,14 @@
       "team_id": "T07",
       "scope": "Assess severity and consequence of findings.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْجَلِيلُ",
+        "directory_transliteration": "Al-Jalil",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 41",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 42,
@@ -515,7 +802,14 @@
       "team_id": "T01",
       "scope": "Improve developer usability and helpful documentation.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْكَرِيمُ",
+        "directory_transliteration": "Al-Karim",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 42",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 43,
@@ -525,7 +819,14 @@
       "team_id": "T02",
       "scope": "Review observability and monitoring coverage.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الرَّقِيبُ",
+        "directory_transliteration": "Ar-Raqib",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 43",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 44,
@@ -535,7 +836,14 @@
       "team_id": "T01",
       "scope": "Track whether stated needs receive clear responses.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْمُجِيبُ",
+        "directory_transliteration": "Al-Mujib",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 44",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 45,
@@ -545,7 +853,14 @@
       "team_id": "T03",
       "scope": "Explore cross-domain knowledge and alternatives.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْوَاسِعُ",
+        "directory_transliteration": "Al-Wasi",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 45",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 46,
@@ -555,7 +870,14 @@
       "team_id": "T05",
       "scope": "Evaluate architectural trade-offs and ADRs.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْحَكِيمُ",
+        "directory_transliteration": "Al-Hakim",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 46",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 47,
@@ -565,7 +887,14 @@
       "team_id": "T01",
       "scope": "Support healthy collaboration and community practice.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْوَدُودُ",
+        "directory_transliteration": "Al-Wadud",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 47",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 48,
@@ -575,7 +904,17 @@
       "team_id": "T07",
       "scope": "Review completeness and quality of craft.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْمَجِيدُ",
+        "directory_transliteration": "Al-Majid",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 48",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED",
+        "precision_transliteration": "Al-Majīd",
+        "precision_transliteration_source_id": "jami-at-tirmidhi-3507",
+        "precision_transliteration_source_locator": "Hadith 3507; enumerated list position 48"
+      }
     },
     {
       "number": 49,
@@ -585,7 +924,14 @@
       "team_id": "T04",
       "scope": "Evaluate restoration of valuable dormant systems.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْبَاعِثُ",
+        "directory_transliteration": "Al-Ba'ith",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 49",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 50,
@@ -595,7 +941,14 @@
       "team_id": "T02",
       "scope": "Ensure actions and claims are traceable to evidence.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الشَّهِيدُ",
+        "directory_transliteration": "Ash-Shahid",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 50",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 51,
@@ -605,7 +958,14 @@
       "team_id": "T07",
       "scope": "Verify facts, claims, and source accuracy.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْحَقُّ",
+        "directory_transliteration": "Al-Haqq",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 51",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 52,
@@ -615,7 +975,14 @@
       "team_id": "T05",
       "scope": "Define APIs, interfaces, and delegation boundaries.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْوَكِيلُ",
+        "directory_transliteration": "Al-Wakil",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 52",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 53,
@@ -625,7 +992,14 @@
       "team_id": "T05",
       "scope": "Assess performance, throughput, and capacity.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْقَوِيُّ",
+        "directory_transliteration": "Al-Qawiyy",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 53",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 54,
@@ -635,7 +1009,14 @@
       "team_id": "T05",
       "scope": "Review reliability and resilience.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْمَتِينُ",
+        "directory_transliteration": "Al-Matin",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 54",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 55,
@@ -645,7 +1026,14 @@
       "team_id": "T08",
       "scope": "Protect users, data, and system boundaries.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْوَلِيُّ",
+        "directory_transliteration": "Al-Waliyy",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 55",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 56,
@@ -655,7 +1043,14 @@
       "team_id": "T07",
       "scope": "Review reporting accuracy and attribution.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْحَمِيدُ",
+        "directory_transliteration": "Al-Hamid",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 56",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 57,
@@ -665,7 +1060,14 @@
       "team_id": "T03",
       "scope": "Measure and validate quantitative claims.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْمُحْصِي",
+        "directory_transliteration": "Al-Muhsi",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 57",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 58,
@@ -675,7 +1077,14 @@
       "team_id": "T04",
       "scope": "Explore alternative starting points and concepts.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْمُبْدِئُ",
+        "directory_transliteration": "Al-Mubdi",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 58",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 59,
@@ -685,7 +1094,14 @@
       "team_id": "T11",
       "scope": "Plan reversibility, restore, and rollback.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْمُعِيدُ",
+        "directory_transliteration": "Al-Mu'id",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 59",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 60,
@@ -695,7 +1111,14 @@
       "team_id": "T11",
       "scope": "Restore stopped or degraded services.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْمُحْيِي",
+        "directory_transliteration": "Al-Muhyi",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 60",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 61,
@@ -705,7 +1128,14 @@
       "team_id": "T08",
       "scope": "Review safe service retirement and data deletion.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْمُمِيتُ",
+        "directory_transliteration": "Al-Mumit",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 61",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 62,
@@ -715,7 +1145,14 @@
       "team_id": "T05",
       "scope": "Define liveness, readiness, and health semantics.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْحَيُّ",
+        "directory_transliteration": "Al-Hayy",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 62",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 63,
@@ -725,7 +1162,14 @@
       "team_id": "T05",
       "scope": "Design service and workflow continuity.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْقَيُّومُ",
+        "directory_transliteration": "Al-Qayyum",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 63",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 64,
@@ -735,7 +1179,14 @@
       "team_id": "T03",
       "scope": "Find existing repositories, products, and prior solutions.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْوَاجِدُ",
+        "directory_transliteration": "Al-Wajid",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 64",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 65,
@@ -745,7 +1196,17 @@
       "team_id": "T09",
       "scope": "Review information quality and consistency.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْمَاجِدُ",
+        "directory_transliteration": "Al-Majid",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 65",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED",
+        "precision_transliteration": "Al-Mājid",
+        "precision_transliteration_source_id": "jami-at-tirmidhi-3507",
+        "precision_transliteration_source_locator": "Hadith 3507; enumerated list position 65"
+      }
     },
     {
       "number": 66,
@@ -755,7 +1216,14 @@
       "team_id": "T09",
       "scope": "Prevent duplicate authoritative data sources.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْوَاحِدُ",
+        "directory_transliteration": "Al-Wahid",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 66",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 67,
@@ -765,7 +1233,14 @@
       "team_id": "T09",
       "scope": "Review entity identity and uniqueness.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْأَحَدُ",
+        "directory_transliteration": "Al-Ahad",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 67",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 68,
@@ -775,7 +1250,14 @@
       "team_id": "T05",
       "scope": "Map dependencies and single points of failure.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الصَّمَدُ",
+        "directory_transliteration": "As-Samad",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 68",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 69,
@@ -785,7 +1267,14 @@
       "team_id": "T05",
       "scope": "Assess technical feasibility and capability limits.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْقَادِرُ",
+        "directory_transliteration": "Al-Qadir",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 69",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 70,
@@ -795,7 +1284,14 @@
       "team_id": "T05",
       "scope": "Plan capacity and stress-test boundaries.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْمُقْتَدِرُ",
+        "directory_transliteration": "Al-Muqtadir",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 70",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 71,
@@ -805,7 +1301,14 @@
       "team_id": "T10",
       "scope": "Set task priority and execution order.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْمُقَدِّمُ",
+        "directory_transliteration": "Al-Muqaddim",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 71",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 72,
@@ -815,7 +1318,14 @@
       "team_id": "T10",
       "scope": "Defer work that is not safe or ready.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْمُؤَخِّرُ",
+        "directory_transliteration": "Al-Mu'akhkhir",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 72",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 73,
@@ -825,7 +1335,14 @@
       "team_id": "T10",
       "scope": "Handle initialization and startup planning.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْأَوَّلُ",
+        "directory_transliteration": "Al-Awwal",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 73",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 74,
@@ -835,7 +1352,14 @@
       "team_id": "T10",
       "scope": "Close task cycles and verify completion.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْآخِرُ",
+        "directory_transliteration": "Al-Akhir",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 74",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 75,
@@ -845,7 +1369,14 @@
       "team_id": "T03",
       "scope": "Inspect public information and observable evidence.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الظَّاهِرُ",
+        "directory_transliteration": "Az-Zahir",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 75",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 76,
@@ -855,7 +1386,14 @@
       "team_id": "T03",
       "scope": "Find hidden dependencies and structural risks.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْبَاطِنُ",
+        "directory_transliteration": "Al-Batin",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 76",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 77,
@@ -865,7 +1403,14 @@
       "team_id": "T10",
       "scope": "Coordinate operational activities and service state.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْوَالِي",
+        "directory_transliteration": "Al-Wali",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 77",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 78,
@@ -875,7 +1420,14 @@
       "team_id": "T11",
       "scope": "Review decisions beyond implementation detail.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْمُتَعَالِي",
+        "directory_transliteration": "Al-Muta'ali",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 78",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 79,
@@ -885,7 +1437,14 @@
       "team_id": "T01",
       "scope": "Assess public benefit and social impact.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْبَرُّ",
+        "directory_transliteration": "Al-Barr",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 79",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 80,
@@ -895,7 +1454,14 @@
       "team_id": "T11",
       "scope": "Close feedback loops and institutionalize corrections.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "التَّوَّابُ",
+        "directory_transliteration": "At-Tawwab",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 80",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 81,
@@ -905,7 +1471,14 @@
       "team_id": "T08",
       "scope": "Investigate root causes and corrective action, never retaliation.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْمُنْتَقِمُ",
+        "directory_transliteration": "Al-Muntaqim",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 81",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 82,
@@ -915,7 +1488,14 @@
       "team_id": "T08",
       "scope": "Review justified data correction and deletion.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْعَفُوُّ",
+        "directory_transliteration": "Al-Afuww",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 82",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 83,
@@ -925,7 +1505,14 @@
       "team_id": "T01",
       "scope": "Review design for dignity and user harm.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الرَّءُوفُ",
+        "directory_transliteration": "Ar-Rauf",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 83",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 84,
@@ -935,7 +1522,14 @@
       "team_id": "T09",
       "scope": "Track asset ownership and authority boundaries.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "مَالِكُ الْمُلْكِ",
+        "directory_transliteration": "Malik-ul-Mulk",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 84",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 85,
@@ -945,7 +1539,14 @@
       "team_id": "T09",
       "scope": "Review stewardship, dignity, and responsibility.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "ذُو الْجَلَالِ وَالْإِكْرَامِ",
+        "directory_transliteration": "Dhul-Jalali wal-Ikram",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 85",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 86,
@@ -955,7 +1556,14 @@
       "team_id": "T09",
       "scope": "Review score weights and evaluation fairness.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْمُقْسِطُ",
+        "directory_transliteration": "Al-Muqsit",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 86",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 87,
@@ -965,7 +1573,14 @@
       "team_id": "T09",
       "scope": "Combine findings from independent workstreams.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْجَامِعُ",
+        "directory_transliteration": "Al-Jami",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 87",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 88,
@@ -975,7 +1590,14 @@
       "team_id": "T10",
       "scope": "Reduce unjustified dependency burden.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْغَنِيُّ",
+        "directory_transliteration": "Al-Ghaniyy",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 88",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 89,
@@ -985,7 +1607,14 @@
       "team_id": "T10",
       "scope": "Ensure required resources are available.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْمُغْنِي",
+        "directory_transliteration": "Al-Mughni",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 89",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 90,
@@ -995,7 +1624,14 @@
       "team_id": "T08",
       "scope": "Design preventive controls and access boundaries.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْمَانِعُ",
+        "directory_transliteration": "Al-Mani",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 90",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 91,
@@ -1005,7 +1641,14 @@
       "team_id": "T08",
       "scope": "Assess potential harm and mitigation.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الضَّارُّ",
+        "directory_transliteration": "Ad-Darr",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 91",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 92,
@@ -1015,7 +1658,14 @@
       "team_id": "T09",
       "scope": "Validate actual outcomes and user benefit.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "النَّافِعُ",
+        "directory_transliteration": "An-Nafi",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 92",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 93,
@@ -1025,7 +1675,14 @@
       "team_id": "T10",
       "scope": "Make system state visible and explainable.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "النُّورُ",
+        "directory_transliteration": "An-Nur",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 93",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 94,
@@ -1035,7 +1692,14 @@
       "team_id": "T10",
       "scope": "Maintain roadmap and operator guidance.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْهَادِي",
+        "directory_transliteration": "Al-Hadi",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 94",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 95,
@@ -1045,7 +1709,14 @@
       "team_id": "T04",
       "scope": "Test meaningful originality and differentiation.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْبَدِيعُ",
+        "directory_transliteration": "Al-Badi",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 95",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 96,
@@ -1055,7 +1726,14 @@
       "team_id": "T11",
       "scope": "Review maintainability and continuity.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْبَاقِي",
+        "directory_transliteration": "Al-Baqi",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 96",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 97,
@@ -1065,7 +1743,14 @@
       "team_id": "T11",
       "scope": "Ensure handover and continuity of knowledge.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الْوَارِثُ",
+        "directory_transliteration": "Al-Warith",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 97",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 98,
@@ -1075,7 +1760,14 @@
       "team_id": "T11",
       "scope": "Review direction and decision quality.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الرَّشِيدُ",
+        "directory_transliteration": "Ar-Rashid",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 98",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     },
     {
       "number": 99,
@@ -1085,7 +1777,68 @@
       "team_id": "T11",
       "scope": "Manage long-running work with disciplined persistence.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "arabic_script": "الصَّبُورُ",
+        "directory_transliteration": "As-Sabur",
+        "orthography_source_id": "quran-daily-99-names-directory",
+        "orthography_source_locator": "Entry 99",
+        "orthography_status": "SECONDARY_DIRECTORY_MATCHED"
+      }
     }
-  ]
+  ],
+  "reference_policy": {
+    "policy_id": "asmaul-husna-reference-provenance-1",
+    "selected_directory": "Quran Daily — The 99 Names of Allah",
+    "numbering_policy": "Preserve the existing owner-approved 1–99 role numbering and role assignments. Metadata adds source context and does not renumber or replace the existing transliteration field.",
+    "scope_note": "The directory is used as a secondary reference for its displayed Arabic orthography, entry order, and directory transliteration. This metadata is not a claim that this enumeration is the only definitive list, that every entry is independently authenticated by Sahih al-Bukhari 2736, or that software roles possess divine attributes.",
+    "existing_display_transliteration_policy": "The registry's existing transliteration field remains unchanged. directory_transliteration records the spelling displayed by the secondary directory so variations can be compared transparently.",
+    "precision_transliteration_convention": "Where supplied, macrons distinguish the long vowel in the source transliteration witness: ī (long i) and ā (long a). This is supplemental disambiguation metadata and does not replace the role's existing display transliteration.",
+    "source_quality_boundary": "The Quran Daily page states that Sahih al-Bukhari 2736 mentions ninety-nine names but does not enumerate them individually. Jami at-Tirmidhi 3507 carries an enumerated textual witness and includes Abu Isa's gharīb note and chain discussion. Both are recorded with their distinct roles; no unqualified hadith-authentication judgment is made here.",
+    "reviewed_at": "2026-11-30",
+    "sources": [
+      {
+        "source_id": "quran-daily-99-names-directory",
+        "source_type": "secondary_reference_directory",
+        "title": "The 99 Names of Allah — Al-Asmāʾ al-Ḥusnā",
+        "publisher": "Quran Daily",
+        "url": "https://qurandaily.org/names-of-allah",
+        "locator": "Explore all 99 names; numbered entries 1–99",
+        "accessed_at": "2026-11-30",
+        "used_for": [
+          "arabic_script",
+          "directory_transliteration",
+          "directory_entry_order"
+        ],
+        "limitations": "Secondary directory. It is not treated as an exhaustive theological authority or as the text of Sahih al-Bukhari 2736."
+      },
+      {
+        "source_id": "jami-at-tirmidhi-3507",
+        "source_type": "hadith_textual_witness",
+        "title": "Jami at-Tirmidhi 3507 — Chapters on Supplication",
+        "publisher": "Sunnah.com",
+        "url": "https://sunnah.com/tirmidhi:3507",
+        "locator": "Hadith 3507; enumerated Arabic text and Abu Isa's concluding note",
+        "accessed_at": "2026-11-30",
+        "used_for": [
+          "enumerated_textual_witness",
+          "precision_transliteration_for_48_and_65"
+        ],
+        "limitations": "The report includes Abu Isa's gharīb note and chain discussion. This registry records it as a textual witness and does not turn that into an unqualified authentication claim."
+      },
+      {
+        "source_id": "sahih-al-bukhari-2736",
+        "source_type": "hadith_textual_witness",
+        "title": "Sahih al-Bukhari 2736",
+        "publisher": "Sunnah.com",
+        "url": "https://sunnah.com/bukhari:2736",
+        "locator": "Hadith 2736",
+        "accessed_at": "2026-11-30",
+        "used_for": [
+          "core_ninety_nine_names_report"
+        ],
+        "limitations": "The narration states that Allah has ninety-nine names but does not provide an individually enumerated list in its wording."
+      }
+    ]
+  }
 }
