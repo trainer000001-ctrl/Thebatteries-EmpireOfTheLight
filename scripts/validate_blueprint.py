@@ -293,7 +293,7 @@ REQUIRED = [
     "docs/10-THE-BATTERIES-PACKS-AND-DELEGATION.md",
     "docs/11-FOUR-SCRIPTURE-KNOWLEDGE-TOOLS.md",
     "docs/12-ANGELIC-GATE-ASSURANCE.md",
-    "data/asmaul-husna-role-registry.json", "data/prophetic-legacy.json",
+    "data/asmaul-husna-role-registry.json", "schemas/asmaul-husna-role-registry.schema.json", "data/prophetic-legacy.json",
     "data/angelic-reference.json", "data/scripture-register.json",
     "data/mission-pack-registry.json", "data/angelic-gate-registry.json",
     "data/scripture-tools-registry.json",
@@ -320,7 +320,8 @@ for rel in REQUIRED:
     except Exception as exc:
         check(False, f"{rel} invalid JSON: {exc}")
 
-roles_doc = load_json("data/asmaul-husna-role-registry.json", required_keys=("roles", "teams", "runtime_policy"), required_types={"roles": list, "teams": list, "runtime_policy": dict}, record_arrays=("roles", "teams"))
+roles_doc = load_json("data/asmaul-husna-role-registry.json", required_keys=("roles", "teams", "runtime_policy", "reference_policy"), required_types={"roles": list, "teams": list, "runtime_policy": dict, "reference_policy": dict}, record_arrays=("roles", "teams"))
+role_registry_schema = load_json("schemas/asmaul-husna-role-registry.schema.json", required_keys=("$schema", "$id", "type", "properties", "required"), required_types={"$schema": str, "$id": str, "type": str, "properties": dict, "required": list})
 prophets = load_json("data/prophetic-legacy.json", required_keys=("records", "codename_policy"), required_types={"records": list, "codename_policy": dict}, record_arrays=("records",))
 angels = load_json("data/angelic-reference.json", required_keys=("records", "codename_policy"), required_types={"records": list, "codename_policy": dict}, record_arrays=("records",))
 scriptures = load_json("data/scripture-register.json", required_keys=("sources", "priority_policy"), required_types={"sources": list, "priority_policy": dict}, record_arrays=("sources",))
@@ -446,6 +447,25 @@ if roles_doc:
     by_num = {x.get("number"): x.get("transliteration") for x in roles}
     anchors = {67:"Al-Ahad",68:"As-Samad",69:"Al-Qadir",71:"Al-Muqaddim",72:"Al-Mu'akhkhir",73:"Al-Awwal",74:"Al-Akhir"}
     check(all(by_num.get(n) == v for n,v in anchors.items()), "Owner-requested Asmaul Husna numbering anchors changed")
+    metadata_by_num = {x.get("number"): x.get("reference_metadata", {}) for x in roles}
+    check(metadata_by_num.get(48, {}).get("arabic_script") == "الْمَجِيدُ",
+          "Role #48 must preserve Arabic orthography الْمَجِيدُ in its source metadata")
+    check(metadata_by_num.get(65, {}).get("arabic_script") == "الْمَاجِدُ",
+          "Role #65 must preserve Arabic orthography الْمَاجِدُ in its source metadata")
+    check(metadata_by_num.get(48, {}).get("precision_transliteration") == "Al-Majīd",
+          "Role #48 precision transliteration should distinguish the long ī vowel")
+    check(metadata_by_num.get(65, {}).get("precision_transliteration") == "Al-Mājid",
+          "Role #65 precision transliteration should distinguish the long ā vowel")
+    reference_sources = {source.get("source_id") for source in roles_doc.get("reference_policy", {}).get("sources", [])}
+    check({"quran-daily-99-names-directory", "jami-at-tirmidhi-3507", "sahih-al-bukhari-2736"} <= reference_sources,
+          "Asmaul Husna reference policy is missing one or more provenance sources")
+    if role_registry_schema:
+        try:
+            Draft202012Validator(role_registry_schema, format_checker=Draft202012Validator.FORMAT_CHECKER).validate(roles_doc)
+            check(True, "Asmaul Husna role registry instance matches its provenance schema")
+        except Exception as exc:
+            check(False, f"Asmaul Husna role registry provenance schema validation failed: {exc}")
+
 
 if prophets:
     records = prophets.get("records", [])

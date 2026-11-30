@@ -49,7 +49,7 @@ The protected interests include human safety and dignity; rights and fairness; p
 
 ## Core registries
 
-- `data/asmaul-husna-role-registry.json`: 99 functional role templates across 11 teams; Asmaul Husna is reverential reflection metadata only.
+- `data/asmaul-husna-role-registry.json`: 99 functional role templates across 11 teams; Asmaul Husna remains reverential reflection metadata only, with Arabic orthography and source-qualified list provenance kept separate from software role identity.
 - `data/prophetic-legacy.json`: commonly taught 25-prophet archive with non-canonical archive callsigns; not an exhaustive count and not agents.
 - `data/angelic-reference.json`: 10 commonly taught angel references with evidence qualifications and archive-only callsigns; none are agents.
 - `data/mission-pack-registry.json`: GREENMAN and RAHMAH pack templates.

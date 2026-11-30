@@ -31,6 +31,9 @@ def schema_samples():
         for number in range(1, 11)
     ]
     return {
+        "asmaul-husna-role-registry.schema.json": json.loads(
+            (REPO_ROOT / "data/asmaul-husna-role-registry.json").read_text(encoding="utf-8")
+        ),
         "agent-work-order.schema.json": {
             "work_order_id": "WO-1",
             "task_id": "TASK-1",
@@ -200,6 +203,40 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
                 check=False,
             )
             return result
+
+    def test_asmaul_husna_48_and_65_keep_distinct_arabic_forms_without_renumbering(self):
+        registry = json.loads((REPO_ROOT / "data/asmaul-husna-role-registry.json").read_text(encoding="utf-8"))
+        by_number = {role["number"]: role for role in registry["roles"]}
+        role48 = by_number[48]
+        role65 = by_number[65]
+        self.assertEqual(role48["transliteration"], "Al-Majid")
+        self.assertEqual(role65["transliteration"], "Al-Majid")
+        self.assertEqual(role48["functional_role_id"], "CRAFTSMANSHIP_CRITIC")
+        self.assertEqual(role65["functional_role_id"], "INFORMATION_QUALITY_ANALYST")
+        self.assertEqual(role48["reference_metadata"]["arabic_script"], "الْمَجِيدُ")
+        self.assertEqual(role65["reference_metadata"]["arabic_script"], "الْمَاجِدُ")
+        self.assertEqual(role48["reference_metadata"]["precision_transliteration"], "Al-Majīd")
+        self.assertEqual(role65["reference_metadata"]["precision_transliteration"], "Al-Mājid")
+
+    def test_every_asmaul_husna_role_has_provenance_metadata(self):
+        registry = json.loads((REPO_ROOT / "data/asmaul-husna-role-registry.json").read_text(encoding="utf-8"))
+        schema = json.loads((SCHEMA_DIR / "asmaul-husna-role-registry.schema.json").read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+        validator.validate(registry)
+        broken = json.loads(json.dumps(registry))
+        broken["roles"][0].pop("reference_metadata")
+        with self.assertRaises(ValidationError):
+            validator.validate(broken)
+
+    def test_reference_metadata_does_not_change_role_canon_or_portable_index(self):
+        registry = json.loads((REPO_ROOT / "data/asmaul-husna-role-registry.json").read_text(encoding="utf-8"))
+        portable = (REPO_ROOT / "AGENTS-PORTABLE.md").read_text(encoding="utf-8")
+        for number in (48, 65):
+            role = next(item for item in registry["roles"] if item["number"] == number)
+            expected = "#" + str(number).zfill(2) + " " + role["transliteration"] + " — " + role["functional_title"]
+            self.assertIn(expected, portable)
+        self.assertEqual(len(registry["roles"]), 99)
+        self.assertEqual([r["number"] for r in registry["roles"]], list(range(1, 100)))
 
     def test_current_repository_passes(self):
         result = subprocess.run(
