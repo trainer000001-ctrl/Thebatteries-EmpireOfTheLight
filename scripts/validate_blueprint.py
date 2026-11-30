@@ -4,6 +4,7 @@ from pathlib import Path
 import json
 import re
 import sys
+from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[1]
 ERRORS = []
@@ -15,12 +16,210 @@ def check(ok, message):
     if not ok:
         ERRORS.append(message)
 
-def load_json(rel):
+def load_json(rel, required_keys=(), required_types=None, record_arrays=()):
+    """Load a registry as a non-empty, correctly-shaped JSON object.
+
+    Invalid or incomplete documents return None and always add a validation
+    error. Callers may safely skip downstream checks only after this explicit
+    failure has been recorded.
+    """
     try:
-        return json.loads((ROOT / rel).read_text(encoding="utf-8"))
+        data = json.loads((ROOT / rel).read_text(encoding="utf-8"))
     except Exception as exc:
         ERRORS.append(f"{rel}: invalid JSON: {exc}")
         return None
+
+    if not isinstance(data, dict):
+        ERRORS.append(f"{rel}: expected a JSON object at the document root, got {type(data).__name__}")
+        return None
+
+    missing = sorted(set(required_keys) - set(data))
+    if missing:
+        ERRORS.append(f"{rel}: missing required top-level keys: {', '.join(missing)}")
+        return None
+
+    for key, expected_type in (required_types or {}).items():
+        if not isinstance(data.get(key), expected_type):
+            expected_name = getattr(expected_type, "__name__", str(expected_type))
+            actual_name = type(data.get(key)).__name__
+            ERRORS.append(f"{rel}: '{key}' must be {expected_name}, got {actual_name}")
+            return None
+
+    for key in record_arrays:
+        records = data.get(key)
+        if not isinstance(records, list) or any(not isinstance(record, dict) for record in records):
+            ERRORS.append(f"{rel}: '{key}' must be an array of JSON objects")
+            return None
+
+    return data
+
+
+def validate_schema_documents():
+    """Validate every repository schema against JSON Schema Draft 2020-12."""
+    schema_paths = sorted((ROOT / "schemas").glob("*.schema.json"))
+    check(bool(schema_paths), "At least one *.schema.json file must exist")
+
+    seen_ids = set()
+    for path in schema_paths:
+        rel = path.relative_to(ROOT).as_posix()
+        try:
+            document = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(document, dict):
+                raise TypeError("schema root must be a JSON object")
+            expected_draft = "https://json-schema.org/draft/2020-12/schema"
+            if document.get("$schema") != expected_draft:
+                check(False, f"{rel}: schema must declare Draft 2020-12")
+                continue
+            Draft202012Validator.check_schema(document)
+            check(True, f"{rel}: valid JSON Schema Draft 2020-12")
+            schema_id = document.get("$id")
+            if schema_id:
+                check(schema_id not in seen_ids, f"{rel}: duplicate schema $id: {schema_id}")
+                seen_ids.add(schema_id)
+        except Exception as exc:
+            check(False, f"{rel}: invalid Draft 2020-12 schema: {exc}")
+
+
+def validate_cross_registry_integrity(roles_doc, packs_doc, gates_doc, scriptures, tools_doc):
+    """Enforce stable references across canonical registries and Pack templates."""
+    if not all(isinstance(doc, dict) for doc in (roles_doc, packs_doc, gates_doc, scriptures, tools_doc)):
+        return
+
+    roles = roles_doc.get("roles", [])
+    teams = roles_doc.get("teams", [])
+    packs = packs_doc.get("packs", [])
+    gates = gates_doc.get("gates", [])
+    sources = scriptures.get("sources", [])
+    providers = tools_doc.get("providers", [])
+    proposed_tools = tools_doc.get("proposed_tools", [])
+
+    # The role catalogue is the canonical source for role and team identity.
+    team_ids = [team.get("team_id") for team in teams]
+    team_names = [team.get("name") for team in teams]
+    valid_team_ids = [value for value in team_ids if isinstance(value, str) and value]
+    valid_team_names = [value for value in team_names if isinstance(value, str) and value]
+    check(len(valid_team_ids) == len(team_ids), "Role registry: every team must have a non-empty string team_id")
+    check(len(valid_team_names) == len(team_names), "Role registry: every team must have a non-empty string name")
+    check(len(valid_team_ids) == len(set(valid_team_ids)), "Role registry: team IDs must be unique")
+    check(len(valid_team_names) == len(set(valid_team_names)), "Role registry: team names must be unique")
+
+    known_team_ids = set(valid_team_ids)
+    role_by_number = {}
+    assigned_counts = {team_id: 0 for team_id in known_team_ids}
+
+    for index, role in enumerate(roles):
+        role_number = role.get("number")
+        role_id = role.get("functional_role_id")
+        team_id = role.get("team_id")
+        number_is_valid = isinstance(role_number, int) and not isinstance(role_number, bool)
+        role_id_is_valid = isinstance(role_id, str) and bool(role_id)
+        team_id_is_valid = isinstance(team_id, str) and team_id in known_team_ids
+        check(number_is_valid, f"Role registry: role at index {index} must have an integer number")
+        check(role_id_is_valid, f"Role registry: role at index {index} must have a non-empty functional_role_id")
+        check(team_id_is_valid, f"Role registry: role #{role_number} references unknown/invalid team_id {team_id!r}")
+
+        if number_is_valid:
+            check(role_number not in role_by_number, f"Role registry: duplicate role number {role_number}")
+            role_by_number.setdefault(role_number, role)
+        if team_id_is_valid:
+            assigned_counts[team_id] += 1
+
+    for team in teams:
+        team_id = team.get("team_id")
+        if isinstance(team_id, str) and team_id in assigned_counts:
+            actual_count = assigned_counts[team_id]
+            check(actual_count == 9,
+                  f"Role registry: team {team_id} must have exactly 9 assigned roles; found {actual_count}")
+            check(team.get("role_count") == actual_count,
+                  f"Role registry: team {team_id} declares role_count={team.get('role_count')!r}, actual={actual_count}")
+
+    # Every Pack member must resolve to exactly one canonical role record.
+    pack_ids = [pack.get("pack_id") for pack in packs]
+    valid_pack_ids = [value for value in pack_ids if isinstance(value, str) and value]
+    check(len(valid_pack_ids) == len(pack_ids), "Mission Pack registry: every Pack must have a non-empty string pack_id")
+    check(len(valid_pack_ids) == len(set(valid_pack_ids)), "Mission Pack registry: pack IDs must be unique")
+
+    for pack in packs:
+        pack_id = pack.get("pack_id", "<unknown>")
+        members = pack.get("members", [])
+        if not isinstance(members, list) or any(not isinstance(member, dict) for member in members):
+            check(False, f"Mission Pack {pack_id}: members must be an array of objects")
+            continue
+
+        member_numbers = [member.get("role_number") for member in members]
+        member_ids = [member.get("role_id") for member in members]
+        valid_numbers = [value for value in member_numbers if isinstance(value, int) and not isinstance(value, bool)]
+        valid_ids = [value for value in member_ids if isinstance(value, str) and value]
+        check(len(valid_numbers) == len(member_numbers), f"Mission Pack {pack_id}: every role_number must be an integer")
+        check(len(valid_ids) == len(member_ids), f"Mission Pack {pack_id}: every role_id must be a non-empty string")
+        check(len(valid_numbers) == len(set(valid_numbers)),
+              f"Mission Pack {pack_id}: role_number values must not be duplicated")
+        check(len(valid_ids) == len(set(valid_ids)),
+              f"Mission Pack {pack_id}: role_id values must not be duplicated")
+
+        for member in members:
+            role_number = member.get("role_number")
+            canonical = role_by_number.get(role_number) if isinstance(role_number, int) and not isinstance(role_number, bool) else None
+            if canonical is None:
+                check(False, f"Mission Pack {pack_id}: unknown/invalid role_number {role_number!r}")
+                continue
+            for field, canonical_field in (
+                ("role_id", "functional_role_id"),
+                ("functional_title", "functional_title"),
+                ("team_id", "team_id"),
+            ):
+                expected = canonical.get(canonical_field)
+                actual = member.get(field)
+                check(actual == expected,
+                      f"Mission Pack {pack_id}: role #{role_number} {field}={actual!r}; canonical value is {expected!r}")
+
+        pack_gates = pack.get("gates", [])
+        if not isinstance(pack_gates, list):
+            check(False, f"Mission Pack {pack_id}: gates must be an array")
+            continue
+
+    # Pack gate references must resolve to the canonical Angelic Gate registry.
+    gate_ids = [gate.get("gate_id") for gate in gates]
+    valid_gate_ids = [value for value in gate_ids if isinstance(value, str) and value]
+    check(len(valid_gate_ids) == len(gate_ids), "Angelic Gate registry: every gate must have a non-empty string gate_id")
+    check(len(valid_gate_ids) == len(set(valid_gate_ids)), "Angelic Gate registry: gate IDs must be unique")
+    known_gate_ids = set(valid_gate_ids)
+    # Pack gates are checked after the canonical set is assembled.
+    for pack in packs:
+        pack_gates = pack.get("gates", [])
+        if isinstance(pack_gates, list):
+            for gate_id in pack_gates:
+                check(isinstance(gate_id, str) and gate_id in known_gate_ids,
+                      f"Mission Pack {pack.get('pack_id', '<unknown>')}: unknown/invalid gate ID {gate_id!r}")
+
+    # Provider scripture references must resolve to registered scripture IDs.
+    scripture_ids = {
+        source.get("id") for source in sources
+        if isinstance(source.get("id"), str) and source.get("id")
+    }
+    source_ids = [source.get("id") for source in sources]
+    valid_source_ids = [value for value in source_ids if isinstance(value, str) and value]
+    check(len(valid_source_ids) == len(source_ids), "Scripture registry: every source must have a non-empty string id")
+    check(len(valid_source_ids) == len(set(valid_source_ids)), "Scripture registry: source IDs must be unique")
+
+    provider_ids = [provider.get("provider_id") for provider in providers]
+    valid_provider_ids = [value for value in provider_ids if isinstance(value, str) and value]
+    tool_ids = [tool.get("tool_id") for tool in proposed_tools]
+    valid_tool_ids = [value for value in tool_ids if isinstance(value, str) and value]
+    check(len(valid_provider_ids) == len(provider_ids), "Scripture tools registry: every provider must have a non-empty string provider_id")
+    check(len(valid_tool_ids) == len(tool_ids), "Scripture tools registry: every proposed tool must have a non-empty string tool_id")
+    check(len(valid_provider_ids) == len(set(valid_provider_ids)), "Scripture tools registry: provider IDs must be unique")
+    check(len(valid_tool_ids) == len(set(valid_tool_ids)), "Scripture tools registry: proposed tool IDs must be unique")
+
+    for provider in providers:
+        provider_id = provider.get("provider_id", "<unknown>")
+        referenced_ids = provider.get("scripture_ids", [])
+        check(isinstance(referenced_ids, list),
+              f"Scripture provider {provider_id}: scripture_ids must be an array")
+        if isinstance(referenced_ids, list):
+            for scripture_id in referenced_ids:
+                check(isinstance(scripture_id, str) and scripture_id in scripture_ids,
+                      f"Scripture provider {provider_id}: unknown/invalid scripture_id {scripture_id!r}")
 
 REQUIRED = [
     "AGENTS.md", "AGENTS-PORTABLE.md", "README.md",
@@ -57,15 +256,18 @@ for rel in REQUIRED:
     except Exception as exc:
         check(False, f"{rel} invalid JSON: {exc}")
 
-roles_doc = load_json("data/asmaul-husna-role-registry.json")
-prophets = load_json("data/prophetic-legacy.json")
-angels = load_json("data/angelic-reference.json")
-scriptures = load_json("data/scripture-register.json")
-packs_doc = load_json("data/mission-pack-registry.json")
-protection_doc = load_json("data/protection-principles.json")
-protection_schema = load_json("schemas/protection-case.schema.json")
-gates_doc = load_json("data/angelic-gate-registry.json")
-tools_doc = load_json("data/scripture-tools-registry.json")
+roles_doc = load_json("data/asmaul-husna-role-registry.json", required_keys=("roles", "teams", "runtime_policy"), required_types={"roles": list, "teams": list, "runtime_policy": dict}, record_arrays=("roles", "teams"))
+prophets = load_json("data/prophetic-legacy.json", required_keys=("records", "codename_policy"), required_types={"records": list, "codename_policy": dict}, record_arrays=("records",))
+angels = load_json("data/angelic-reference.json", required_keys=("records", "codename_policy"), required_types={"records": list, "codename_policy": dict}, record_arrays=("records",))
+scriptures = load_json("data/scripture-register.json", required_keys=("sources", "priority_policy"), required_types={"sources": list, "priority_policy": dict}, record_arrays=("sources",))
+packs_doc = load_json("data/mission-pack-registry.json", required_keys=("packs", "policy", "protection_policy"), required_types={"packs": list, "policy": dict, "protection_policy": dict}, record_arrays=("packs",))
+protection_doc = load_json("data/protection-principles.json", required_keys=("doctrine", "protected_interests", "operating_principles", "mission_cycle", "prohibited_interpretations", "required_case_fields", "status_values", "review_policy"), required_types={"protected_interests": list, "operating_principles": list, "mission_cycle": list, "prohibited_interpretations": list, "required_case_fields": list, "status_values": list, "review_policy": dict})
+protection_schema = load_json("schemas/protection-case.schema.json", required_keys=("$schema", "$id", "type", "properties", "required"), required_types={"$schema": str, "$id": str, "type": str, "properties": dict, "required": list})
+gates_doc = load_json("data/angelic-gate-registry.json", required_keys=("status", "evaluation_states", "rules", "gates"), required_types={"status": str, "evaluation_states": list, "rules": dict, "gates": list}, record_arrays=("gates",))
+tools_doc = load_json("data/scripture-tools-registry.json", required_keys=("policy", "providers", "proposed_tools"), required_types={"policy": dict, "providers": list, "proposed_tools": list}, record_arrays=("providers", "proposed_tools"))
+
+validate_schema_documents()
+validate_cross_registry_integrity(roles_doc, packs_doc, gates_doc, scriptures, tools_doc)
 
 portable_path = ROOT / "AGENTS-PORTABLE.md"
 portable_agent = portable_path.read_text(encoding="utf-8") if portable_path.is_file() else ""

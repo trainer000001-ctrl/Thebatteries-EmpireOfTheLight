@@ -1,7 +1,7 @@
 name: Blueprint validation
 on:
   push:
-    branches: [main, "blueprint/**"]
+    branches: [main, "blueprint/**", "fix/**"]
   pull_request:
     branches: [main]
 permissions:
@@ -9,11 +9,15 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - name: Install validator dependencies
+        run: python3 -m pip install -r requirements-dev.txt
+      - name: Run validator regression tests
+        run: python3 -m unittest discover -s tests -v
       - name: Validate blueprint and local links
         run: python3 scripts/validate_blueprint.py
