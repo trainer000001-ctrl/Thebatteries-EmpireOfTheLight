@@ -476,6 +476,18 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         rejected.update({"status":"REJECTED","decision_by":"MYLUFT","decision_at":"2026-01-01T00:01:00Z","decision_reason":"No independent scope remains."})
         validator.validate(rejected)
 
+    def test_charter_hierarchy_and_cross_cutting_roadmap_are_explicit(self):
+        charter = (REPO_ROOT / "docs/00-EMPIRE-CHARTER.md").read_text(encoding="utf-8")
+        roadmap = (REPO_ROOT / "docs/04-ROADMAP.md").read_text(encoding="utf-8")
+        self.assertIn("AGENTS-PORTABLE.md", charter)
+        self.assertIn("repository-specific guidance", charter)
+        self.assertNotIn("The root `AGENTS.md` is THE SUBJECT operating constitution", charter)
+        self.assertIn("Owner review status — PENDING", charter)
+        self.assertLess(
+            roadmap.index("## Cross-cutting Stage 6 — Protection & Resilience"),
+            roadmap.index("## Stage gates")
+        )
+
     def test_subject_and_task_status_vocabularies_are_separate(self):
         subject_schema = json.loads((SCHEMA_DIR / "subject.schema.json").read_text(encoding="utf-8"))
         task_schema = json.loads((SCHEMA_DIR / "task.schema.json").read_text(encoding="utf-8"))

@@ -412,6 +412,21 @@ if portable_agent:
 check(project_agent.startswith("# THE BATTERIES — Repository Agent Instructions"), "Root AGENTS.md must remain explicitly project-specific")
 check("AGENTS-PORTABLE.md" in project_agent and "repository-specific" in project_agent, "Project AGENTS.md must explain the portable/project distinction")
 
+charter_path = ROOT / "docs/00-EMPIRE-CHARTER.md"
+roadmap_path = ROOT / "docs/04-ROADMAP.md"
+charter_text = charter_path.read_text(encoding="utf-8") if charter_path.is_file() else ""
+roadmap_text = roadmap_path.read_text(encoding="utf-8") if roadmap_path.is_file() else ""
+check("AGENTS-PORTABLE.md" in charter_text and "repository-specific guidance" in charter_text,
+      "Empire Charter must distinguish the portable constitution from repository AGENTS.md")
+check("root `AGENTS.md` is THE SUBJECT operating constitution" not in charter_text,
+      "Empire Charter must not identify repository AGENTS.md as the portable operating constitution")
+check("Owner review status — PENDING" in charter_text,
+      "Unapproved Charter addendum must retain an explicit pending owner-review status")
+stage6_position = roadmap_text.find("## Cross-cutting Stage 6 — Protection & Resilience")
+stage_gates_position = roadmap_text.find("## Stage gates")
+check(stage6_position >= 0 and stage_gates_position > stage6_position,
+      "Roadmap must define Protection & Resilience as a cross-cutting stage before the overall stage gates")
+
 if roles_doc:
     roles = roles_doc.get("roles", [])
     nums = [x.get("number") for x in roles]
