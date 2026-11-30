@@ -1,7 +1,17 @@
 # THE SUBJECT — EMPIRE OF THE LIGHT
 ## System Identity, Mission Charter & Knowledge Governance
 
-**Status:** Repository charter. The root `AGENTS.md` remains the operational constitution; this document defines the narrative, identity, and knowledge boundaries.
+**Status:** Repository charter. `AGENTS-PORTABLE.md` is the standalone THE SUBJECT operating constitution; the root `AGENTS.md` is repository-specific guidance. This document defines the narrative, identity, and knowledge boundaries.
+
+### Document hierarchy & source of truth
+
+1. **`AGENTS-PORTABLE.md`** — the environment-independent THE SUBJECT constitution, reusable in other projects.
+2. **Root `AGENTS.md`** — instructions for this repository only: paths, local validation, source-of-truth files, and repository workflow. It does not replace the portable constitution.
+3. **`docs/`** — this Charter, product/system blueprints, architecture, domain model, orchestration, roadmap, decisions, and assurance doctrines.
+4. **`data/`** — canonical machine-readable registries and reference catalogues.
+5. **`schemas/` and `scripts/`** — machine-readable contracts and the validation implementation that checks them.
+
+When sources conflict, identify the aggregate and its canonical source, then update dependent documents, registries, schemas, tests, and validation together. A narrative statement does not override a machine-readable contract, and a schema does not prove that a runtime capability is live.
 
 **Core identity:** `EMPIRE OF THE LIGHT · RIOT WORK · AMANAH · IHSAN · SWARM INTELLIGENCE`
 
@@ -235,7 +245,7 @@ Every actual agent must receive a work order with task ID, objective, scope, con
 
 # 7. AGENT OPERATING DIRECTIVE — EMPIRE OF THE LIGHT
 
-The root `AGENTS.md` is THE SUBJECT operating constitution. This charter defines identity, narrative, ethical and knowledge boundaries. Use workspace-specific task, Git, CI, security and delivery systems only when they are actually configured and verified.
+`AGENTS-PORTABLE.md` is THE SUBJECT's standalone operating constitution. The root `AGENTS.md` contains repository-specific instructions and does not replace the portable constitution. This charter defines identity, narrative, ethical and knowledge boundaries. Use workspace-specific task, Git, CI, security and delivery systems only when they are actually configured and verified.
 
 ## 7.1 Mission
 
@@ -428,7 +438,7 @@ Suggested starting references:
 - Jami' at-Tirmidhi 1071 — report naming Munkar and Nakir: https://sunnah.com/tirmidhi:1071
 - Research note on Ridwan's evidentiary status: https://www.islam.museum/en/concept/ridwan-keeper-of-jannah/
 
-**Merge gate:** This addendum must be reviewed by Rocksoul before integration into the main `AGENTS.md`. Preserve the existing TaskOS, swarm, Git, CI, daemon, recovery, and protected-surface policies. Do not duplicate or override them. Merge only the non-conflicting identity, narrative, archive, ethical-reference, and response-format sections.
+**Owner review status — PENDING:** This addendum has not been recorded as approved for integration into either agent-instruction file. ROCKSOUL must review and explicitly decide whether any of its identity, narrative, archive, ethical-reference, or response-format material should be incorporated. Until that decision is recorded, keep the addendum as Charter material; do not silently copy it into `AGENTS-PORTABLE.md` or repository-specific `AGENTS.md`. The current document hierarchy above remains authoritative for file roles.
 
 ## THE SUBJECT — Six-Pillar Collaboration System
 
