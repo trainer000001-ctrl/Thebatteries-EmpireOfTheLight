@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:the-subject:schema:gate-evaluation:1.0.0",
+  "$id": "urn:the-subject:schema:gate-evaluation:1.1.0",
   "title": "THE SUBJECT Gate Evaluation",
   "type": "object",
   "additionalProperties": false,
@@ -10,18 +10,20 @@
     "gate_id",
     "status",
     "owner",
-    "evidence",
     "evaluated_at"
   ],
   "properties": {
     "evaluation_id": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "subject_id": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "task_id": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "gate_id": {
       "type": "string",
@@ -37,28 +39,65 @@
       ]
     },
     "owner": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "reviewer": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "evidence": {
       "type": "array",
       "items": {
-        "type": "string"
+        "type": "string",
+        "minLength": 1
       }
     },
     "finding_ids": {
       "type": "array",
       "items": {
-        "type": "string"
+        "type": "string",
+        "minLength": 1
       }
     },
     "disposition": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
+    },
+    "disposition_authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "approver",
+        "decision",
+        "rationale",
+        "approved_at"
+      ],
+      "properties": {
+        "approver": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision": {
+          "const": "APPROVED"
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approved_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
     },
     "not_applicable_reason": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
+    },
+    "block_reason": {
+      "type": "string",
+      "minLength": 1
     },
     "evaluated_at": {
       "type": "string",
@@ -66,6 +105,99 @@
     }
   },
   "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "PASS"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "reviewer",
+          "evidence"
+        ],
+        "properties": {
+          "evidence": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "CONDITIONAL"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "reviewer",
+          "evidence",
+          "disposition",
+          "disposition_authority"
+        ],
+        "properties": {
+          "evidence": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "FAIL"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "reviewer",
+          "evidence",
+          "finding_ids",
+          "disposition"
+        ],
+        "properties": {
+          "evidence": {
+            "minItems": 1
+          },
+          "finding_ids": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "BLOCKED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "block_reason"
+        ]
+      }
+    },
     {
       "if": {
         "properties": {
@@ -79,6 +211,7 @@
       },
       "then": {
         "required": [
+          "reviewer",
           "not_applicable_reason"
         ]
       }
