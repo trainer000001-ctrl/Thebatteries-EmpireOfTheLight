@@ -1,50 +1,57 @@
-# Local Development and VS Code Workflow
+# THE SUBJECT — Local Development & Host Workflow
 
-## 1. Open the repository
+## 1. Open and inspect
 
-1. Clone the repository from its GitHub page.
-2. Open the repository root in VS Code.
-3. Open `AGENTS.md` and verify the chosen agent host actually loaded it in full.
-4. Read `README.md`, the Empire Charter, Product Blueprint, Orchestration, and task-relevant docs.
-5. Inspect Git status, branch, remotes, dirty/untracked files, and local tool versions before writing.
+1. Clone the repository and open its root in the chosen editor.
+2. Read AGENTS.md and verify the host loaded it fully.
+3. Read README and the system blueprint.
+4. Inspect repository status, existing local changes, manifests, tools, tests and CI.
+5. Preserve dirty/untracked user work.
 
-## 2. Agent-host portability
+## 2. Host portability
 
-Root `AGENTS.md` is the portable instruction source. Hosts may have different discovery and precedence rules. Configure a host only through its own supported mechanism; do not add vendor-specific settings until chosen by the owner.
+THE SUBJECT policy is host-neutral Markdown. Each coding agent has its own instruction discovery, precedence, context-size and sub-agent capabilities. Verify these from the actual host. Do not assume that every host reads AGENTS.md or supports the same spawn controls.
 
-Instructions do not create agent-spawn capability, credentials, network access, daemons, TaskOS, or CI. Verify each capability before claiming it exists.
+## 3. Runtime capability discovery
 
-## 3. TaskOS / Observatory
+Verify:
+- agent spawn/message/wait/interrupt/status;
+- real concurrency and child delegation support;
+- terminal/filesystem/network/sandbox access;
+- task tracker and canonical task lifecycle;
+- Git provider, remotes, branches and CI;
+- research and scripture provider access;
+- permissions, secrets and approval boundaries.
 
-If the active workspace provides `plan-taskos` and its canonical skill, follow the TaskOS preflight and recovery protocol in root `AGENTS.md`. Verify installed CLI version and `--help` before running commands.
+TaskOS/Observatory or another task system may be used when installed and authorized; no tool or CLI is universal.
 
-Known workspace commands to verify before use:
+## 4. Scripture gateway setup
 
-```bash
-plan-taskos serve --daemon --if-not-running
-plan-taskos reindex
-plan-taskos status <plan-id>
-plan-taskos next <plan-id> --claim --agent <name> --session <id>
-plan-taskos swarm status
-plan-taskos doctor
-```
+Read docs/11-FOUR-SCRIPTURE-KNOWLEDGE-TOOLS.md and inspect data/scripture-tools-registry.json. No provider credential belongs in source control. Verify API terms, exact edition, license and retrieval limits before integration. Keep provider adapters separate and label textual witnesses carefully.
 
-Do not start duplicate Observatory instances. If the configured port is occupied, inspect process identity and service health; never kill an unknown process. If TaskOS is absent, report the capability gap and apply the approved degraded-mode rules in root AGENTS.
+## 5. Validate the blueprint
 
-## 4. Validate the blueprint
-
-No application runtime exists yet. Run the standard-library validator:
+Run:
 
 ```bash
 python3 scripts/validate_blueprint.py
 ```
 
-This checks documentation links, JSON parsing, role numbering and counts, team counts, religious reference counts, Qur'an-first priority, and non-agent boundaries. It does not test application behavior, host spawning, religious interpretation, live TaskOS, or CI integration.
+The validator checks registries and document links. It does not prove provider connectivity, actual agent spawning, religious interpretation, or production behavior.
 
-## 5. First implementation task
+## 6. First implementation task
 
-Begin with repository/schema validation and a validated user workflow. Do not select a framework, database, or runtime before the context/research/ADR gate.
+Build one end-to-end Subject Cycle:
+- Subject intake and Subject Brief;
+- host capability discovery;
+- GREENMAN or RAHMAH Pack selection;
+- work orders and DAG;
+- actual Agent Run ledger;
+- MYLUFT-authorized child delegation;
+- critic, verifier and applicable Angelic Gate results;
+- human approval and delivery;
+- Moonwitness evidence/learning archive.
 
-## 6. Git delivery
+## 7. Git delivery
 
-Follow root `AGENTS.md`. Discover actual default/working branches, remote, ownership, and branch protection from live settings. Do not assume a branch name. Preserve dirty baseline, commit only task-owned changes atomically, push non-force to the authorized working branch, monitor exact-SHA CI, and report the actual state.
+Inspect branch, remotes, status and diff. Stage only owned paths. Run local checks; make atomic commits; push non-force to the verified authorized branch; monitor exact-SHA CI. Follow actual repository rules for merge, release and deployment.
