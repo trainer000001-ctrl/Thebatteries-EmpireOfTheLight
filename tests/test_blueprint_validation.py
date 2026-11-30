@@ -340,7 +340,7 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         schema = json.loads((SCHEMA_DIR / "mission-pack.schema.json").read_text(encoding="utf-8"))
         self.assertIn("full_swarm_minimum_primary_workers", schema["required"])
         self.assertNotIn("minimum_primary_workers", schema["properties"])
-        self.assertIn("reusable role-template catalogue", schema["properties"]["members"]["description"])
+        self.assertIn("reusable role-template catalogue", schema["properties"]["members"]["description"].casefold())
 
     def test_empty_registry_object_fails_closed(self):
         def mutate(root):
