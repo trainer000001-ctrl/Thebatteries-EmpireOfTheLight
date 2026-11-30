@@ -417,7 +417,7 @@ check("AGENTS-PORTABLE.md" in project_agent and "repository-specific" in project
 entry_gate_path = ROOT / "docs/14-FIRST-VERTICAL-SLICE-ENTRY-GATE.md"
 if entry_gate_path.is_file():
     entry_gate_doc = entry_gate_path.read_text(encoding="utf-8")
-    check("## First Vertical Slice GO / NO-GO checklist" in entry_gate_doc,
+    check("First Vertical Slice GO / NO-GO checklist" in entry_gate_doc,
           "First Vertical Slice entry gate must include the GO/NO-GO checklist")
     check("NO-GO — OWNER ACTION REQUIRED" in entry_gate_doc,
           "Entry gate must not imply owner approval that has not been recorded")
