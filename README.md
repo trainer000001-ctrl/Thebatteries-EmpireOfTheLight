@@ -20,12 +20,13 @@ Seek what matters and what threatens it. Expose root causes. Dismantle harmful m
 
 ## Start here
 
-1. [AGENTS.md](AGENTS.md) — portable system constitution and blueprint.
-2. [Protection Doctrine](docs/13-PROTECTION-DOCTRINE.md) — protected interests and mission cycle.
-3. [THE SUBJECT System Blueprint](docs/09-THE-SUBJECT-SYSTEM-BLUEPRINT.md).
-4. [The Batteries Packs & Delegation](docs/10-THE-BATTERIES-PACKS-AND-DELEGATION.md).
-5. [Four-Scripture Knowledge & Tools](docs/11-FOUR-SCRIPTURE-KNOWLEDGE-TOOLS.md).
-6. [Angelic Gate Assurance](docs/12-ANGELIC-GATE-ASSURANCE.md).
+1. [AGENTS.md](AGENTS.md) — repository-specific instructions for this project.
+2. [AGENTS-PORTABLE.md](AGENTS-PORTABLE.md) — standalone THE SUBJECT constitution, designed to be copied into other projects without depending on this repository.
+3. [Protection Doctrine](docs/13-PROTECTION-DOCTRINE.md) — protected interests and mission cycle.
+4. [THE SUBJECT System Blueprint](docs/09-THE-SUBJECT-SYSTEM-BLUEPRINT.md).
+5. [The Batteries Packs & Delegation](docs/10-THE-BATTERIES-PACKS-AND-DELEGATION.md).
+6. [Four-Scripture Knowledge & Tools](docs/11-FOUR-SCRIPTURE-KNOWLEDGE-TOOLS.md).
+7. [Angelic Gate Assurance](docs/12-ANGELIC-GATE-ASSURANCE.md).
 
 ## Collaborative pillars
 
