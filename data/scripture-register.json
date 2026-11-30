@@ -1,0 +1,75 @@
+{
+  "registry_id": "scripture-register",
+  "version": "1.0.0",
+  "priority_policy": {
+    "primary": "Qur'an",
+    "previous_revelations_secondary": [
+      "Tawrah",
+      "Zabur",
+      "Injil"
+    ],
+    "interpretive_framework": "Qur'anic framework for Islamic comparative study",
+    "separate_prophetic_source": "Authentic Sunnah",
+    "sunnah_is_fifth_revealed_book": false
+  },
+  "sources": [
+    {
+      "id": "quran",
+      "name": "Al-Qur'an",
+      "arabic": "القرآن الكريم",
+      "order": 1,
+      "priority": "primary",
+      "associated_messenger": "Muhammad ﷺ",
+      "references": [
+        "Qur'an 5:48"
+      ],
+      "note": "Primary and controlling scripture reference in the project's Islamic framing."
+    },
+    {
+      "id": "tawrah",
+      "name": "Tawrah",
+      "arabic": "التوراة",
+      "order": 2,
+      "priority": "secondary_previous_revelation",
+      "associated_messenger": "Musa AS",
+      "references": [
+        "Qur'an 5:44"
+      ],
+      "note": "Honored as a previous revelation; current textual witnesses and traditions are assessed carefully."
+    },
+    {
+      "id": "zabur",
+      "name": "Zabur",
+      "arabic": "الزبور",
+      "order": 3,
+      "priority": "secondary_previous_revelation",
+      "associated_messenger": "Dawud AS",
+      "references": [
+        "Qur'an 4:163",
+        "Qur'an 17:55"
+      ],
+      "note": "Previous revelation given to Dawud AS; do not collapse later textual traditions into an unsupported claim."
+    },
+    {
+      "id": "injil",
+      "name": "Injil",
+      "arabic": "الإنجيل",
+      "order": 4,
+      "priority": "secondary_previous_revelation",
+      "associated_messenger": "Isa AS",
+      "references": [
+        "Qur'an 5:46"
+      ],
+      "note": "Previous revelation given to Isa AS; distinguish revelation from later textual witnesses."
+    }
+  ],
+  "separate_sources": [
+    {
+      "id": "authentic-sunnah",
+      "name": "Authentic Sunnah",
+      "type": "prophetic_source_not_revealed_book",
+      "priority": "explanatory_prophetic_source",
+      "note": "Record hadith collection, number/edition, grading, and scholar/source. Not a fifth book."
+    }
+  ]
+}

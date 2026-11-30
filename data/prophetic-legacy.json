@@ -1,0 +1,207 @@
+{
+  "registry_id": "prophetic-legacy",
+  "version": "1.0.0",
+  "status": "commonly_taught_list_of_25_not_an_exhaustive_count_of_all_prophets",
+  "records": [
+    {
+      "order": 1,
+      "name": "Adam",
+      "arabic": "آدم",
+      "record_type": "prophetic_legacy_reference",
+      "not_agent": true,
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+    },
+    {
+      "order": 2,
+      "name": "Idris",
+      "arabic": "إدريس",
+      "record_type": "prophetic_legacy_reference",
+      "not_agent": true,
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+    },
+    {
+      "order": 3,
+      "name": "Nuh",
+      "arabic": "نوح",
+      "record_type": "prophetic_legacy_reference",
+      "not_agent": true,
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+    },
+    {
+      "order": 4,
+      "name": "Hud",
+      "arabic": "هود",
+      "record_type": "prophetic_legacy_reference",
+      "not_agent": true,
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+    },
+    {
+      "order": 5,
+      "name": "Salih",
+      "arabic": "صالح",
+      "record_type": "prophetic_legacy_reference",
+      "not_agent": true,
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+    },
+    {
+      "order": 6,
+      "name": "Ibrahim",
+      "arabic": "إبراهيم",
+      "record_type": "prophetic_legacy_reference",
+      "not_agent": true,
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+    },
+    {
+      "order": 7,
+      "name": "Lut",
+      "arabic": "لوط",
+      "record_type": "prophetic_legacy_reference",
+      "not_agent": true,
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+    },
+    {
+      "order": 8,
+      "name": "Ismail",
+      "arabic": "إسماعيل",
+      "record_type": "prophetic_legacy_reference",
+      "not_agent": true,
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+    },
+    {
+      "order": 9,
+      "name": "Ishaq",
+      "arabic": "إسحاق",
+      "record_type": "prophetic_legacy_reference",
+      "not_agent": true,
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+    },
+    {
+      "order": 10,
+      "name": "Yaqub",
+      "arabic": "يعقوب",
+      "record_type": "prophetic_legacy_reference",
+      "not_agent": true,
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+    },
+    {
+      "order": 11,
+      "name": "Yusuf",
+      "arabic": "يوسف",
+      "record_type": "prophetic_legacy_reference",
+      "not_agent": true,
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+    },
+    {
+      "order": 12,
+      "name": "Ayyub",
+      "arabic": "أيوب",
+      "record_type": "prophetic_legacy_reference",
+      "not_agent": true,
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+    },
+    {
+      "order": 13,
+      "name": "Shu'ayb",
+      "arabic": "شعيب",
+      "record_type": "prophetic_legacy_reference",
+      "not_agent": true,
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+    },
+    {
+      "order": 14,
+      "name": "Musa",
+      "arabic": "موسى",
+      "record_type": "prophetic_legacy_reference",
+      "not_agent": true,
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+    },
+    {
+      "order": 15,
+      "name": "Harun",
+      "arabic": "هارون",
+      "record_type": "prophetic_legacy_reference",
+      "not_agent": true,
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+    },
+    {
+      "order": 16,
+      "name": "Dhul-Kifl",
+      "arabic": "ذو الكفل",
+      "record_type": "prophetic_legacy_reference",
+      "not_agent": true,
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+    },
+    {
+      "order": 17,
+      "name": "Dawud",
+      "arabic": "داود",
+      "record_type": "prophetic_legacy_reference",
+      "not_agent": true,
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+    },
+    {
+      "order": 18,
+      "name": "Sulayman",
+      "arabic": "سليمان",
+      "record_type": "prophetic_legacy_reference",
+      "not_agent": true,
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+    },
+    {
+      "order": 19,
+      "name": "Ilyas",
+      "arabic": "إلياس",
+      "record_type": "prophetic_legacy_reference",
+      "not_agent": true,
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+    },
+    {
+      "order": 20,
+      "name": "Al-Yasa'",
+      "arabic": "اليسع",
+      "record_type": "prophetic_legacy_reference",
+      "not_agent": true,
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+    },
+    {
+      "order": 21,
+      "name": "Yunus",
+      "arabic": "يونس",
+      "record_type": "prophetic_legacy_reference",
+      "not_agent": true,
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+    },
+    {
+      "order": 22,
+      "name": "Zakariya",
+      "arabic": "زكريا",
+      "record_type": "prophetic_legacy_reference",
+      "not_agent": true,
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+    },
+    {
+      "order": 23,
+      "name": "Yahya",
+      "arabic": "يحيى",
+      "record_type": "prophetic_legacy_reference",
+      "not_agent": true,
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+    },
+    {
+      "order": 24,
+      "name": "Isa",
+      "arabic": "عيسى",
+      "record_type": "prophetic_legacy_reference",
+      "not_agent": true,
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+    },
+    {
+      "order": 25,
+      "name": "Muhammad ﷺ",
+      "arabic": "محمد",
+      "record_type": "prophetic_legacy_reference",
+      "not_agent": true,
+      "note": "Final Messenger and Seal of the Prophets in Islamic belief. Do not impersonate or invent quotations."
+    }
+  ]
+}

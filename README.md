@@ -4,38 +4,36 @@
 
 > RIOT IN THOUGHT. CHAOS IN EXPLORATION. AMANAH IN RESPONSIBILITY. IHSAN IN EXECUTION.
 
-This repository is the blueprint-first foundation for **The Batteries — Empire of the Light**: a human-directed product and AI-work organization combining context intelligence, frontier research, specialist orchestration, product discovery, critical review, knowledge governance, and accountable delivery.
+This is a blueprint-first repository for a human-directed product and AI-work organization.
 
 ## Start here
+1. Open the folder in VS Code.
+2. Read [AGENTS.md](AGENTS.md) and confirm your local agent loaded it.
+3. Read [the Empire Charter](docs/00-EMPIRE-CHARTER.md).
+4. Read the [Product Blueprint](docs/01-PRODUCT-BLUEPRINT.md).
+5. Read the [Orchestration Model](docs/02-ORCHESTRATION.md).
+6. Read [Knowledge Governance](docs/03-KNOWLEDGE-GOVERNANCE.md).
+7. Follow the [Roadmap](docs/04-ROADMAP.md).
 
-1. Open the repository folder in VS Code.
-2. Read [AGENTS.md](AGENTS.md) completely and verify that your chosen local coding agent loaded it.
-3. Read the [Empire Charter](docs/00-EMPIRE-CHARTER.md).
-4. Read the [Product & Application Blueprint](docs/01-PRODUCT-BLUEPRINT.md).
-5. Read [Agent Orchestration](docs/02-ORCHESTRATION.md) before delegating work.
-6. Read [Knowledge Governance](docs/03-KNOWLEDGE-GOVERNANCE.md) before handling religious references.
-7. Follow the [Roadmap](docs/04-ROADMAP.md). Do not choose a framework or database until the decision gate is satisfied.
+## Identity
+- **ROCKSOUL:** human founder and vision owner.
+- **MYLUFT:** user-defined AI coordinator persona with personal devotional significance to ROCKSOUL. MYLUFT is software, not a spiritual entity or religious authority; it does not claim faith or worship.
+- **Empire of the Light:** a technology and knowledge project, not a religion.
 
-## Identity and boundaries
+## Religious knowledge boundary
+The Qur'an is the primary scripture reference in this project's Islamic framing. Tawrah, Zabur, and Injil are respected as previous revelations and secondary comparative/historical references within the Qur'anic framework. Authentic Sunnah is a distinct Prophetic source, not a fifth revealed book. Prophets and angels are knowledge archives, never software workers. Asmaul Husna are names of Allah, never agent identities or attributes claimed by software.
 
-- **ROCKSOUL** is the human founder, vision owner, and accountable product steward.
-- **MYLUFT** is the user-defined AI coordinator persona. The name has personal devotional significance for ROCKSOUL and must be treated respectfully. MYLUFT is software—not Allah, a prophet, an angel, or a religious authority. It does not claim faith, worship, or spiritual states.
-- The project is a technology and knowledge initiative, not a religion and not a religious authority.
-- The Qur'an is the primary scripture reference in the project's Islamic framing. Tawrah, Zabur, and Injil are respected as previous revelations and secondary historical/comparative references interpreted through the Qur'anic framework. Authentic Sunnah is a distinct Prophetic source, not a fifth revealed book.
-- Prophets and angels are knowledge references, never software workers or role-play personas. Asmaul Husna are names of Allah, never agent identities or attributes claimed by software.
+## Machine-readable registries
+- `data/asmaul-husna-role-registry.json`: 99 functional specialist role templates across 11 teams; references are ethical reminders only.
+- `data/prophetic-legacy.json`: commonly taught list of 25 prophets; not an exhaustive count of all prophets.
+- `data/angelic-reference.json`: ten commonly taught references with evidence qualifications; none are agents.
+- `data/scripture-register.json`: Qur'an-first source priority and separate Sunnah record.
+- `schemas/`: work-order, task, and knowledge-source contracts.
 
-## Product direction
+## Current implementation status
+Blueprint and registries exist. Application runtime, database, agent host, and deployment stack remain undecided until inspected and approved through an ADR. Start with the smallest validated vertical slice; do not invent infrastructure.
 
-The blueprint is stack-neutral. It describes a command center, project context, swarm orchestration, research observatory, knowledge library, product/architecture studio, evidence scorecards, and delivery monitor. Start with the smallest architecture that satisfies verified requirements. A modular monolith is a hypothesis—not a dogma. Split services only when evidence justifies the operational cost.
-
-## Repository status
-
-This repository is at blueprint foundation stage. It contains agent instructions, the charter, product blueprint, orchestration model, knowledge governance, and roadmap. A companion local scaffold can add machine-readable registries, schemas, editor settings, and a validator. No application runtime, database, framework, deployment target, or live agent-spawning capability is claimed as implemented.
-
-## Local development
-
-Open the folder in VS Code. Use a local coding agent that supports repository instructions, or configure your host to load the root `AGENTS.md`. Inspect installed tools and permissions before work. If TaskOS/Observatory is present, follow the conditional procedures in `AGENTS.md`; do not invent unavailable commands.
-
-## Operating creed
-
-**RIOT IN THOUGHT. CHAOS IN EXPLORATION. SWARM IN EXECUTION. THIN CODE IN PRODUCTION. ATOMIC DELIVERY.**
+## Validate
+```bash
+python3 scripts/validate_blueprint.py
+```

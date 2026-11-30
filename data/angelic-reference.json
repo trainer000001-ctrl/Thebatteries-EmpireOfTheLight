@@ -1,0 +1,88 @@
+{
+  "registry_id": "angelic-reference",
+  "version": "1.0.0",
+  "status": "commonly_taught_indonesian_educational_list_with_evidence_qualification",
+  "note": "These are religious reference records only. They are not software workers, agent identities, role-play personas, or claims about runtime entities.",
+  "records": [
+    {
+      "order": 1,
+      "name": "Jibril",
+      "evidence_status": "Qur'an_named",
+      "note": "Named in the Qur'an; verify exact verses in source records.",
+      "not_an_agent": true,
+      "impersonation_prohibited": true
+    },
+    {
+      "order": 2,
+      "name": "Mikail",
+      "evidence_status": "Qur'an_named",
+      "note": "Named in the Qur'an; verify exact verses in source records.",
+      "not_an_agent": true,
+      "impersonation_prohibited": true
+    },
+    {
+      "order": 3,
+      "name": "Israfil",
+      "evidence_status": "Hadith_and_tradition",
+      "note": "Commonly identified in hadith/tradition; not named in the Qur'an by this name.",
+      "not_an_agent": true,
+      "impersonation_prohibited": true
+    },
+    {
+      "order": 4,
+      "name": "Malak al-Mawt (popularly Izrail)",
+      "evidence_status": "Qur'an_description_plus_popular_name",
+      "note": "The Qur'an uses Malak al-Mawt (32:11); the personal name Izrail is not stated in that verse.",
+      "not_an_agent": true,
+      "impersonation_prohibited": true
+    },
+    {
+      "order": 5,
+      "name": "Munkar",
+      "evidence_status": "Hadith_report",
+      "note": "Commonly taught from hadith reports; verify wording and grading.",
+      "not_an_agent": true,
+      "impersonation_prohibited": true
+    },
+    {
+      "order": 6,
+      "name": "Nakir",
+      "evidence_status": "Hadith_report",
+      "note": "Commonly taught from hadith reports; verify wording and grading.",
+      "not_an_agent": true,
+      "impersonation_prohibited": true
+    },
+    {
+      "order": 7,
+      "name": "Raqib",
+      "evidence_status": "Qur'an_term_context",
+      "note": "Qaf 50:17–18 uses terms in context; do not assert without qualification that this is a personal name.",
+      "not_an_agent": true,
+      "impersonation_prohibited": true
+    },
+    {
+      "order": 8,
+      "name": "Atid",
+      "evidence_status": "Qur'an_term_context",
+      "note": "Qaf 50:17–18 uses terms in context; do not assert without qualification that this is a personal name.",
+      "not_an_agent": true,
+      "impersonation_prohibited": true
+    },
+    {
+      "order": 9,
+      "name": "Malik",
+      "evidence_status": "Qur'an_named",
+      "note": "Named in Qur'an 43:77.",
+      "not_an_agent": true,
+      "impersonation_prohibited": true
+    },
+    {
+      "order": 10,
+      "name": "Ridwan",
+      "evidence_status": "Popular_traditional_reference",
+      "note": "Popularly named as a guardian of Paradise; evidence status differs and should be reviewed.",
+      "not_an_agent": true,
+      "impersonation_prohibited": true
+    }
+  ]
+}
