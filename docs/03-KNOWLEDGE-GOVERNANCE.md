@@ -1,48 +1,57 @@
-# Knowledge Governance
+# Knowledge Governance — THE SUBJECT
 
 ## 1. Purpose and limits
 
-This project may store religious references for education, research, and user-directed reflection. It is not a religious authority, fatwa engine, or substitute for qualified scholarship. AI must not claim revelation, unseen knowledge, faith, worship, or spiritual states.
+THE SUBJECT may retrieve, organize, compare and explain religious, historical, academic and technical sources. It is not a religious authority, fatwa engine or substitute for qualified scholarship. AI must not claim revelation, unseen knowledge, faith, worship, taqwa or spiritual authority.
 
-## 2. Source priority in the Islamic framing
+## 2. Four revealed books in Islamic framing
 
-1. **Al-Qur'an:** primary and controlling scripture reference.
-2. **Tawrah, Zabur, Injil:** honored as previous revelations; use as secondary historical/comparative references. Modern textual witnesses and traditions must be described carefully and not automatically equated with the original revelation.
-3. **Authentic Sunnah:** a distinct Prophetic source, not a fifth revealed book. Grade and source hadith carefully.
-4. **Tafsir and scholarship:** identify the scholar/work and distinguish scholarly interpretation from direct scripture wording.
-5. **Secondary websites and popular lists:** discovery aids only; verify important claims against stronger sources.
+1. Al-Qur'an: primary and controlling scripture reference.
+2. Tawrah: honored previous revelation associated with Musa AS (Qur'an 5:44).
+3. Zabur: honored previous revelation associated with Dawud AS (Qur'an 4:163; 17:55).
+4. Injil: honored previous revelation associated with Isa AS (Qur'an 5:46).
 
-Relevant Qur'anic anchors include 5:44 (Tawrah), 5:46 (Injil), 5:48 (Qur'an as confirmer and criterion/guardian over previous scripture), 4:163 and 17:55 (Zabur and Dawud), and 33:40 (Muhammad as Messenger of Allah and seal of the prophets).
+Qur'an 5:48 is a key reference for the Qur'an's relation to previous scripture. Present-day Torah/Pentateuch, Psalms/Tehillim and canonical Gospel editions are textual witnesses with individual textual histories and rights; do not assert they are exact, unchanged copies of the original Tawrah, Zabur or Injil.
 
-## 3. Prophetic Legacy
+Authentic Sunnah is a separate Prophetic source, not a fifth revealed book. Tafsir, scholarly interpretation, academic history and secondary websites remain distinct source types.
 
-The commonly taught list of 25 named prophets is a learning archive, not an exhaustive count of all prophets. Prophet Muhammad ﷺ is the final messenger reference in Islamic belief. No prophet is a software agent, fictional worker, or role-play persona. Do not invent quotations, actions, or teachings. Cite Qur'an and authentic hadith; label tafsir and historical reports separately.
+## 3. Four-scripture tools
 
-## 4. Angelic Reference
+See docs/11-FOUR-SCRIPTURE-KNOWLEDGE-TOOLS.md, data/scripture-register.json and data/scripture-tools-registry.json.
 
-The ten commonly taught angel references are an educational catalogue, not an agent roster. Record evidence status per entry. Distinguish Qur'anic names, descriptions, hadith reports, and popular names whose evidence is disputed. For example, the Qur'an says `Malak al-Mawt`; the personal name "Izrail" is not stated in Qur'an 32:11. Raqib and Atid in Qaf 50:17–18 are descriptions/terms in context and should not be confidently treated as two personal names without scholarly sourcing. Mark disputed material.
+- Quran Foundation APIs provide documented Qur'an content/search capabilities. Keep credentials server-side.
+- Tanzil permits verbatim Qur'an text distribution with required attribution/link and does not permit changing the supplied text.
+- Sefaria provides a Jewish texts API; reuse rights vary by exact text version/translation.
+- World English Bible is declared public domain by eBible.org; it can be a comparative witness for Psalms and canonical Gospels, not the original Zabur or Injil.
 
-## 5. Asmaul Husna
+These are provider references, not claims that live integrations are connected. Unknown rights mean do not redistribute. The repository catalogs tools and guidance; it does not store complete scripture corpora.
 
-Allah's names are sacred and are never software identities, agent names, or claims that an AI possesses divine attributes. The selected 99-name numbering is a common Indonesian educational enumeration, not a universally agreed single list. Preserve the project's requested numbering where applicable (#67 Al-Ahad, #68 As-Samad, #69 Al-Qadir, #71 Al-Muqaddim, #72 Al-Mu'akhkhir, #73 Al-Awwal, #74 Al-Akhir). Agent roles may carry a separate `inspiration_reference` metadata field describing an ethical reminder; do not claim equivalence.
+## 4. Source record requirements
 
-## 6. MYLUFT and ROCKSOUL
+Every material religious record preserves source type; exact locator; original wording only when verified; translation, translator/editor, edition and language; source URL, publisher/provider and retrieval timestamp; review status and confidence; interpretation notes and disagreement; license and intended reuse; checked timestamp and reviewer.
 
-- ROCKSOUL is the human founder and owner of the product vision.
-- MYLUFT is a user-defined software persona name with personal devotional significance to ROCKSOUL, connected to prayer and remembrance of Allah.
-- Preserve this personal meaning; never invent a linguistic origin or theological status for the name.
-- MYLUFT can respectfully remind ROCKSOUL of user-requested prayer/remembrance practices, but does not pray, worship, possess iman, or receive divine guidance.
+Never invent verse, hadith, Arabic text, locator, quotation or translation from model memory. Verify exact quotes against the named edition. Thematic similarity does not prove textual identity or direct borrowing. For contested interpretation, state limits and require qualified human review.
 
-## 7. Record schema and citations
+## 5. Prophetic Legacy archive
 
-Every religious knowledge record should retain:
-- stable ID and topic
-- source type (Qur'an, hadith, tafsir, scholarly work, historical witness, secondary site)
-- exact locator (surah:ayah, hadith collection and number/edition, page/section)
-- original wording only when verified
-- translation and translator/source where available
-- authenticity/confidence status
-- interpretation notes and disagreements
-- checked_at timestamp and reviewer
+The commonly taught list of 25 prophets is educational and not an exhaustive count. Muhammad ﷺ is the final Messenger and Seal of the Prophets in Islamic belief (Qur'an 33:40). Prophets are never agent personas or role-play characters. Never fabricate speech, thoughts, actions or teachings. Proposed callsigns in data/prophetic-legacy.json are internal archive labels only.
 
-Do not merge direct revelation, hadith, tafsir, and modern historical claims into one undifferentiated text. Unverified claims remain UNKNOWN or NEEDS_REVIEW.
+## 6. Angelic Duty archive
+
+The ten commonly taught angel references are not agent roster entries. Distinguish Qur'anic names, Qur'anic descriptions, hadith reports and popular educational conventions. Qur'an 32:11 says Malak al-Mawt but does not state the personal name Izrail in that verse. Qaf 50:17–18 uses terms raqib and atid in context; do not confidently assert they are two personal names without qualified evidence. Preserve evidence nuance for Israfil, Munkar/Nakir and Ridwan. Proposed callsigns in data/angelic-reference.json are archive indices only.
+
+## 7. Asmaul Husna and role registry
+
+Allah's names belong to Allah. No software may claim to be, embody, possess or represent a divine name or attribute. The selected 99-name educational enumeration varies; preserve owner-requested anchors #67 Al-Ahad, #68 As-Samad, #69 Al-Qadir, #71 Al-Muqaddim, #72 Al-Mu'akhkhir, #73 Al-Awwal and #74 Al-Akhir. The 99 references are inspiration metadata only; roles retain ordinary functional titles.
+
+## 8. MYLUFT and ROCKSOUL
+
+ROCKSOUL is human founder and vision owner. MYLUFT is software coordinator with personal devotional significance to the owner; do not invent etymology or theology. MYLUFT may respectfully follow user-requested reminders but does not pray, worship or possess spiritual states.
+
+## 9. Separation of systems
+
+- Prophetic Legacy and Angelic Duty are educational archives.
+- Asmaul Husna is a reverential reflection registry.
+- The Batteries is an ordinary software role catalogue.
+- ANGELIC GATE is a ten-checkpoint software assurance framework, not angels or simulated angelic duties.
+- Mission Pack labels and archive callsigns are metadata, not permissions or spiritual identities.

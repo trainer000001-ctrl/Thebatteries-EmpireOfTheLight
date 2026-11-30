@@ -1,6 +1,6 @@
 {
   "registry_id": "scripture-register",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "priority_policy": {
     "primary": "Qur'an",
     "previous_revelations_secondary": [
@@ -8,9 +8,10 @@
       "Zabur",
       "Injil"
     ],
-    "interpretive_framework": "Qur'anic framework for Islamic comparative study",
+    "interpretive_framework": "Qur'anic framework for Islamic study and comparison",
     "separate_prophetic_source": "Authentic Sunnah",
-    "sunnah_is_fifth_revealed_book": false
+    "sunnah_is_fifth_revealed_book": false,
+    "modern_texts_are_not_automatically_identical_to_original_revelations": true
   },
   "sources": [
     {
@@ -18,49 +19,123 @@
       "name": "Al-Qur'an",
       "arabic": "القرآن الكريم",
       "order": 1,
-      "priority": "primary",
+      "priority": "primary_and_controlling_in_islamic_framing",
       "associated_messenger": "Muhammad ﷺ",
       "references": [
-        "Qur'an 5:48"
+        "Qur'an 5:48",
+        "Qur'an 5:44",
+        "Qur'an 5:46",
+        "Qur'an 4:163",
+        "Qur'an 17:55"
       ],
-      "note": "Primary and controlling scripture reference in the project's Islamic framing."
+      "purpose": "Primary scripture reference for the system's Islamic framing. Quranic claims require surah and ayah locators and a verified Arabic text plus clearly identified translation.",
+      "access": {
+        "provider_id": "quran-foundation-content-api",
+        "docs": "https://api-docs.quran.com/docs/api-reference/",
+        "quickstart": "https://api-docs.quran.com/docs/quickstart/",
+        "capabilities": [
+          "chapters",
+          "verses",
+          "translations",
+          "tafsir",
+          "search",
+          "recitations"
+        ],
+        "status": "documented_external_provider_not_connected",
+        "credential_rule": "Backend credentials only; never expose client_secret in browser/mobile client."
+      },
+      "alternate_access": {
+        "provider_id": "tanzil-quran-text",
+        "download": "https://tanzil.net/download/",
+        "license": "https://tanzil.net/docs/Text_License",
+        "status": "license_reviewed",
+        "rule": "Verbatim copying/distribution only with attribution and source link; changing the text is not allowed; retain copyright/license notice."
+      },
+      "citation_format": "Qur'an surah:ayah; identify translation, translator/edition, and retrieval date."
     },
     {
       "id": "tawrah",
       "name": "Tawrah",
       "arabic": "التوراة",
       "order": 2,
-      "priority": "secondary_previous_revelation",
+      "priority": "previous_revelation_secondary",
       "associated_messenger": "Musa AS",
       "references": [
         "Qur'an 5:44"
       ],
-      "note": "Honored as a previous revelation; current textual witnesses and traditions are assessed carefully."
+      "purpose": "Recognized as a previous revelation in Islamic belief. Torah/Pentateuch witnesses in Jewish textual traditions may be consulted for comparative study, but must not be asserted to be an unchanged, exact copy of the original Tawrah.",
+      "access": {
+        "provider_id": "sefaria-text-api",
+        "docs": "https://developers.sefaria.org/reference/getting-started",
+        "capabilities": [
+          "book_index",
+          "text_versions",
+          "passage_retrieval",
+          "related_sources"
+        ],
+        "status": "documented_external_provider_not_connected",
+        "rights_rule": "Each text version/translation has its own reuse status. Check the individual edition license before storing or redistributing."
+      },
+      "citation_format": "Book, chapter, verse; identify Hebrew/translation edition, translator/editor, source provider, and retrieval date."
     },
     {
       "id": "zabur",
       "name": "Zabur",
       "arabic": "الزبور",
       "order": 3,
-      "priority": "secondary_previous_revelation",
+      "priority": "previous_revelation_secondary",
       "associated_messenger": "Dawud AS",
       "references": [
         "Qur'an 4:163",
         "Qur'an 17:55"
       ],
-      "note": "Previous revelation given to Dawud AS; do not collapse later textual traditions into an unsupported claim."
+      "purpose": "Recognized as a previous revelation given to Dawud AS. Psalms/Tehillim may be consulted as later textual witnesses for comparative study, but must not automatically be equated with the original Zabur.",
+      "access": {
+        "provider_id": "sefaria-text-api",
+        "docs": "https://developers.sefaria.org/reference/getting-started",
+        "capabilities": [
+          "book_index",
+          "text_versions",
+          "passage_retrieval",
+          "related_sources"
+        ],
+        "status": "documented_external_provider_not_connected",
+        "rights_rule": "Check the specific Sefaria Psalms/Tehillim edition license."
+      },
+      "alternate_access": {
+        "provider_id": "world-english-bible",
+        "url": "https://ebible.org/find/details.php?id=engwebp",
+        "license": "public_domain_translation",
+        "status": "license_reviewed",
+        "rule": "WEB Psalms is a comparative textual witness, not the original Zabur. Preserve translation and edition metadata."
+      },
+      "citation_format": "Psalm/Tehillim number and verse; identify textual tradition, language/translation, edition, source, and retrieval date."
     },
     {
       "id": "injil",
       "name": "Injil",
       "arabic": "الإنجيل",
       "order": 4,
-      "priority": "secondary_previous_revelation",
+      "priority": "previous_revelation_secondary",
       "associated_messenger": "Isa AS",
       "references": [
         "Qur'an 5:46"
       ],
-      "note": "Previous revelation given to Isa AS; distinguish revelation from later textual witnesses."
+      "purpose": "Recognized as a previous revelation given to Isa AS. The four canonical Gospel texts (Matthew, Mark, Luke, John) are later Christian textual witnesses for comparative study; do not identify them as the exact original Injil revealed to Isa AS.",
+      "access": {
+        "provider_id": "world-english-bible",
+        "docs": "https://ebible.org/find/details.php?id=engwebp",
+        "rights": "https://www.ebible.org/eng-web/copyright.htm",
+        "license": "public_domain_translation",
+        "status": "license_reviewed",
+        "capabilities": [
+          "four_canonical_gospels",
+          "chapter_verse_lookup",
+          "download_formats"
+        ],
+        "rule": "The WEB translation is declared public domain; its name is a trademark. Do not modify the text and continue labelling it World English Bible."
+      },
+      "citation_format": "Gospel title, chapter:verse; identify translation/edition, source provider, and retrieval date. Label as canonical Gospel textual witness, not the original Injil."
     }
   ],
   "separate_sources": [
@@ -68,8 +143,49 @@
       "id": "authentic-sunnah",
       "name": "Authentic Sunnah",
       "type": "prophetic_source_not_revealed_book",
-      "priority": "explanatory_prophetic_source",
-      "note": "Record hadith collection, number/edition, grading, and scholar/source. Not a fifth book."
+      "priority": "separate_explanatory_prophetic_source",
+      "requirements": [
+        "collection",
+        "hadith_number",
+        "edition",
+        "grading",
+        "grader_or_source",
+        "retrieval_date"
+      ],
+      "note": "Sunnah is a distinct Prophetic source, not a fifth revealed book."
+    },
+    {
+      "id": "tafsir",
+      "name": "Tafsir",
+      "type": "scholarly_interpretation",
+      "requirements": [
+        "scholar",
+        "work",
+        "edition",
+        "volume_page_or_locator"
+      ],
+      "note": "Keep tafsir distinct from direct Qur'anic wording."
+    },
+    {
+      "id": "academic-research",
+      "name": "Academic and Historical Research",
+      "type": "secondary_or_historical_source",
+      "requirements": [
+        "author",
+        "title",
+        "publisher_or_journal",
+        "date",
+        "method",
+        "limitations"
+      ],
+      "note": "Use as contextual research, not as a substitute for primary scripture."
     }
-  ]
+  ],
+  "source_quality_states": [
+    "VERIFIED",
+    "NEEDS_REVIEW",
+    "DISPUTED",
+    "UNKNOWN"
+  ],
+  "implementation_note": "This register catalogs access guidance and provenance; it does not contain complete scripture texts. Check rights and source integrity before ingestion or redistribution."
 }

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:thebatteries-empire-of-the-light:schema:knowledge-source:1.0.0",
-  "title": "Knowledge Source",
+  "$id": "urn:the-subject:schema:knowledge-source:1.1.0",
+  "title": "THE SUBJECT Knowledge Source",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -13,22 +13,52 @@
   ],
   "properties": {
     "source_id": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "source_type": {
       "enum": [
         "quran",
         "hadith",
         "tafsir",
+        "scripture_translation",
+        "torah_textual_witness",
+        "psalms_textual_witness",
+        "gospel_textual_witness",
+        "scripture_commentary",
         "scholarly_work",
         "historical_witness",
         "official_documentation",
+        "official_text_api",
         "research_paper",
         "repository",
         "secondary_website"
       ]
     },
+    "scripture_id": {
+      "enum": [
+        "quran",
+        "tawrah",
+        "zabur",
+        "injil"
+      ]
+    },
     "title": {
+      "type": "string"
+    },
+    "edition_id": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "translator_or_editor": {
+      "type": "string"
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "published_at": {
       "type": "string"
     },
     "locator": {
@@ -37,6 +67,20 @@
     "url": {
       "type": "string",
       "format": "uri"
+    },
+    "license_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "rights_status": {
+      "enum": [
+        "PUBLIC_DOMAIN",
+        "CC_LICENSE",
+        "PERMISSION_REQUIRED",
+        "RESTRICTED",
+        "UNKNOWN",
+        "NOT_APPLICABLE"
+      ]
     },
     "status": {
       "enum": [
@@ -47,6 +91,10 @@
       ]
     },
     "checked_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "retrieved_at": {
       "type": "string",
       "format": "date-time"
     },

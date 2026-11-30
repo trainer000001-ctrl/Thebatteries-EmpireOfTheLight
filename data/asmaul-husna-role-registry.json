@@ -23,7 +23,14 @@
     "minimum_actual_subagents": 10,
     "team_count": 11,
     "role_templates": 99,
-    "never_claim_unspawned_agents": true
+    "never_claim_unspawned_agents": true,
+    "max_child_agents_per_parent": 10,
+    "default_max_child_delegation_levels": 2,
+    "myluft_authorizes_each_child_spawn": true,
+    "global_active_and_total_budgets_must_be_configured": true,
+    "role_template_is_not_agent_run": true,
+    "pack_selection_source": "data/mission-pack-registry.json",
+    "spawn_capability_is_runtime_dependent": true
   },
   "teams": [
     {

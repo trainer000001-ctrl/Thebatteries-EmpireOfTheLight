@@ -1,0 +1,48 @@
+# ANGELIC GATE — Ten Software Assurance Checkpoints
+
+## 1. Purpose and distinction
+
+ANGELIC GATE is the name of THE SUBJECT's ten software assurance checkpoints. It is a design label only.
+
+The ten Angelic Duty records are a separate educational archive. No angel is a software agent, gate operator, reviewer, process or service. These checkpoints do not simulate, represent, command or perform angelic duties.
+
+## 2. Checkpoints
+
+| ID | Checkpoint | Required review |
+|---|---|---|
+| AG-01 | Source Integrity | Provenance, exact locator, edition, date and rights |
+| AG-02 | Truth Assurance | Accuracy, quotation fidelity, uncertainty and unsupported claims |
+| AG-03 | AMANAH & Authority | Owner, scope, permissions, delegation and approvals |
+| AG-04 | Fairness & Adl | Bias, consistency, proportionality and fair treatment |
+| AG-05 | Rahmah & Human Impact | Dignity, accessibility, user impact and public benefit |
+| AG-06 | Privacy Protection | Data minimization, consent, access, retention and exposure |
+| AG-07 | Safety & Misuse | Foreseeable misuse, harmful consequences and mitigations |
+| AG-08 | Security & Reliability | Trust boundaries, authentication, authorization, dependencies and failure modes |
+| AG-09 | Recovery & Reversibility | Backup, rollback, restore, deletion and reversibility |
+| AG-10 | Accountability & Release | Acceptance, audit trail, independent review, human approval and delivery readiness |
+
+## 3. Results and evidence
+
+- `PASS`: evidence meets the checkpoint.
+- `CONDITIONAL`: a limited gap has an approved mitigation and authorized disposition.
+- `FAIL`: a required condition is not met.
+- `BLOCKED`: evidence or capability is unavailable.
+- `NOT_APPLICABLE`: genuinely irrelevant; a reason is mandatory.
+
+Record gate owner, reviewer, timestamp, evidence, result, findings and disposition. “Not checked” is not PASS.
+
+## 4. Severity and completion
+
+- P0 blocks completion and delivery.
+- P1 must be fixed or explicitly accepted by an authorized owner with rationale, compensating controls and residual risk.
+- P2/P3 are fixed or deferred with owner, reason and follow-up.
+
+A weighted score cannot override a P0. Green CI does not override a failed security or human-approval gate. Production mutation, destructive data action, permission change, release or other high-impact action needs applicable human authorization.
+
+## 5. Applicability profiles
+
+MYLUFT selects gate depth based on data sensitivity, impact, environment, source type, risk and reversibility. Every checkpoint receives PASS, CONDITIONAL, FAIL, BLOCKED or justified NOT_APPLICABLE; it is never silently skipped.
+
+## 6. Registry
+
+Canonical definitions are in `data/angelic-gate-registry.json`. This document defines their software evaluation and evidence rules.

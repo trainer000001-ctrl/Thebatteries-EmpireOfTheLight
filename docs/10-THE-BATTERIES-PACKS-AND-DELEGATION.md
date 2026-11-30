@@ -1,0 +1,106 @@
+# THE BATTERIES — Mission Packs & Recursive Delegation
+
+## 1. Organization
+
+The Batteries is THE SUBJECT's execution organization: eleven teams, ninety-nine functional role templates, and task-specific Agent Runs. MYLUFT is the one accountable coordinator.
+
+A role template becomes an Agent Run only when the actual host runtime spawns an execution and returns verifiable identity/status evidence.
+
+## 2. Mission Pack
+
+A Mission Pack is a versioned configuration selected by MYLUFT for a Subject in Focus. It defines mission profile, role templates, tools/permissions, ownership, dependencies, gates, acceptance criteria, evidence, and resource budgets. It is not an agent or proof of execution.
+
+### 2.1 GREENMAN — General Discovery & Engineering
+
+| Role # | Functional role | Assignment |
+|---:|---|---|
+| 01 | Impact Analyst | Assess user and societal impact |
+| 19 | Research Lead | Lead questions and evidence synthesis |
+| 26 | Signal Listener | Collect user, project and external signals |
+| 31 | Deep Investigator | Find root causes and hidden constraints |
+| 64 | Prior-Art Scout | Inspect products, repositories and existing solutions |
+| 69 | Feasibility Analyst | Assess feasibility and actual capability limits |
+| 52 | Contract Architect | Define interfaces and delegation boundaries |
+| 08 | Robustness Engineer | Build or repair robust implementation |
+| 10 | Anti-Ego Critic | Attack overclaim and weak assumptions |
+| 51 | Truth Verifier | Verify claims, citations and final evidence |
+
+MYLUFT remains coordinator and is not one of the ten workers. MYLUFT adds UX, privacy, security, data, performance or operations roles when relevant.
+
+### 2.2 RAHMAH — Human Impact & Trust
+
+Current template:
+- User Care Specialist (#02)
+- Fairness Auditor (#29)
+- Truth Verifier (#51)
+- Community Steward (#47)
+- Dignity Protection Guard (#25)
+- Accountability Auditor (#40)
+- Humane Design Reviewer (#83)
+- Impact Analyst (#01)
+- Reporting Integrity Reviewer (#56)
+- Strategic Direction Reviewer (#98)
+
+RAHMAH may carry a source-aware educational reference to Prophetic Legacy P-025 / callsign SEAL, Muhammad ﷺ. It does not impersonate the Prophet, speak for him, or attribute invented instructions to him.
+
+## 3. Archive callsigns are not agent names
+
+Prophetic/Angelic callsigns are archive index labels only. They are not canonical religious names, Agent IDs, Role IDs, personas, or executable processes. Asmaul Husna entries remain reverential reference metadata; software uses ordinary functional job titles.
+
+## 4. Primary swarm policy
+
+The project target is one MYLUFT coordinator plus at least ten actual primary sub-agent runs for work requiring the Batteries swarm, when the host can genuinely provide them. Every worker needs a distinct bounded work order. Critic and verifier must remain independent; a builder cannot verify its own work.
+
+If actual capacity is unavailable, report `SWARM_UNAVAILABLE` with requested, spawned, available and missing counts. Never simulate workers. Degraded-mode work requires explicit human owner authorization, limited scope, and disclosure of missing reviews. A role roster is not evidence of spawn.
+
+## 5. Recursive delegation
+
+A primary agent may request a smaller independent child task; it cannot silently spawn children.
+
+| Control | Default |
+|---|---|
+| Maximum direct children per parent | 10 |
+| Maximum child delegation levels | 2 below a primary worker (child and grandchild) |
+| Spawn authority | MYLUFT approval |
+| Global concurrency | Verified host capacity and owner-approved budget |
+| Global total runs | Explicit per-mission budget; never inferred from per-parent cap |
+| Resource budget | Time, cost/tokens where measurable, tool quotas, context |
+| Ownership | Non-overlapping files/globs or explicit shared-resource protocol |
+
+Ten is a ceiling, not a quota. MYLUFT can reject, narrow, defer, or approve a request. Parents do not receive unrestricted recursive spawn authority.
+
+Each delegation request includes:
+- task and parent task IDs;
+- parent Agent Run ID;
+- requested role and objective;
+- why a child is necessary;
+- context and input references;
+- included/excluded scope and owned files/resources;
+- dependencies;
+- allowed tools and permissions;
+- acceptance criteria and required evidence;
+- resource/time budget and remaining depth;
+- report path and cancellation/recovery conditions.
+
+MYLUFT checks host capability, authorization, duplication, scope, dependency order, concurrency, budget, and safety before spawning.
+
+## 6. DAG and execution
+
+Each task node has owner, objective, scope, inputs, outputs, prerequisites, acceptance criteria, evidence, status, and permitted side effects. Ready independent tasks may run in parallel; dependent tasks wait for accepted prerequisites. Freeze shared contracts before parallel implementation. Never allow uncoordinated writes to the same file/resource.
+
+Workers report to their parent. MYLUFT owns fan-out, synthesis, fan-in, integration, and final reporting. Cancel idle, duplicate, blocked, or irrelevant runs while preserving their actual status and useful findings.
+
+Recommended states: `READY`, `CLAIMED`, `ACTIVE`, `BLOCKED`, `REVIEW`, `ACCEPTED`, `FAILED`, `CANCELLED`.
+
+## 7. Critic and verifier
+
+The critic attacks framing, assumptions, prior art, architecture, security, privacy, cost, maintainability, and final claims. The verifier independently inspects the actual integrated artifact.
+
+- P0 blocks completion.
+- P1 must be fixed or explicitly accepted by an authorized owner with rationale and residual risk.
+- P2/P3 are fixed or deferred with owner and follow-up.
+- Material repairs invalidate stale checks.
+
+## 8. Honest statistics
+
+Report role templates, requested agents, actual spawned runs, queued, active, completed, failed, interrupted, cancelled, child requests, authorized/rejected spawns, depth, and resource usage separately. Never report the 99 catalogue as 99 live workers.

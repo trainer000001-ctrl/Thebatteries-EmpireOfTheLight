@@ -10,7 +10,10 @@
       "evidence_status": "Qur'an_named",
       "note": "Named in the Qur'an; verify exact verses in source records.",
       "not_an_agent": true,
-      "impersonation_prohibited": true
+      "impersonation_prohibited": true,
+      "archive_callsign": "AURORA",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 2,
@@ -18,7 +21,10 @@
       "evidence_status": "Qur'an_named",
       "note": "Named in the Qur'an; verify exact verses in source records.",
       "not_an_agent": true,
-      "impersonation_prohibited": true
+      "impersonation_prohibited": true,
+      "archive_callsign": "VEGA",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 3,
@@ -26,7 +32,10 @@
       "evidence_status": "Hadith_and_tradition",
       "note": "Commonly identified in hadith/tradition; not named in the Qur'an by this name.",
       "not_an_agent": true,
-      "impersonation_prohibited": true
+      "impersonation_prohibited": true,
+      "archive_callsign": "ORION",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 4,
@@ -34,7 +43,10 @@
       "evidence_status": "Qur'an_description_plus_popular_name",
       "note": "The Qur'an uses Malak al-Mawt (32:11); the personal name Izrail is not stated in that verse.",
       "not_an_agent": true,
-      "impersonation_prohibited": true
+      "impersonation_prohibited": true,
+      "archive_callsign": "LYRA",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 5,
@@ -42,7 +54,10 @@
       "evidence_status": "Hadith_report",
       "note": "Commonly taught from hadith reports; verify wording and grading.",
       "not_an_agent": true,
-      "impersonation_prohibited": true
+      "impersonation_prohibited": true,
+      "archive_callsign": "SIRIUS",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 6,
@@ -50,7 +65,10 @@
       "evidence_status": "Hadith_report",
       "note": "Commonly taught from hadith reports; verify wording and grading.",
       "not_an_agent": true,
-      "impersonation_prohibited": true
+      "impersonation_prohibited": true,
+      "archive_callsign": "POLARIS",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 7,
@@ -58,7 +76,10 @@
       "evidence_status": "Qur'an_term_context",
       "note": "Qaf 50:17–18 uses terms in context; do not assert without qualification that this is a personal name.",
       "not_an_agent": true,
-      "impersonation_prohibited": true
+      "impersonation_prohibited": true,
+      "archive_callsign": "CYGNUS",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 8,
@@ -66,7 +87,10 @@
       "evidence_status": "Qur'an_term_context",
       "note": "Qaf 50:17–18 uses terms in context; do not assert without qualification that this is a personal name.",
       "not_an_agent": true,
-      "impersonation_prohibited": true
+      "impersonation_prohibited": true,
+      "archive_callsign": "DRACO",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 9,
@@ -74,7 +98,10 @@
       "evidence_status": "Qur'an_named",
       "note": "Named in Qur'an 43:77.",
       "not_an_agent": true,
-      "impersonation_prohibited": true
+      "impersonation_prohibited": true,
+      "archive_callsign": "NOVA",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 10,
@@ -82,7 +109,19 @@
       "evidence_status": "Popular_traditional_reference",
       "note": "Popularly named as a guardian of Paradise; evidence status differs and should be reviewed.",
       "not_an_agent": true,
-      "impersonation_prohibited": true
+      "impersonation_prohibited": true,
+      "archive_callsign": "ALTAIR",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     }
-  ]
+  ],
+  "codename_policy": {
+    "purpose": "Internal archive indexing, retrieval, and navigation only.",
+    "status": "proposed_internal_callsigns",
+    "not_canonical_names": true,
+    "not_agent_identities": true,
+    "not_spawnable": true,
+    "must_not_impersonate": true,
+    "note": "Callsigns are creative internal labels, not angelic names, not interpretations of angelic attributes, and not software entities."
+  }
 }

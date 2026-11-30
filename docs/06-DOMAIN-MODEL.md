@@ -1,61 +1,65 @@
-# Domain Model
+# THE SUBJECT — Domain Model
 
 ## 1. Core aggregates
 
-### Project
-`project_id`, name, mission, owner_id, status, created_at, updated_at. Owns workspace registrations and product decisions.
+### Subject
+subject_id, name, subject_type, intent, mission, owner_id, status, desired_outcome, constraints, risk_level.
 
-### Workspace
-`workspace_id`, project_id, root_path, repo_url, default_branch, working_branch, remote_map, host_profile, capability_snapshot. Values must be discovered from the real environment, never assumed.
+### SubjectBrief
+brief_id, subject_id, context_refs, scope, exclusions, assumptions, acceptance_criteria, decision_authority, risks, created_at, version.
 
-### Task
-`task_id`, project_id, goal, status, priority, acceptance_criteria, dependency_ids, owner, risk_level, timestamps.
+### Project / Workspace
+Project: project_id, name, mission, owner_id, status.  
+Workspace: workspace_id, project_id, root_path, repo_url, branch/remote metadata, host_profile, capability_snapshot. Discover values from the real environment.
 
-Status vocabulary: `DRAFT`, `READY`, `CLAIMED`, `ACTIVE`, `BLOCKED`, `REVIEW`, `ACCEPTED`, `FAILED`, `CANCELLED`.
-
-### WorkOrder
-`work_order_id`, task_id, actual_agent_run_id, role_id, objective, scope, owned_files, owned_globs, allowed_tools, dependency_ids, acceptance_criteria, required_evidence, status.
+### MissionPack
+pack_id, version, mission_profile, role_ids, required_gates, allowed_tools, delegation_policy, resource_budget, status.
 
 ### AgentRole / AgentRun
-- AgentRole is a reusable functional role template.
-- AgentRun is one actual host-spawned execution with provider, session ID, start/end, status, capabilities, and outputs.
-- Never count a role template as an actual agent run.
+- AgentRole is a reusable functional template from the 99-role registry.
+- AgentRun is an actual host-spawned execution with provider, session/run ID, parent run ID, depth, start/end, status, capabilities and outputs.
+- Never count a template or planned worker as an actual run.
+
+### Task / WorkOrder
+Task: task_id, subject_id, goal, status, priority, acceptance_criteria, dependency_ids, owner, risk_level, timestamps.  
+WorkOrder: work_order_id, task_id, actual_agent_run_id, pack_id, role_id, parent_agent_run_id, delegation_depth, objective, scope, owned resources, allowed tools, dependency_ids, acceptance_criteria, evidence_required, status.
+
+### DelegationRequest
+delegation_id, parent_agent_run_id, requested_role_id, objective, scope, dependency_ids, requested_child_depth, resource_budget, status, authorized_by, decision_at.
+
+### GateEvaluation
+gate_evaluation_id, subject_id, task_id, gate_id, owner, reviewer, status, evidence_refs, findings, disposition, evaluated_at.
 
 ### EvidenceRecord
-`evidence_id`, claim, source_type, source_url, publisher, published_at, retrieved_at, locator, confidence, limitations, review_status.
-
-### CriticFinding
-`finding_id`, task_id, severity, title, evidence, affected_scope, recommended_fix, disposition, reviewer_run_id.
-
-### VerificationRun
-`verification_id`, task_id, commit_sha, command, environment, timestamps, status, logs_or_artifacts.
-
-### DeliveryRecord
-`delivery_id`, task_id, commit_sha, remote, branch, push_status, ci_status, required_checks, observed_at.
+evidence_id, claim, source_type, source_url, publisher, published_at, retrieved_at, edition, locator, license, confidence, limitations, review_status.
 
 ### KnowledgeRecord
-`knowledge_id`, category, identifier, content_or_summary, source_records, review_status, version, created_by, updated_at.
+knowledge_id, category, identifier, content_or_summary, source_records, review_status, version, created_by, updated_at. Categories include scripture, textual_witness, hadith, tafsir, prophetic_legacy, angelic_reference, asmaul_husna, user_reflection, scholarly_note.
 
-Categories: scripture, prophetic_legacy, angelic_reference, asmaul_husna, user_reflection, scholarly_note.
+### CriticFinding / VerificationRun / DeliveryRecord
+Findings include severity, evidence, affected scope, recommended fix, disposition and reviewer. Verification records command/environment/commit SHA/status/logs. Delivery records exact SHA, remote, branch, push status and CI state.
 
-### Scorecard
-`scorecard_id`, task_id, rubric_version, dimensions, weights, scores, evidence, overall, blocking_findings, limitations.
+## 2. State vocabularies
 
-## 2. Invariants
+Subject lifecycle: INTAKE, CONTEXT, DISCOVERY, RESEARCH, DECISION, READY, EXECUTING, INTEGRATING, REVIEW, VERIFIED, APPROVAL, DELIVERY, LEARNED, BLOCKED, CANCELLED.
 
-1. A task may have many work orders; each work order has one active owner at a time.
-2. One actual agent run may execute multiple sequential work orders only when host policy permits and traceability remains intact.
-3. Dependency DAGs must be acyclic.
-4. A parent task cannot be accepted while required children remain unresolved.
-5. Accepted implementation records must reference the final commit SHA and observed CI state.
-6. Religious knowledge cannot be published as verified without source provenance and required human review.
-7. Inspiration metadata never grants software authority or capability.
-8. User remembrance preferences are opt-in and user-controlled.
+Agent/task execution: READY, CLAIMED, ACTIVE, BLOCKED, REVIEW, ACCEPTED, FAILED, CANCELLED.
 
-## 3. Data retention and privacy
+Gate evaluation: PASS, CONDITIONAL, FAIL, BLOCKED, NOT_APPLICABLE.
 
-- Keep credentials out of task payloads, agent output, and logs.
-- Store only context needed for reproducibility.
-- Scope sensitive project memory and control access.
-- Provide retention/deletion controls.
-- Do not index personal religious practice or prayer reminders into general research context without explicit user choice.
+## 3. Invariants
+
+1. One active owner per work order.
+2. Dependency DAGs are acyclic.
+3. A parent cannot be accepted while required children remain unresolved.
+4. AgentRun represents an actual invocation; a Role or Pack does not.
+5. Every child spawn is authorized by MYLUFT and within depth/global/per-parent budgets.
+6. Accepted implementation records reference final commit SHA and observed CI state.
+7. Religious knowledge requires exact provenance and rights review.
+8. Inspiration metadata never grants capability or authority.
+9. Prophets and angels remain archive-only; Angelic Gate is software assurance.
+10. User reminders/preferences are opt-in and user-controlled.
+
+## 4. Retention and privacy
+
+Keep credentials out of task payloads and logs. Store only context needed for reproducibility. Scope sensitive project memory, provide retention/deletion controls, and never index private religious practice into general research context without explicit user choice.

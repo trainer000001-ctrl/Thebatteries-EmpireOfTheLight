@@ -1,0 +1,120 @@
+{
+  "registry_id": "angelic-gate-assurance-registry",
+  "version": "1.0.0",
+  "status": "software_assurance_checkpoints_not_angels",
+  "distinction": "The ten Angelic Duty archive records and these ten software checkpoints are separate systems. No angel is an AI agent, reviewer, service, or gate operator.",
+  "evaluation_states": [
+    "PASS",
+    "CONDITIONAL",
+    "FAIL",
+    "BLOCKED",
+    "NOT_APPLICABLE"
+  ],
+  "rules": {
+    "evidence_required": true,
+    "not_applicable_requires_reason": true,
+    "p0_blocks_completion": true,
+    "p1_requires_fix_or_authorized_risk_acceptance": true,
+    "gate_owner_must_be_named": true,
+    "final_verifier_must_be_independent": true
+  },
+  "gates": [
+    {
+      "gate_id": "AG-01",
+      "code": "SOURCE_INTEGRITY",
+      "title": "Confirm provenance, exact locator, edition, date, and rights of each material source.",
+      "required_evidence": [
+        "source record",
+        "edition/version",
+        "exact locator",
+        "reuse/license status"
+      ]
+    },
+    {
+      "gate_id": "AG-02",
+      "code": "TRUTH_ASSURANCE",
+      "title": "Check factual accuracy, quotation fidelity, uncertainty, and unsupported claims.",
+      "required_evidence": [
+        "claim-to-source mapping",
+        "verification note",
+        "uncertainty label"
+      ]
+    },
+    {
+      "gate_id": "AG-03",
+      "code": "AMANAH_AND_AUTHORITY",
+      "title": "Verify scope, ownership, permissions, delegated authority, and approval boundaries.",
+      "required_evidence": [
+        "owner",
+        "scope",
+        "permission/approval record"
+      ]
+    },
+    {
+      "gate_id": "AG-04",
+      "code": "FAIRNESS_AND_ADL",
+      "title": "Review bias, consistency, proportionality, and fair treatment.",
+      "required_evidence": [
+        "fairness review",
+        "test or rationale",
+        "known limitations"
+      ]
+    },
+    {
+      "gate_id": "AG-05",
+      "code": "RAHMAH_AND_HUMAN_IMPACT",
+      "title": "Review dignity, accessibility, foreseeable user consequences, and public benefit.",
+      "required_evidence": [
+        "impact assessment",
+        "accessibility/harm review"
+      ]
+    },
+    {
+      "gate_id": "AG-06",
+      "code": "PRIVACY_PROTECTION",
+      "title": "Review personal data, minimization, retention, consent, and exposure.",
+      "required_evidence": [
+        "data inventory",
+        "retention/access decision"
+      ]
+    },
+    {
+      "gate_id": "AG-07",
+      "code": "SAFETY_AND_MISUSE",
+      "title": "Review foreseeable misuse, harmful outcomes, and mitigations.",
+      "required_evidence": [
+        "misuse/risk assessment",
+        "mitigation decision"
+      ]
+    },
+    {
+      "gate_id": "AG-08",
+      "code": "SECURITY_AND_RELIABILITY",
+      "title": "Review trust boundaries, authentication, authorization, dependencies, failure modes, and resilience.",
+      "required_evidence": [
+        "security review",
+        "test/log evidence"
+      ]
+    },
+    {
+      "gate_id": "AG-09",
+      "code": "RECOVERY_AND_REVERSIBILITY",
+      "title": "Check backups, rollback, recovery, deletion, and operational reversibility.",
+      "required_evidence": [
+        "rollback/recovery plan",
+        "restore verification when applicable"
+      ]
+    },
+    {
+      "gate_id": "AG-10",
+      "code": "ACCOUNTABILITY_AND_RELEASE",
+      "title": "Verify acceptance criteria, audit trail, independent review, owner approval, and delivery readiness.",
+      "required_evidence": [
+        "acceptance results",
+        "independent verifier",
+        "human approval when required",
+        "delivery record"
+      ]
+    }
+  ]
+}

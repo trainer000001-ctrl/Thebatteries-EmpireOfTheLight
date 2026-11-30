@@ -9,7 +9,10 @@
       "arabic": "آدم",
       "record_type": "prophetic_legacy_reference",
       "not_agent": true,
-      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent.",
+      "archive_callsign": "ORIGIN",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 2,
@@ -17,7 +20,10 @@
       "arabic": "إدريس",
       "record_type": "prophetic_legacy_reference",
       "not_agent": true,
-      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent.",
+      "archive_callsign": "SCRIBE",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 3,
@@ -25,7 +31,10 @@
       "arabic": "نوح",
       "record_type": "prophetic_legacy_reference",
       "not_agent": true,
-      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent.",
+      "archive_callsign": "ARK",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 4,
@@ -33,7 +42,10 @@
       "arabic": "هود",
       "record_type": "prophetic_legacy_reference",
       "not_agent": true,
-      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent.",
+      "archive_callsign": "BEACON",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 5,
@@ -41,7 +53,10 @@
       "arabic": "صالح",
       "record_type": "prophetic_legacy_reference",
       "not_agent": true,
-      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent.",
+      "archive_callsign": "SIGN",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 6,
@@ -49,7 +64,10 @@
       "arabic": "إبراهيم",
       "record_type": "prophetic_legacy_reference",
       "not_agent": true,
-      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent.",
+      "archive_callsign": "COMPASS",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 7,
@@ -57,7 +75,10 @@
       "arabic": "لوط",
       "record_type": "prophetic_legacy_reference",
       "not_agent": true,
-      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent.",
+      "archive_callsign": "SANCTUARY",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 8,
@@ -65,7 +86,10 @@
       "arabic": "إسماعيل",
       "record_type": "prophetic_legacy_reference",
       "not_agent": true,
-      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent.",
+      "archive_callsign": "COVENANT",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 9,
@@ -73,7 +97,10 @@
       "arabic": "إسحاق",
       "record_type": "prophetic_legacy_reference",
       "not_agent": true,
-      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent.",
+      "archive_callsign": "PROMISE",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 10,
@@ -81,7 +108,10 @@
       "arabic": "يعقوب",
       "record_type": "prophetic_legacy_reference",
       "not_agent": true,
-      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent.",
+      "archive_callsign": "ROOT",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 11,
@@ -89,7 +119,10 @@
       "arabic": "يوسف",
       "record_type": "prophetic_legacy_reference",
       "not_agent": true,
-      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent.",
+      "archive_callsign": "PRISM",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 12,
@@ -97,7 +130,10 @@
       "arabic": "أيوب",
       "record_type": "prophetic_legacy_reference",
       "not_agent": true,
-      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent.",
+      "archive_callsign": "ENDURANCE",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 13,
@@ -105,7 +141,10 @@
       "arabic": "شعيب",
       "record_type": "prophetic_legacy_reference",
       "not_agent": true,
-      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent.",
+      "archive_callsign": "BALANCE",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 14,
@@ -113,7 +152,10 @@
       "arabic": "موسى",
       "record_type": "prophetic_legacy_reference",
       "not_agent": true,
-      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent.",
+      "archive_callsign": "CROSSING",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 15,
@@ -121,7 +163,10 @@
       "arabic": "هارون",
       "record_type": "prophetic_legacy_reference",
       "not_agent": true,
-      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent.",
+      "archive_callsign": "BRIDGE",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 16,
@@ -129,7 +174,10 @@
       "arabic": "ذو الكفل",
       "record_type": "prophetic_legacy_reference",
       "not_agent": true,
-      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent.",
+      "archive_callsign": "STEADFAST",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 17,
@@ -137,7 +185,10 @@
       "arabic": "داود",
       "record_type": "prophetic_legacy_reference",
       "not_agent": true,
-      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent.",
+      "archive_callsign": "JUSTICE",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 18,
@@ -145,7 +196,10 @@
       "arabic": "سليمان",
       "record_type": "prophetic_legacy_reference",
       "not_agent": true,
-      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent.",
+      "archive_callsign": "STEWARDSHIP",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 19,
@@ -153,7 +207,10 @@
       "arabic": "إلياس",
       "record_type": "prophetic_legacy_reference",
       "not_agent": true,
-      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent.",
+      "archive_callsign": "AWAKENING",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 20,
@@ -161,7 +218,10 @@
       "arabic": "اليسع",
       "record_type": "prophetic_legacy_reference",
       "not_agent": true,
-      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent.",
+      "archive_callsign": "CONTINUITY",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 21,
@@ -169,7 +229,10 @@
       "arabic": "يونس",
       "record_type": "prophetic_legacy_reference",
       "not_agent": true,
-      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent.",
+      "archive_callsign": "RETURN",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 22,
@@ -177,7 +240,10 @@
       "arabic": "زكريا",
       "record_type": "prophetic_legacy_reference",
       "not_agent": true,
-      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent.",
+      "archive_callsign": "HOPE",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 23,
@@ -185,7 +251,10 @@
       "arabic": "يحيى",
       "record_type": "prophetic_legacy_reference",
       "not_agent": true,
-      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent.",
+      "archive_callsign": "CLARITY",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 24,
@@ -193,7 +262,10 @@
       "arabic": "عيسى",
       "record_type": "prophetic_legacy_reference",
       "not_agent": true,
-      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent."
+      "note": "Educational reference to a prophet named in the commonly taught list of 25; not an AI persona or agent.",
+      "archive_callsign": "MERCY",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     },
     {
       "order": 25,
@@ -201,7 +273,19 @@
       "arabic": "محمد",
       "record_type": "prophetic_legacy_reference",
       "not_agent": true,
-      "note": "Final Messenger and Seal of the Prophets in Islamic belief. Do not impersonate or invent quotations."
+      "note": "Final Messenger and Seal of the Prophets in Islamic belief. Do not impersonate or invent quotations.",
+      "archive_callsign": "SEAL",
+      "callsign_status": "proposed_internal_index_label",
+      "spawnable": false
     }
-  ]
+  ],
+  "codename_policy": {
+    "purpose": "Internal archive indexing, retrieval, and navigation only.",
+    "status": "proposed_internal_callsigns",
+    "not_canonical_names": true,
+    "not_agent_identities": true,
+    "not_spawnable": true,
+    "must_not_impersonate": true,
+    "note": "Calls signs are creative internal labels. They do not replace prophetic names, define prophetic character, or imply software embodiment."
+  }
 }
