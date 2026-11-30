@@ -261,7 +261,7 @@ prophets = load_json("data/prophetic-legacy.json", required_keys=("records", "co
 angels = load_json("data/angelic-reference.json", required_keys=("records", "codename_policy"), required_types={"records": list, "codename_policy": dict}, record_arrays=("records",))
 scriptures = load_json("data/scripture-register.json", required_keys=("sources", "priority_policy"), required_types={"sources": list, "priority_policy": dict}, record_arrays=("sources",))
 packs_doc = load_json("data/mission-pack-registry.json", required_keys=("packs", "policy", "protection_policy"), required_types={"packs": list, "policy": dict, "protection_policy": dict}, record_arrays=("packs",))
-protection_doc = load_json("data/protection-principles.json", required_keys=("doctrine", "protected_interests", "operating_principles", "mission_cycle", "prohibited_interpretations", "required_case_fields", "status_values", "review_policy"), required_types={"protected_interests": list, "operating_principles": list, "mission_cycle": list, "prohibited_interpretations": list, "required_case_fields": list, "status_values": list, "review_policy": dict})
+protection_doc = load_json("data/protection-principles.json", required_keys=("doctrine", "protected_interests", "operating_principles", "mission_cycle", "prohibited_interpretations", "required_case_fields", "status_values", "status_requirements", "approval_policy", "review_policy"), required_types={"protected_interests": list, "operating_principles": list, "mission_cycle": list, "prohibited_interpretations": list, "required_case_fields": list, "status_values": list, "status_requirements": dict, "approval_policy": dict, "review_policy": dict})
 protection_schema = load_json("schemas/protection-case.schema.json", required_keys=("$schema", "$id", "type", "properties", "required"), required_types={"$schema": str, "$id": str, "type": str, "properties": dict, "required": list})
 gates_doc = load_json("data/angelic-gate-registry.json", required_keys=("status", "evaluation_states", "rules", "gates"), required_types={"status": str, "evaluation_states": list, "rules": dict, "gates": list}, record_arrays=("gates",))
 tools_doc = load_json("data/scripture-tools-registry.json", required_keys=("policy", "providers", "proposed_tools"), required_types={"policy": dict, "providers": list, "proposed_tools": list}, record_arrays=("providers", "proposed_tools"))
@@ -440,6 +440,19 @@ if gates_doc:
     check(len(gates) == 10, "Expected ten Angelic Gate software checkpoints")
     check(ids == [f"AG-{i:02d}" for i in range(1,11)], "Angelic Gate IDs must be AG-01 through AG-10")
     check(gates_doc.get("status") == "software_assurance_checkpoints_not_angels", "Angelic Gate must remain distinct from angel archive")
+    gate_schema = load_json("schemas/gate-evaluation.schema.json")
+    gate_schema_statuses = set(gate_schema.get("properties", {}).get("status", {}).get("enum", [])) if gate_schema else set()
+    check(set(gates_doc.get("evaluation_states", [])) == gate_schema_statuses,
+          "Angelic Gate registry evaluation_states must match Gate Evaluation schema status enum")
+    rules = gates_doc.get("rules", {})
+    check(rules.get("pass_requires_nonempty_evidence") is True,
+          "Angelic Gate policy must require non-empty evidence for PASS")
+    check(rules.get("conditional_requires_authorized_disposition") is True,
+          "Angelic Gate policy must require authorized CONDITIONAL disposition")
+    check(rules.get("not_applicable_requires_nonempty_reason") is True,
+          "Angelic Gate policy must require non-empty NOT_APPLICABLE reason")
+    check(rules.get("reviewer_must_be_independent_of_owner_for_final_verification") is True,
+          "Angelic Gate policy must preserve independent final verification")
 
 if tools_doc:
     providers = tools_doc.get("providers", [])
