@@ -238,6 +238,16 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         self.assertEqual(len(registry["roles"]), 99)
         self.assertEqual([r["number"] for r in registry["roles"]], list(range(1, 100)))
 
+    def test_first_vertical_slice_entry_gate_requires_human_go_no_go_and_repository_controls(self):
+        document = (REPO_ROOT / "docs/14-FIRST-VERTICAL-SLICE-ENTRY-GATE.md").read_text(encoding="utf-8")
+        self.assertIn("NO-GO — OWNER ACTION REQUIRED", document)
+        self.assertIn("## First Vertical Slice GO / NO-GO checklist", document)
+        self.assertIn("Require a pull request before merging", document)
+        self.assertIn("Require the Blueprint validation workflow", document)
+        self.assertIn("FULL_BATTERIES_SWARM", document)
+        self.assertIn("First Subject in Focus", document)
+        self.assertIn("does not sign a GO on the owner's behalf", document)
+
     def test_current_repository_passes(self):
         result = subprocess.run(
             [sys.executable, str(REPO_ROOT / "scripts" / "validate_blueprint.py")],
