@@ -27,11 +27,13 @@
 - **Decision:** Scripture, Prophetic Legacy, Angelic Reference, and Asmaul Husna data live in source-aware registries. Prophets and angels are never spawned as workers or role-play characters. Asmaul Husna are never software identities.
 - **Reason:** Preserve reverence, provenance, and the boundary between religious belief and fictional software organization.
 
-## ADR-0005 — Minimum swarm is a policy, not a capability claim
+## ADR-0005 — Full Batteries swarm is an explicit execution mode
 
-- **Status:** Accepted as project preference, runtime-dependent.
-- **Decision:** The policy expects one coordinator plus at least ten actual sub-agents per task when the host supports them.
-- **Consequence:** Runtime capacity must be measured and reported. Never fabricate a swarm or agent count.
+- **Status:** Accepted as the canonical blueprint interpretation; runtime-dependent.
+- **Decision:** THE SUBJECT supports two task execution modes: `STANDARD` and `FULL_BATTERIES_SWARM`. `STANDARD` is the default and uses a bounded number of actual Agent Runs appropriate to task scope and owner-approved budget; it does not have a ten-agent minimum. `FULL_BATTERIES_SWARM` must be explicitly selected and targets one MYLUFT coordinator plus at least ten actual primary Agent Runs when the host genuinely supports them and the owner-approved budget permits them.
+- **Pack boundary:** GREENMAN and RAHMAH retain ten reusable role templates each. Pack membership and the full-swarm target do not prove that any worker was spawned. A standard task may select only the relevant role templates.
+- **Unavailable capacity:** A required full swarm that cannot be spawned is reported as `SWARM_UNAVAILABLE`. Degraded execution requires explicit human-owner authorization and records requested, spawned, available and missing counts plus missing reviews.
+- **Consequence:** Runtime capacity, actual run identities and budget must be measured and reported. Never fabricate a swarm or agent count.
 
 ## ADR-0006 — Religious source priority
 
