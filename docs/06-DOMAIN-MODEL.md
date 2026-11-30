@@ -3,7 +3,7 @@
 ## 1. Core aggregates
 
 ### Subject
-subject_id, name, subject_type, intent, mission, owner_id, status, desired_outcome, constraints, risk_level.
+subject_id, name, subject_type, intent, mission, owner_id, status, desired_outcome, constraints, risk_level. Subject status belongs to the Subject lifecycle state machine, not the worker execution state machine.
 
 ### SubjectBrief
 brief_id, subject_id, context_refs, scope, exclusions, assumptions, acceptance_criteria, decision_authority, risks, created_at, version.
@@ -28,10 +28,10 @@ pack_id, version, mission_profile, role_ids, required_gates, allowed_tools, dele
 - AgentRun is created only after the actual host has accepted/queued a spawn and supplied verifiable execution identity.
 - `agent_run_id` is THE SUBJECT ledger ID; `spawn_evidence.host_run_id` is the exact host-generated run ID. They are not interchangeable with `role_id` or `work_order_id`.
 - AgentRun records host provider, spawn observation timestamp/evidence, parent run, delegation depth, queued/start/end timestamps, observed capabilities/tools, outputs, and terminal reason.
-- The AgentRun status is QUEUED, ACTIVE, COMPLETED, FAILED, INTERRUPTED, or CANCELLED. A role template or planned worker alone cannot create an AgentRun.
+- AgentRun status: QUEUED, ACTIVE, COMPLETED, FAILED, INTERRUPTED, CANCELLED. A role template or planned worker alone cannot create an AgentRun.
 
 ### Task / WorkOrder
-Task: task_id, subject_id, goal, status, priority, execution_mode, minimum_primary_actual_runs, acceptance_criteria, dependency_ids, owner, risk_level, timestamps.  
+Task: task_id, subject_id, goal, execution status, execution_mode, minimum_primary_actual_runs, acceptance_criteria, dependency_ids, owner, risk_level, critic_finding_ids, verification_run_ids, delivery_record_id, timestamps. Task execution status is separate from Subject lifecycle status.
 WorkOrder: work_order_id, task_id, accountable_owner_id, role_id, team_id, actual_agent_run_id (nullable until a real run is linked), parent_agent_run_id, delegation_depth, pack_id, objective, scope/owned resources, allowed tools, dependency_ids, acceptance_criteria, evidence_required, resource_budget, status.
 
 A WorkOrder is a bounded assignment and may exist before a worker is spawned. `role_id` identifies the reusable job template; `actual_agent_run_id` is a nullable reference to a separate AgentRun ledger record. The old ambiguous `agent_id` and `agent_run_id` WorkOrder fields are not canonical.
@@ -42,26 +42,57 @@ delegation_id, task_id, parent_agent_run_id, requested_role_id/team_id, objectiv
 A DelegationRequest is only a request. MYLUFT decides AUTHORIZED, REJECTED, or NARROWED; it does not prove a child AgentRun has been spawned. Scope may only stay equal where justified or become narrower, never broader than parent authority.
 
 ### GateEvaluation
-gate_evaluation_id, subject_id, task_id, gate_id, owner, reviewer, status, evidence_refs, findings, disposition, disposition_authority, not_applicable_reason, block_reason, evaluated_at. PASS requires reviewer and non-empty evidence. CONDITIONAL also requires an authorized mitigation/disposition. FAIL requires evidence, findings and disposition. BLOCKED requires a reason. NOT_APPLICABLE requires reviewer and a non-empty rationale. Reviewer independence from owner is an identity/runtime check, not a JSON Schema guarantee.
+gate_evaluation_id, subject_id, task_id, gate_id, owner, reviewer, status, evidence_refs, findings, disposition, disposition_authority, not_applicable_reason, block_reason, evaluated_at. PASS requires reviewer and non-empty evidence. CONDITIONAL also requires an authorized mitigation/disposition. FAIL requires evidence, findings and disposition. BLOCKED requires a reason. NOT_APPLICABLE requires reviewer and a non-empty rationale. Reviewer independence from owner is an identity/runtime check, not a JSON Schema guarantee. GateEvaluations are immutable result records; corrections create a new evaluation ID.
 
-### EvidenceRecord
-evidence_id, claim, source_type, source_url, publisher, published_at, retrieved_at, edition, locator, license, confidence, limitations, review_status.
+### CriticFinding
+finding_id, task_id, severity, summary, affected_scope, evidence_refs, recommended_fix, owner, status, reviewer, disposition, disposition_reason, reviewed_at, resolved_at.
 
-### KnowledgeRecord
-knowledge_id, category, identifier, content_or_summary, source_records, review_status, version, created_by, updated_at. Categories include scripture, textual_witness, hadith, tafsir, prophetic_legacy, angelic_reference, asmaul_husna, user_reflection, scholarly_note.
+### VerificationRun
+verification_run_id, target_type/target_id, command, environment, exact commit_sha, status, start/completion timestamps, evidence_refs, summary and limitations. A PASS or FAIL must carry observed execution times and non-empty evidence; NOT_RUN/BLOCKED requires a reason.
 
-### CriticFinding / VerificationRun / DeliveryRecord
-Findings include severity, evidence, affected scope, recommended fix, disposition and reviewer. Verification records command/environment/commit SHA/status/logs. Delivery records exact SHA, remote, branch, push status and CI state.
+### DeliveryRecord
+delivery_id, task_id, exact commit_sha, remote, branch, push_status, ci_state, timestamps and observed workflow/release references. A commit, push, CI result and deployment are distinct events.
 
-## 2. State vocabularies
+### EvidenceRecord / KnowledgeRecord
+EvidenceRecord: evidence_id, claim, source_type, source_url, publisher, published_at, retrieved_at, edition, locator, license, confidence, limitations, review_status.
+KnowledgeRecord: knowledge_id, category, identifier, content_or_summary, source_records, review_status, version, created_by, updated_at. Categories include scripture, textual_witness, hadith, tafsir, prophetic_legacy, angelic_reference, asmaul_husna, user_reflection, scholarly_note.
 
-Subject lifecycle: INTAKE, CONTEXT, DISCOVERY, RESEARCH, DECISION, READY, EXECUTING, INTEGRATING, REVIEW, VERIFIED, APPROVAL, DELIVERY, LEARNED, BLOCKED, CANCELLED.
+## 2. State machines and transitions
 
-Agent/task execution: READY, CLAIMED, ACTIVE, BLOCKED, REVIEW, ACCEPTED, FAILED, CANCELLED.
+The canonical status vocabularies, transitions, terminal states and guards are in `data/lifecycle-registry.json`. JSON Schemas validate that a status is recognized; the eventual runtime must enforce legal transitions, authorization and transition history.
 
-Gate evaluation: PASS, CONDITIONAL, FAIL, BLOCKED, NOT_APPLICABLE.
+### Subject lifecycle
+INTAKE → CONTEXT → DISCOVERY → RESEARCH → DECISION → READY → EXECUTING → INTEGRATING → REVIEW → VERIFIED → APPROVAL (when required) → DELIVERY → LEARNED.
+Discovery may proceed directly to DECISION when research is unnecessary. REVIEW may return to EXECUTING after findings. BLOCKED can resume only after an owner records the blocker resolution and safe resume point. CANCELLED and LEARNED are terminal.
 
-## 3. Invariants
+### Task execution lifecycle
+READY → CLAIMED → ACTIVE → REVIEW → ACCEPTED.
+CLAIMED may return to READY; ACTIVE/REVIEW may become BLOCKED; ACTIVE may fail/cancel. BLOCKED can return to READY/CLAIMED only after owner-approved resolution. ACCEPTED, FAILED and CANCELLED are terminal. ACCEPTED requires acceptance evidence and applicable verification/gate records.
+
+### WorkOrder lifecycle
+READY → CLAIMED → ACTIVE → REVIEW → ACCEPTED.
+ACTIVE requires a linked AgentRun with observed host spawn evidence. REVIEW requires outputs/evidence. ACCEPTED requires independent acceptance. BLOCKED may resume only with owner approval within the same or narrower scope. ACCEPTED, FAILED and CANCELLED are terminal.
+
+### AgentRun lifecycle
+QUEUED → ACTIVE → COMPLETED, FAILED, INTERRUPTED or CANCELLED. Host observations determine transitions and terminal timestamps/reasons. Terminal run records are immutable.
+
+### DelegationRequest lifecycle
+REQUESTED → AUTHORIZED, REJECTED, NARROWED or CANCELLED. A NARROWED request may be explicitly authorized after MYLUFT records the accepted narrowed WorkOrder. A request/authorization never proves a host spawn.
+
+### ProtectionCase lifecycle
+Progresses from DRAFT/INTAKE through AUTHORITY_REVIEW, THREAT_MODEL, MITIGATION_PLANNED, AUTHORIZED, EXECUTING and VERIFYING. Verification may result in PROTECTED, PARTIALLY_PROTECTED, renewed mitigation or BLOCKED. CLOSED is terminal. The evidence/approval requirements for each status are defined by the Protection Case schema and protection registry.
+
+### GateEvaluation result lifecycle
+PASS, CONDITIONAL, FAIL, BLOCKED and NOT_APPLICABLE are immutable evaluation outcomes, not a mutable workflow. A correction creates a new evaluation record and preserves the earlier result.
+
+## 3. Structured evidence contracts
+
+- CriticFinding, VerificationRun and DeliveryRecord each have a dedicated Draft 2020-12 schema.
+- Task stores IDs referencing these records; it does not embed arbitrary unvalidated objects.
+- VerificationRun ties a command and environment to the exact commit SHA and observed result/evidence.
+- DeliveryRecord separately captures exact commit, remote/branch, push result and CI state. Do not infer deployment from CI.
+
+## 4. Invariants
 
 1. One active owner per work order.
 2. Dependency DAGs are acyclic.
@@ -73,12 +104,20 @@ Gate evaluation: PASS, CONDITIONAL, FAIL, BLOCKED, NOT_APPLICABLE.
 8. Inspiration metadata never grants capability or authority.
 9. Prophets and angels remain archive-only; Angelic Gate is software assurance.
 10. User reminders/preferences are opt-in and user-controlled.
+11. A Task execution state never substitutes for its enclosing Subject lifecycle state.
+12. Schema-valid transition targets do not prove that a transition was authorized or performed.
 
-## 4. Retention and privacy
+## 5. Runtime-only invariants and future enforcement
+
+- One active owner per WorkOrder, dependency DAG acyclicity, parent/child completion, budget aggregation, actual host capacity, identity uniqueness, and transition-history authorization require runtime/transaction enforcement.
+- JSON Schema validates one record's shape; it cannot prove that a referenced ID exists, a host actually spawned a worker, or a person has legal authority.
+- The application/runtime is not implemented in this repository; these are contract requirements, not a claim of live enforcement.
+
+## 6. Retention and privacy
 
 Keep credentials out of task payloads and logs. Store only context needed for reproducibility. Scope sensitive project memory, provide retention/deletion controls, and never index private religious practice into general research context without explicit user choice.
 
-## 5. Protection invariants
+## 7. Protection invariants
 
 1. Every Protection Case names a legitimate protected interest and owner/steward.
 2. Authority, consent, scope, jurisdiction and prohibited side effects are checked before material action.
