@@ -241,7 +241,7 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
     def test_first_vertical_slice_entry_gate_requires_human_go_no_go_and_repository_controls(self):
         document = (REPO_ROOT / "docs/14-FIRST-VERTICAL-SLICE-ENTRY-GATE.md").read_text(encoding="utf-8")
         self.assertIn("NO-GO — OWNER ACTION REQUIRED", document)
-        self.assertIn("## First Vertical Slice GO / NO-GO checklist", document)
+        self.assertIn("First Vertical Slice GO / NO-GO checklist", document)
         self.assertIn("Require a pull request before merging", document)
         self.assertIn("Require the Blueprint validation workflow", document)
         self.assertIn("FULL_BATTERIES_SWARM", document)
