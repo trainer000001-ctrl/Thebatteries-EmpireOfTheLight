@@ -23,7 +23,7 @@ def load_json(rel):
         return None
 
 REQUIRED = [
-    "AGENTS.md", "README.md",
+    "AGENTS.md", "AGENTS-PORTABLE.md", "README.md",
     "docs/00-EMPIRE-CHARTER.md", "docs/01-PRODUCT-BLUEPRINT.md",
     "docs/02-ORCHESTRATION.md", "docs/03-KNOWLEDGE-GOVERNANCE.md",
     "docs/04-ROADMAP.md", "docs/05-SYSTEM-ARCHITECTURE.md",
@@ -66,6 +66,83 @@ protection_doc = load_json("data/protection-principles.json")
 protection_schema = load_json("schemas/protection-case.schema.json")
 gates_doc = load_json("data/angelic-gate-registry.json")
 tools_doc = load_json("data/scripture-tools-registry.json")
+
+portable_path = ROOT / "AGENTS-PORTABLE.md"
+portable_agent = portable_path.read_text(encoding="utf-8") if portable_path.is_file() else ""
+project_agent = (ROOT / "AGENTS.md").read_text(encoding="utf-8") if (ROOT / "AGENTS.md").is_file() else ""
+
+if portable_agent:
+    portable_headings = [
+        "## 0. PORTABLE CONTRACT",
+        "## 1. THE SUBJECT",
+        "## 2. MISSION",
+        "## 3. RIOT WORK DNA",
+        "## 4. THE BATTERIES",
+        "## 5. MISSION PACKS",
+        "## 6. AGENT ORCHESTRATION",
+        "## 7. KNOWLEDGE ARCHIVES",
+        "## 8. FOUR-SCRIPTURE",
+        "## 9. ANGELIC GATE",
+        "## 10. SYSTEM MODEL",
+        "## 11. CONTEXT",
+        "## 12. WORK ORDERS",
+        "## 13. DEFINITION OF DONE",
+        "## 14. CONTINUITY",
+    ]
+    check(all(h in portable_agent for h in portable_headings), "Portable constitution is missing one or more required operating sections")
+    check("SEEK & DESTROY" in portable_agent and "PROTECTING WHAT SHOULD BE PROTECTED" in portable_agent, "Portable mission doctrine is incomplete")
+    check("PROTECTION PREFLIGHT" in portable_agent, "Portable protection preflight is missing")
+
+    internal_paths = re.findall(r"(?<![\\w.-])(?:docs|data|schemas|scripts)/[A-Za-z0-9_./-]+", portable_agent)
+    check(not internal_paths, f"Portable constitution must not depend on repository paths: {internal_paths[:5]}")
+    check("Thebatteries-EmpireOfTheLight" not in portable_agent, "Portable constitution must not identify or depend on its source repository")
+    check("no particular repository, directory, script, schema" in portable_agent, "Portable contract must explicitly state its environment independence")
+
+    if roles_doc:
+        missing_roles = [
+            f"#{int(role.get('number', 0)):02d} {role.get('transliteration', '')} — {role.get('functional_title', '')}"
+            for role in roles_doc.get("roles", [])
+            if f"#{int(role.get('number', 0)):02d} {role.get('transliteration', '')} — {role.get('functional_title', '')}" not in portable_agent
+        ]
+        check(len(roles_doc.get("roles", [])) == 99 and not missing_roles, f"Portable role index must match all 99 registry roles; missing: {missing_roles[:5]}")
+        missing_teams = [
+            f"### {team.get('team_id')} — {team.get('name')}"
+            for team in roles_doc.get("teams", [])
+            if f"### {team.get('team_id')} — {team.get('name')}" not in portable_agent
+        ]
+        check(len(roles_doc.get("teams", [])) == 11 and not missing_teams, f"Portable role index must match all 11 teams; missing: {missing_teams}")
+
+    if prophets:
+        missing_prophets = [
+            f"{int(record.get('order', 0)):02d} {record.get('name', '')} — {record.get('archive_callsign', '')}"
+            for record in prophets.get("records", [])
+            if f"{int(record.get('order', 0)):02d} {record.get('name', '')} — {record.get('archive_callsign', '')}" not in portable_agent
+        ]
+        check(len(prophets.get("records", [])) == 25 and not missing_prophets, f"Portable Prophetic Legacy index must match 25 records; missing: {missing_prophets[:5]}")
+
+    if angels:
+        missing_angels = [
+            f"{int(record.get('order', 0)):02d} {record.get('name', '')} — {record.get('archive_callsign', '')}"
+            for record in angels.get("records", [])
+            if f"{int(record.get('order', 0)):02d} {record.get('name', '')} — {record.get('archive_callsign', '')}" not in portable_agent
+        ]
+        check(len(angels.get("records", [])) == 10 and not missing_angels, f"Portable Angelic Duty index must match 10 records; missing: {missing_angels}")
+
+    if packs_doc:
+        check(all(pack_id in portable_agent for pack_id in ("GREENMAN", "RAHMAH")), "Portable constitution must include GREENMAN and RAHMAH packs")
+
+    if gates_doc:
+        missing_gates = [f"AG-{i:02d}" for i in range(1, 11) if f"AG-{i:02d}" not in portable_agent]
+        check(not missing_gates, f"Portable constitution must include all ten ANGELIC GATE checkpoints; missing: {missing_gates}")
+
+    protection_cycle = [
+        "IDENTIFY", "AUTHORIZE", "SEEK", "EXPOSE", "CONTAIN",
+        "DESTROY", "RESTORE & BUILD", "VERIFY", "GUARD", "LEARN"
+    ]
+    check(all(stage in portable_agent for stage in protection_cycle), "Portable constitution is missing one or more protection-cycle stages")
+
+check(project_agent.startswith("# THE BATTERIES — Repository Agent Instructions"), "Root AGENTS.md must remain explicitly project-specific")
+check("AGENTS-PORTABLE.md" in project_agent and "repository-specific" in project_agent, "Project AGENTS.md must explain the portable/project distinction")
 
 if roles_doc:
     roles = roles_doc.get("roles", [])
@@ -183,5 +260,8 @@ print(
     f"{len(angels.get('records', []))} angel references / "
     f"{len(sources)} scriptures / "
     f"{len(packs_doc.get('packs', []))} packs / "
-    f"{len(gates_doc.get('gates', []))} gates"
+    f"{len(gates_doc.get('gates', []))} gates / "
+    f"{len(roles_doc.get('roles', []))} portable role references / "
+    f"{len(prophets.get('records', []))} portable prophet references / "
+    f"{len(angels.get('records', []))} portable angel references"
 )
