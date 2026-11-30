@@ -13,7 +13,9 @@ Project: project_id, name, mission, owner_id, status.
 Workspace: workspace_id, project_id, root_path, repo_url, branch/remote metadata, host_profile, capability_snapshot. Discover values from the real environment.
 
 ### ProtectionCase
-case_id, subject_id, owner_or_steward, protected_interests, authority_basis, consent_status, scope/exclusions, threat_model, evidence_refs, planned_controls, prohibited_side_effects, verification_plan, recovery_plan, approval_record, residual_risks, status.
+case_id, subject_id, title, owner_or_steward, protected_interests, authority_basis, consent_status/consent_basis, scope/exclusions, risk_level, threat_model, evidence_refs, planned_controls, applied_controls, prohibited_side_effects, verification_plan, recovery_plan, approval_requirement, approval_record, verification_result, residual_risks/residual_risk_statement, review_due_at, status, block_reason, closure_reason, closed_at.
+
+DRAFT and INTAKE may contain only the case identity/title/status. Later statuses progressively require authority, consent, threat/evidence, and mitigation data. AUTHORIZED/EXECUTING/VERIFYING require an approval assessment. If HUMAN_APPROVAL_REQUIRED is selected, an APPROVED human decision record is required; NOT_REQUIRED_WITH_BASIS must record the rationale, assessor and timestamp. PROTECTED requires applied controls, PASS verification with evidence, residual-risk statement, and a review date. A schema-valid record does not prove the approver's identity or authority; runtime checks must verify both.
 
 ### ProtectedInterest
 interest_id, category, description, legitimate_owner_or_steward, purpose, scope, review_date, source_refs, status. Register entries describe what may be protected; they do not independently prove legal authority or ownership.
@@ -34,7 +36,7 @@ WorkOrder: work_order_id, task_id, actual_agent_run_id, pack_id, role_id, parent
 delegation_id, parent_agent_run_id, requested_role_id, objective, scope, dependency_ids, requested_child_depth, resource_budget, status, authorized_by, decision_at.
 
 ### GateEvaluation
-gate_evaluation_id, subject_id, task_id, gate_id, owner, reviewer, status, evidence_refs, findings, disposition, evaluated_at.
+gate_evaluation_id, subject_id, task_id, gate_id, owner, reviewer, status, evidence_refs, findings, disposition, disposition_authority, not_applicable_reason, block_reason, evaluated_at. PASS requires reviewer and non-empty evidence. CONDITIONAL also requires an authorized mitigation/disposition. FAIL requires evidence, findings and disposition. BLOCKED requires a reason. NOT_APPLICABLE requires reviewer and a non-empty rationale. Reviewer independence from owner is an identity/runtime check, not a JSON Schema guarantee.
 
 ### EvidenceRecord
 evidence_id, claim, source_type, source_url, publisher, published_at, retrieved_at, edition, locator, license, confidence, limitations, review_status.

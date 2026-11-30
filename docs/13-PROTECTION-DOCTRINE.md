@@ -101,7 +101,11 @@ A Mission Pack may be GREENMAN, RAHMAH or a future specialized pack. The Pack mu
 
 The machine-readable principles live in `data/protection-principles.json`. The future application record is defined by `schemas/protection-case.schema.json`.
 
-A Protection Case records the subject, owner/steward, protected interests, authority basis, consent status, scope, threat model, evidence, controls, prohibited side effects, verification, recovery, approvals, residual risk and status.
+A Protection Case begins as a record, not a protection claim. `DRAFT` and `INTAKE` may contain only the case identity, title and status. Later states progressively require the accountable owner/steward, protected interests, authority, consent, scoped threat model, supporting evidence, planned controls, prohibited side effects, verification plan and recovery plan.
+
+Planned and applied controls are distinct. `AUTHORIZED`, `EXECUTING` and `VERIFYING` require an explicit approval assessment. If human approval is required, the case must carry an APPROVED decision record; if it is not required, the rationale, assessor and timestamp must be recorded. Human identity and authority are verified by the runtime/review process, not by JSON Schema.
+
+`PROTECTED` requires non-empty evidence, applied controls, a PASS verification result with its own evidence, a residual-risk statement and a review date. `PARTIALLY_PROTECTED` requires an explicit PARTIAL verification outcome and residual-risk statement. `BLOCKED` and `CLOSED` require their respective reason/closure records.
 
 Protection is not a one-time checkbox. It requires review after material changes, newly discovered threats, ownership changes, incidents, or changed operating conditions. “Protected” means the defined checks passed for the stated scope and time—not that risk is zero.
 

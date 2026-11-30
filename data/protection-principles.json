@@ -1,6 +1,6 @@
 {
   "registry_id": "protection-principles",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "system": "THE SUBJECT",
   "doctrine": "SEEK & DESTROY — Protecting What Should Be Protected",
   "purpose": "Identify and protect legitimate human, informational, operational, and entrusted interests by finding threats, exposing causes, safely dismantling harmful mechanisms, restoring what matters, and verifying the protection.",
@@ -174,17 +174,7 @@
   "required_case_fields": [
     "case_id",
     "subject_id",
-    "protected_interests",
-    "owner_or_steward",
-    "authority_basis",
-    "scope",
-    "threat_model",
-    "evidence_refs",
-    "planned_controls",
-    "prohibited_side_effects",
-    "verification_plan",
-    "recovery_plan",
-    "approval_record",
+    "title",
     "status"
   ],
   "status_values": [
@@ -213,6 +203,164 @@
     "critical_unresolved_harm_blocks_completion": true,
     "residual_risk_must_be_recorded": true,
     "no_claim_of_zero_risk": true,
-    "revalidation_required_after_material_change": true
+    "revalidation_required_after_material_change": true,
+    "case_is_not_protection_proof": true,
+    "applied_controls_and_verification_required_for_protected_status": true
+  },
+  "status_requirements": {
+    "DRAFT": [
+      "case_id",
+      "subject_id",
+      "title",
+      "status"
+    ],
+    "INTAKE": [
+      "case_id",
+      "subject_id",
+      "title",
+      "status"
+    ],
+    "AUTHORITY_REVIEW": [
+      "owner_or_steward",
+      "protected_interests",
+      "authority_basis",
+      "scope",
+      "consent_status"
+    ],
+    "THREAT_MODEL": [
+      "owner_or_steward",
+      "protected_interests",
+      "authority_basis",
+      "scope",
+      "consent_status",
+      "risk_level",
+      "threat_model",
+      "evidence_refs"
+    ],
+    "MITIGATION_PLANNED": [
+      "owner_or_steward",
+      "protected_interests",
+      "authority_basis",
+      "scope",
+      "consent_status",
+      "risk_level",
+      "threat_model",
+      "evidence_refs",
+      "planned_controls",
+      "prohibited_side_effects",
+      "verification_plan",
+      "recovery_plan"
+    ],
+    "AUTHORIZED": [
+      "owner_or_steward",
+      "protected_interests",
+      "authority_basis",
+      "scope",
+      "consent_status",
+      "risk_level",
+      "threat_model",
+      "evidence_refs",
+      "planned_controls",
+      "prohibited_side_effects",
+      "verification_plan",
+      "recovery_plan",
+      "approval_requirement"
+    ],
+    "EXECUTING": [
+      "owner_or_steward",
+      "protected_interests",
+      "authority_basis",
+      "scope",
+      "consent_status",
+      "risk_level",
+      "threat_model",
+      "evidence_refs",
+      "planned_controls",
+      "prohibited_side_effects",
+      "verification_plan",
+      "recovery_plan",
+      "approval_requirement"
+    ],
+    "VERIFYING": [
+      "owner_or_steward",
+      "protected_interests",
+      "authority_basis",
+      "scope",
+      "consent_status",
+      "risk_level",
+      "threat_model",
+      "evidence_refs",
+      "planned_controls",
+      "prohibited_side_effects",
+      "verification_plan",
+      "recovery_plan",
+      "approval_requirement"
+    ],
+    "PROTECTED": [
+      "owner_or_steward",
+      "protected_interests",
+      "authority_basis",
+      "scope",
+      "consent_status",
+      "risk_level",
+      "threat_model",
+      "evidence_refs",
+      "planned_controls",
+      "prohibited_side_effects",
+      "verification_plan",
+      "recovery_plan",
+      "approval_requirement",
+      "applied_controls",
+      "verification_result",
+      "residual_risk_statement",
+      "review_due_at"
+    ],
+    "PARTIALLY_PROTECTED": [
+      "owner_or_steward",
+      "protected_interests",
+      "authority_basis",
+      "scope",
+      "consent_status",
+      "risk_level",
+      "threat_model",
+      "evidence_refs",
+      "planned_controls",
+      "prohibited_side_effects",
+      "verification_plan",
+      "recovery_plan",
+      "approval_requirement",
+      "applied_controls",
+      "verification_result",
+      "residual_risk_statement",
+      "review_due_at"
+    ],
+    "BLOCKED": [
+      "blocked_reason"
+    ],
+    "CLOSED": [
+      "closure_reason",
+      "closed_at"
+    ]
+  },
+  "approval_policy": {
+    "assessment_required_for_statuses": [
+      "AUTHORIZED",
+      "EXECUTING",
+      "VERIFYING",
+      "PROTECTED",
+      "PARTIALLY_PROTECTED"
+    ],
+    "decisions": [
+      "HUMAN_APPROVAL_REQUIRED",
+      "NOT_REQUIRED_WITH_BASIS"
+    ],
+    "human_approval_record_required_when": "approval_requirement.decision is HUMAN_APPROVAL_REQUIRED",
+    "not_required_must_record": [
+      "basis",
+      "assessed_by",
+      "assessed_at"
+    ],
+    "approval_record_requires_approved_decision": true,
+    "runtime_identity_and_authority_checks_required": true
   }
 }

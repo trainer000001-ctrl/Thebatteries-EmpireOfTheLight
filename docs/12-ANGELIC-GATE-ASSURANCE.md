@@ -23,13 +23,13 @@ The ten Angelic Duty records are a separate educational archive. No angel is a s
 
 ## 3. Results and evidence
 
-- `PASS`: evidence meets the checkpoint.
-- `CONDITIONAL`: a limited gap has an approved mitigation and authorized disposition.
-- `FAIL`: a required condition is not met.
-- `BLOCKED`: evidence or capability is unavailable.
-- `NOT_APPLICABLE`: genuinely irrelevant; a reason is mandatory.
+- `PASS`: a reviewer records non-empty evidence that meets the checkpoint.
+- `CONDITIONAL`: a reviewer records non-empty evidence, a mitigation/disposition, and an explicit approved disposition authority record.
+- `FAIL`: a reviewer records non-empty evidence, at least one finding reference, and a disposition.
+- `BLOCKED`: record a non-empty block reason; available evidence may be attached, but the status is not a review pass.
+- `NOT_APPLICABLE`: a reviewer records a non-empty rationale explaining why the checkpoint is genuinely irrelevant.
 
-Record gate owner, reviewer, timestamp, evidence, result, findings and disposition. “Not checked” is not PASS.
+Every evaluation names an accountable gate owner and timestamp. A reviewer is required for PASS, CONDITIONAL, FAIL, and NOT_APPLICABLE. Where the final verifier must be independent, compare the actual reviewer identity with the owner/authorizer in the runtime or signed review record; JSON Schema only validates field shape and cannot establish real-world identity or independence. “Not checked” is not PASS.
 
 ## 4. Severity and completion
 
