@@ -1,6 +1,6 @@
 {
   "registry_id": "asmaul-husna-role-registry",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "selected_indonesian_educational_enumeration",
   "note": "This selected numbering preserves the owner's requested sequence. Enumerated lists vary; verify religious meanings with qualified scholarship before public religious use.",
   "policy": {
@@ -575,7 +575,45 @@
       "team_id": "T07",
       "scope": "Review completeness and quality of craft.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "original_display_transliteration": "Al-Majid",
+        "selected_arabic_orthography": null,
+        "selected_transliteration": null,
+        "source_list_id": null,
+        "transliteration_convention": "Preserve macrons and source Arabic orthography in source observations; retain the existing ASCII project display until the exact target list/edition is selected.",
+        "review_status": "OWNER_SOURCE_SELECTION_REQUIRED",
+        "source_observations": [
+          {
+            "source_id": "rahmadi-jaferi-2017-uin-antasari",
+            "source_type": "academic_book_comparative_study",
+            "title": "Konsep dan Dimensi Al-Asma' Al-Husna: Telaah Terhadap Karya Intelektual Ulama Kalimantan",
+            "publisher": "Nusa Litera Inspirasi",
+            "published_at": "2017",
+            "isbn": "978-602-61944-5-9",
+            "source_url": "https://idr.uin-antasari.ac.id/20778/1/Buku%20Asmaul%20Husna%20-%20Rahmadi%20-%20%20Versi%20PDF.pdf",
+            "locator": "Printed page 105, Table 3, Husin Naparin column: paired list records #48 al-Mâjid and #65 al-Majîd.",
+            "role_number_in_source": 48,
+            "observed_transliteration": "al-Mâjid",
+            "observed_arabic_orthography": null,
+            "notes": "This is one named list version discussed in a comparative academic study; it is not a universal enumeration."
+          },
+          {
+            "source_id": "mjna-asmaul-husna-2024",
+            "source_type": "secondary_educational_web_article",
+            "title": "Asmaul Husna 99 Nama - nama Allah",
+            "publisher": "MJNA",
+            "published_at": "2024-11-09",
+            "source_url": "https://mjna.or.id/artikel/asmaul-husna-99-nama---nama---allah",
+            "locator": "Entry #48 on the article page.",
+            "role_number_in_source": 48,
+            "observed_transliteration": "Al Majiid",
+            "observed_arabic_orthography": "الْمَجِيدُ",
+            "notes": "The article distinguishes #48 from #65 by Arabic spelling and long-vowel transliteration."
+          }
+        ],
+        "review_note": "Source observations differ in their representation. No orthography or source-list assignment has been selected for this role."
+      }
     },
     {
       "number": 49,
@@ -745,7 +783,45 @@
       "team_id": "T09",
       "scope": "Review information quality and consistency.",
       "inspiration_reference_only": true,
-      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
+      "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute.",
+      "reference_metadata": {
+        "original_display_transliteration": "Al-Majid",
+        "selected_arabic_orthography": null,
+        "selected_transliteration": null,
+        "source_list_id": null,
+        "transliteration_convention": "Preserve macrons and source Arabic orthography in source observations; retain the existing ASCII project display until the exact target list/edition is selected.",
+        "review_status": "OWNER_SOURCE_SELECTION_REQUIRED",
+        "source_observations": [
+          {
+            "source_id": "rahmadi-jaferi-2017-uin-antasari",
+            "source_type": "academic_book_comparative_study",
+            "title": "Konsep dan Dimensi Al-Asma' Al-Husna: Telaah Terhadap Karya Intelektual Ulama Kalimantan",
+            "publisher": "Nusa Litera Inspirasi",
+            "published_at": "2017",
+            "isbn": "978-602-61944-5-9",
+            "source_url": "https://idr.uin-antasari.ac.id/20778/1/Buku%20Asmaul%20Husna%20-%20Rahmadi%20-%20%20Versi%20PDF.pdf",
+            "locator": "Printed page 105, Table 3, Husin Naparin column: paired list records #48 al-Mâjid and #65 al-Majîd.",
+            "role_number_in_source": 65,
+            "observed_transliteration": "al-Majîd",
+            "observed_arabic_orthography": null,
+            "notes": "This is one named list version discussed in a comparative academic study; other columns present different pairings."
+          },
+          {
+            "source_id": "mjna-asmaul-husna-2024",
+            "source_type": "secondary_educational_web_article",
+            "title": "Asmaul Husna 99 Nama - nama Allah",
+            "publisher": "MJNA",
+            "published_at": "2024-11-09",
+            "source_url": "https://mjna.or.id/artikel/asmaul-husna-99-nama---nama---allah",
+            "locator": "Entry #65 on the article page.",
+            "role_number_in_source": 65,
+            "observed_transliteration": "Al Maajid",
+            "observed_arabic_orthography": "الْمَاجِدُ",
+            "notes": "The article describes #65 as distinct in Arabic spelling/transliteration from #48."
+          }
+        ],
+        "review_note": "Source observations differ in their representation. No orthography or source-list assignment has been selected for this role."
+      }
     },
     {
       "number": 66,
@@ -1087,5 +1163,31 @@
       "inspiration_reference_only": true,
       "reference_policy": "This is a respectful ethical reflection only. The software role does not embody, represent, possess, or claim any divine name or attribute."
     }
-  ]
+  ],
+  "reference_metadata_policy": {
+    "status": "owner_source_selection_required_for_duplicate_display_forms",
+    "purpose": "Preserve exact source-list provenance and distinguish Arabic orthography/transliteration variants without silently selecting a religious enumeration.",
+    "display_value_policy": "Keep the existing transliteration field unchanged as the project display value until the owner selects a specific list/edition and the selection is reviewed.",
+    "owner_numbering_policy": "Never renumber or alter role numbers, functional_role_id, functional_title, or team_id as a side effect of reference metadata review.",
+    "selected_form_policy": "selected_arabic_orthography, selected_transliteration, and source_list_id remain null while review_status is OWNER_SOURCE_SELECTION_REQUIRED.",
+    "transliteration_convention": "Record source macrons and Arabic graphemes as observed. ASCII display transliteration alone is not enough to distinguish long-vowel variants.",
+    "scope": "Current duplicate display value Al-Majid at roles #48 and #65.",
+    "review_note": "The UIN Antasari comparative study presents several list traditions and pairings; the MJNA educational page distinguishes the two Arabic spellings. These observations do not select which source list the project owner intends. Keep both entries unresolved until ROCKSOUL confirms the exact list/edition or qualified review records a source-backed decision.",
+    "sources": [
+      {
+        "source_id": "rahmadi-jaferi-2017-uin-antasari",
+        "source_type": "academic_book_comparative_study",
+        "url": "https://idr.uin-antasari.ac.id/20778/1/Buku%20Asmaul%20Husna%20-%20Rahmadi%20-%20%20Versi%20PDF.pdf",
+        "published_at": "2017",
+        "bibliography": "Rahmadi and Abd. Rahman Jaferi, Konsep dan Dimensi Al-Asma' Al-Husna: Telaah Terhadap Karya Intelektual Ulama Kalimantan, Nusa Litera Inspirasi, 2017, ISBN 978-602-61944-5-9."
+      },
+      {
+        "source_id": "mjna-asmaul-husna-2024",
+        "source_type": "secondary_educational_web_article",
+        "url": "https://mjna.or.id/artikel/asmaul-husna-99-nama---nama---allah",
+        "published_at": "2024-11-09",
+        "bibliography": "MJNA, Asmaul Husna 99 Nama - nama Allah, published 2024-11-09; secondary educational reference."
+      }
+    ]
+  }
 }
