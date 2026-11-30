@@ -1,6 +1,6 @@
 {
   "registry_id": "angelic-gate-assurance-registry",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "software_assurance_checkpoints_not_angels",
   "distinction": "The ten Angelic Duty archive records and these ten software checkpoints are separate systems. No angel is an AI agent, reviewer, service, or gate operator.",
   "evaluation_states": [
@@ -16,7 +16,25 @@
     "p0_blocks_completion": true,
     "p1_requires_fix_or_authorized_risk_acceptance": true,
     "gate_owner_must_be_named": true,
-    "final_verifier_must_be_independent": true
+    "final_verifier_must_be_independent": true,
+    "evidence_required_for_statuses": [
+      "PASS",
+      "CONDITIONAL",
+      "FAIL"
+    ],
+    "pass_requires_nonempty_evidence": true,
+    "conditional_requires_authorized_disposition": true,
+    "fail_requires_findings": true,
+    "blocked_requires_reason": true,
+    "not_applicable_requires_nonempty_reason": true,
+    "reviewer_required_for_statuses": [
+      "PASS",
+      "CONDITIONAL",
+      "FAIL",
+      "NOT_APPLICABLE"
+    ],
+    "reviewer_must_be_independent_of_owner_for_final_verification": true,
+    "identity_independence_requires_runtime_or_review_record_check": true
   },
   "gates": [
     {
