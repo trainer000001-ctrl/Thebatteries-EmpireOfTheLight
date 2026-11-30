@@ -177,9 +177,6 @@ def validate_cross_registry_integrity(roles_doc, packs_doc, gates_doc, scripture
         if not isinstance(pack_gates, list):
             check(False, f"Mission Pack {pack_id}: gates must be an array")
             continue
-        for gate_id in pack_gates:
-            check(isinstance(gate_id, str) and gate_id in known_gate_ids,
-                  f"Mission Pack {pack_id}: unknown/invalid gate ID {gate_id!r}")
 
     # Pack gate references must resolve to the canonical Angelic Gate registry.
     gate_ids = [gate.get("gate_id") for gate in gates]
