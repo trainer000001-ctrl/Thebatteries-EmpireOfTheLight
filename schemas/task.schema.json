@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:the-subject:schema:task:1.1.0",
+  "$id": "urn:the-subject:schema:task:1.2.0",
   "title": "THE SUBJECT Task",
   "type": "object",
   "additionalProperties": false,
@@ -9,7 +9,9 @@
     "title",
     "status",
     "owner",
-    "acceptance_criteria"
+    "acceptance_criteria",
+    "execution_mode",
+    "minimum_primary_actual_runs"
   ],
   "properties": {
     "task_id": {
@@ -123,6 +125,65 @@
       "items": {
         "type": "string"
       }
+    },
+    "execution_mode": {
+      "type": "string",
+      "enum": [
+        "STANDARD",
+        "FULL_BATTERIES_SWARM"
+      ],
+      "default": "STANDARD"
+    },
+    "minimum_primary_actual_runs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "execution_mode": {
+            "const": "FULL_BATTERIES_SWARM"
+          }
+        },
+        "required": [
+          "execution_mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "minimum_primary_actual_runs": {
+            "const": 10
+          }
+        },
+        "required": [
+          "minimum_primary_actual_runs"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "execution_mode": {
+            "const": "STANDARD"
+          }
+        },
+        "required": [
+          "execution_mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "minimum_primary_actual_runs": {
+            "maximum": 9
+          }
+        },
+        "required": [
+          "minimum_primary_actual_runs"
+        ]
+      }
+    }
+  ]
 }
