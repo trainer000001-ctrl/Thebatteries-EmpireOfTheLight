@@ -42,16 +42,20 @@
 - Permission and release controls; backup and rollback.
 - Scorecards, audit, retention, handoff and continuous learning.
 
+## Cross-cutting Stage 6 — Protection & Resilience
+
+Protection & Resilience applies across Stages 1–5; it is not a later feature that can be postponed until after delivery. Its depth scales with risk and the actual Subject in Focus.
+
+- Establish protected interests, owner/steward, authority, consent, scope and exclusions during Stage 1 discovery where relevant.
+- Create a proportionate Protection Case before material safety, privacy, security, access, production or asset-protection work.
+- Use evidence-backed threat modeling, least-harmful containment, remediation and recovery plans.
+- Connect applicable Angelic Gate checkpoints and independent verification.
+- Record audit evidence, residual risk, accountable owner, review dates and rollback/recovery.
+- Prove controls with an authorized synthetic-data scenario before any real production or third-party environment.
+
+Protection automation must not be reported as live until implemented, authorized, tested and observed. Stage gates require evidence, not calendar dates.
+
 ## Stage gates
 Do not advance because a date passed. Advance only when acceptance criteria are met, evidence is attached, P0 findings are resolved, required approvals exist, and the human owner approves consequential decisions. Blueprint status is not implementation status.
 
 
-## Stage 6 — Protection & Resilience
-- Implement Protection Case intake and protected-interest register.
-- Add owner, authority, consent, scope and exclusions checks.
-- Add evidence-backed threat modeling, least-harmful containment, remediation and recovery plans.
-- Connect appropriate Angelic Gate checkpoints and independent verification.
-- Add audit records, residual-risk tracking, owner/review dates and rollback.
-- Prove with a safe, authorized test scenario using synthetic data before any real production or third-party environment.
-
-Protection automation must not be reported as live until implemented, authorized, tested and observed. Stage gates require evidence, not calendar dates.
