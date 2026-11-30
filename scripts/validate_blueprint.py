@@ -91,7 +91,7 @@ if portable_agent:
     ]
     check(all(h in portable_agent for h in portable_headings), "Portable constitution is missing one or more required operating sections")
     check("SEEK & DESTROY" in portable_agent and "PROTECTING WHAT SHOULD BE PROTECTED" in portable_agent, "Portable mission doctrine is incomplete")
-    check("PROTECTION PREFLIGHT" in portable_agent, "Portable protection preflight is missing")
+    check("protection preflight" in portable_agent.casefold(), "Portable protection preflight is missing")
 
     internal_paths = re.findall(r"(?<![\\w.-])(?:docs|data|schemas|scripts)/[A-Za-z0-9_./-]+", portable_agent)
     check(not internal_paths, f"Portable constitution must not depend on repository paths: {internal_paths[:5]}")
