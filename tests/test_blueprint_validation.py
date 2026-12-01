@@ -751,9 +751,15 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
             with self.subTest(prohibited_use=prohibited_use), self.assertRaises(ValidationError):
                 validator.validate(unknown_rights_use)
         scripture_source = dict(source)
-        scripture_source["scripture_id"] = "quran"
+        scripture_source["source_type"] = "quran"
         with self.assertRaises(ValidationError):
             validator.validate(scripture_source)
+        scripture_source.update({"scripture_id":"quran","edition_id":"quran-uthmani","language":"ar"})
+        validator.validate(scripture_source)
+        scripture_source.pop("edition_id")
+        with self.assertRaises(ValidationError):
+            validator.validate(scripture_source)
+        self.assertEqual(schema["$id"], "urn:the-subject:schema:knowledge-source:3.0.0")
         missing_cc_license = dict(source)
         missing_cc_license.update({"rights_status":"CC_LICENSE","rights_note":"Creative Commons terms"})
         missing_cc_license.pop("license_url", None)
