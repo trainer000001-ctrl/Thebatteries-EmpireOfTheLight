@@ -90,6 +90,8 @@ The canonical state vocabularies and transition guards live in `data/lifecycle-r
 
 Protection Preflight is an authorization/assurance activity, not a Subject lifecycle status. For material protection work it must complete before Pack activation or the relevant execution transition.
 
+A Task must carry `subject_id`, `subject_brief_id`, and an explicit `risk_level` (use `UNKNOWN` when it cannot yet be assessed). Before a Task moves from `READY` to `CLAIMED`, MYLUFT/runtime must resolve both references, confirm the SubjectBrief is `ACCEPTED`, and confirm its `subject_id` matches the Task. Draft 2020-12 schema validation checks field presence and shape; it cannot verify the referenced records or cross-record match.
+
 Report role templates, requested runs, actual spawned runs, queued/active/completed/failed/interrupted/cancelled states, child requests and approvals separately. Report delegation depth, resource use when measurable, gate results, evidence and unresolved risks.
 
 ## 9. Runtime adapter policy

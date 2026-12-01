@@ -92,10 +92,10 @@ Do not implement every entity at once. Start with the minimum required for one v
 ## 7. First vertical slice
 
 1. ROCKSOUL creates a Subject in Focus.
-2. MYLUFT generates Subject Brief and acceptance criteria.
+2. MYLUFT generates a versioned Subject Brief with scope, exclusions, risk level, decision authority and measurable acceptance criteria; the authorized owner accepts the brief version.
 3. Runtime discovery reports actual host tools, permissions and worker capacity.
 4. MYLUFT selects GREENMAN or RAHMAH.
-5. MYLUFT issues bounded work orders and builds a dependency DAG.
+5. MYLUFT creates Tasks only against the Subject and its accepted SubjectBrief version, then issues bounded work orders and builds a dependency DAG.
 6. Required real Agent Runs execute; status and evidence are recorded.
 7. Demonstrate MYLUFT-authorized child delegation within the parent cap, depth and global budget.
 8. Critic and independent verifier inspect actual results.

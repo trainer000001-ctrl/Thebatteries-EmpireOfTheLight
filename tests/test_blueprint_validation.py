@@ -81,9 +81,12 @@ def schema_samples():
         },
         "task.schema.json": {
             "task_id": "TASK-1",
+            "subject_id": "SUBJECT-1",
+            "subject_brief_id": "BRIEF-1",
             "title": "Validate source references",
             "status": "READY",
             "owner": "myluft",
+            "risk_level": "LOW",
             "execution_mode": "STANDARD",
             "minimum_primary_actual_runs": 0,
             "acceptance_criteria": ["All references resolve."],
@@ -450,9 +453,12 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         validator = Draft202012Validator(schema)
         task = {
             "task_id": "TASK-SWARM",
+            "subject_id": "SUBJECT-SWARM",
+            "subject_brief_id": "BRIEF-SWARM",
             "title": "Full Batteries mission",
             "status": "READY",
             "owner": "human-owner",
+            "risk_level": "MEDIUM",
             "execution_mode": "FULL_BATTERIES_SWARM",
             "minimum_primary_actual_runs": 10,
             "acceptance_criteria": ["At least ten real primary AgentRuns are evidenced."]
@@ -469,9 +475,12 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         validator = Draft202012Validator(schema)
         task = {
             "task_id": "TASK-STANDARD",
+            "subject_id": "SUBJECT-STANDARD",
+            "subject_brief_id": "BRIEF-STANDARD",
             "title": "Bounded standard task",
             "status": "READY",
             "owner": "human-owner",
+            "risk_level": "LOW",
             "execution_mode": "STANDARD",
             "minimum_primary_actual_runs": 1,
             "acceptance_criteria": ["A bounded task output is accepted."]
@@ -587,6 +596,19 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         with self.assertRaises(ValidationError):
             subject_validator.validate(subject_with_execution_state)
 
+    def test_task_requires_subject_and_subject_brief_references_and_risk(self):
+        schema = json.loads((SCHEMA_DIR / "task.schema.json").read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema)
+        task = schema_samples()["task.schema.json"]
+        validator.validate(task)
+        for field in ("subject_id", "subject_brief_id", "risk_level"):
+            invalid = dict(task)
+            invalid.pop(field)
+            with self.subTest(field=field), self.assertRaises(ValidationError):
+                validator.validate(invalid)
+        self.assertEqual(schema["$id"], "urn:the-subject:schema:task:2.0.0")
+        self.assertTrue({"subject_id", "subject_brief_id", "risk_level"} <= set(schema["required"]))
+
     def test_protection_preflight_is_a_gate_not_a_subject_status(self):
         subject_schema = json.loads((SCHEMA_DIR / "subject.schema.json").read_text(encoding="utf-8"))
         subject_states = set(subject_schema["properties"]["status"]["enum"])
@@ -615,6 +637,10 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
             validator.validate(blocked)
         blocked["blocked_reason"] = "Owner input required."
         validator.validate(blocked)
+        without_risk = dict(brief)
+        without_risk.pop("risk_level")
+        with self.assertRaises(ValidationError):
+            validator.validate(without_risk)
 
     def test_task_rejects_unstructured_embedded_evidence_objects(self):
         schema = json.loads((SCHEMA_DIR / "task.schema.json").read_text(encoding="utf-8"))
@@ -632,6 +658,16 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
             {machine["aggregate"] for machine in registry["state_machines"]},
             {"Subject","SubjectBrief","Task","WorkOrder","AgentRun","DelegationRequest","ProtectionCase","GateEvaluation"}
         )
+        task_machine = next(machine for machine in registry["state_machines"] if machine["aggregate"] == "Task")
+        claim_guard = task_machine["guards"]["READY->CLAIMED"].casefold()
+        self.assertIn("subject_id", claim_guard)
+        self.assertIn("subject_brief_id", claim_guard)
+        self.assertIn("accepted", claim_guard)
+        self.assertIn("same subject", claim_guard)
+        brief_machine = next(machine for machine in registry["state_machines"] if machine["aggregate"] == "SubjectBrief")
+        acceptance_guard = brief_machine["guards"]["READY->ACCEPTED"].casefold()
+        self.assertIn("decision_authority", acceptance_guard)
+        self.assertIn("same subject", acceptance_guard)
         for machine in registry["state_machines"]:
             with self.subTest(aggregate=machine["aggregate"]):
                 schema = json.loads((REPO_ROOT / machine["schema_path"]).read_text(encoding="utf-8"))

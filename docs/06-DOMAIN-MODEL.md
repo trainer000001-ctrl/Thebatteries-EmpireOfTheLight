@@ -33,7 +33,7 @@ pack_id, version, mission_profile, role_ids, required_gates, allowed_tools, dele
 - AgentRun status: QUEUED, ACTIVE, COMPLETED, FAILED, INTERRUPTED, CANCELLED. A role template or planned worker alone cannot create an AgentRun.
 
 ### Task / WorkOrder
-Task: task_id, subject_id, goal, execution status, execution_mode, minimum_primary_actual_runs, acceptance_criteria, dependency_ids, owner, risk_level, critic_finding_ids, verification_run_ids, delivery_record_id, timestamps. Task execution status is separate from Subject lifecycle status.
+Task: task_id, subject_id, subject_brief_id, title/goal, execution status, execution_mode, minimum_primary_actual_runs, acceptance_criteria, dependency_ids, owner, risk_level, critic_finding_ids, verification_run_ids, delivery_record_id, timestamps. Task execution status is separate from Subject lifecycle status. Every Task must reference an existing Subject and a SubjectBrief version belonging to that same Subject; the brief must be ACCEPTED before the Task can move from READY to CLAIMED.
 WorkOrder: work_order_id, task_id, accountable_owner_id, role_id, team_id, actual_agent_run_id (nullable until a real run is linked), parent_agent_run_id, delegation_depth, pack_id, objective, scope/owned resources, allowed tools, dependency_ids, acceptance_criteria, evidence_required, resource_budget, status.
 
 A WorkOrder is a bounded assignment and may exist before a worker is spawned. `role_id` identifies the reusable job template; `actual_agent_run_id` is a nullable reference to a separate AgentRun ledger record. The old ambiguous `agent_id` and `agent_run_id` WorkOrder fields are not canonical.
@@ -117,7 +117,7 @@ PASS, CONDITIONAL, FAIL, BLOCKED and NOT_APPLICABLE are immutable evaluation out
 ## 5. Runtime-only invariants and future enforcement
 
 - One active owner per WorkOrder, dependency DAG acyclicity, parent/child completion, budget aggregation, actual host capacity, identity uniqueness, and transition-history authorization require runtime/transaction enforcement.
-- JSON Schema validates one record's shape; it cannot prove that a referenced ID exists, a host actually spawned a worker, or a person has legal authority.
+- JSON Schema validates one record's shape; it cannot prove that subject_id/subject_brief_id resolve, that the brief is ACCEPTED and belongs to the same Subject, that a host actually spawned a worker, or that a person has legal authority. Runtime/transaction checks must enforce these cross-record invariants.
 - The application/runtime is not implemented in this repository; these are contract requirements, not a claim of live enforcement.
 
 ## 6. Retention and privacy

@@ -150,8 +150,8 @@
         "CANCELLED": []
       },
       "guards": {
-        "DRAFT->READY": "The brief has a named owner, subject, objective, non-empty included scope, exclusions, and measurable acceptance criteria.",
-        "READY->ACCEPTED": "The named decision authority accepts the brief version and its scope; accepted versions are immutable.",
+        "DRAFT->READY": "The referenced Subject exists; the brief has a named owner, risk level, non-empty included scope, exclusions, decision authority and measurable acceptance criteria.",
+        "READY->ACCEPTED": "The recorded accepting actor is authorized by the Subject's decision policy and appears in decision_authority; the SubjectBrief is bound to the same Subject ID.",
         "BLOCKED->*": "A named owner records blocker resolution; any material change creates or updates a draft version before acceptance.",
         "record_policy": "An ACCEPTED SubjectBrief is immutable. Material changes create a new subject_brief_id/version rather than rewriting the accepted record."
       }
@@ -209,7 +209,7 @@
         "CANCELLED": []
       },
       "guards": {
-        "READY->CLAIMED": "Dependencies are accepted, an accountable owner exists, and execution mode/budget are explicit.",
+        "READY->CLAIMED": "subject_id resolves to an existing Subject; subject_brief_id resolves to an ACCEPTED SubjectBrief whose subject_id matches the Task and therefore belongs to the same Subject; dependencies are accepted; an accountable owner exists; execution mode, risk level and budget are explicit.",
         "CLAIMED->ACTIVE": "At least one required WorkOrder is active and references a host-evidenced AgentRun.",
         "ACTIVE->REVIEW": "Required outputs and evidence references are attached.",
         "REVIEW->ACCEPTED": "Acceptance criteria, required VerificationRuns and applicable GateEvaluations pass; no unresolved blocking finding remains.",

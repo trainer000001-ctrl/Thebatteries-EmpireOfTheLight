@@ -22,7 +22,7 @@ If an overview and a schema disagree, do not choose the more convenient statemen
 |---|---|---|
 | Subject | `schemas/subject.schema.json` | The durable work target and its lifecycle |
 | SubjectBrief | `schemas/subject-brief.schema.json` | A versioned proposal defining intent, scope, authority, and acceptance criteria |
-| Task | `schemas/task.schema.json` | An executable unit of work attached to a Subject |
+| Task | `schemas/task.schema.json` | An executable unit of work that must reference a Subject and its accepted SubjectBrief version |
 | WorkOrder | `schemas/agent-work-order.schema.json` | A bounded assignment with one accountable owner, scope, tools, and evidence |
 | AgentRun | `schemas/agent-run.schema.json` | A ledger record for an execution that the actual host has observed |
 | DelegationRequest | `schemas/delegation-request.schema.json` | A request for MYLUFT to authorize, reject, or narrow a child WorkOrder |
@@ -50,8 +50,8 @@ The normal work graph is:
 
 ```text
 Subject
-  ├── SubjectBrief (one or more versioned proposals)
-  └── Task
+  ├── SubjectBrief (versioned proposal; owner-accepted before execution)
+  └── Task (references the same Subject and an accepted SubjectBrief)
        ├── WorkOrder
        │    └── AgentRun (only after real host spawn evidence)
        ├── DelegationRequest
@@ -66,6 +66,7 @@ Key distinctions:
 
 - A Subject is not a Task. Subject lifecycle describes the mission; Task lifecycle describes execution.
 - A SubjectBrief is not an approval by itself. A brief becomes `ACCEPTED` only with a recorded human decision authority, acceptance actor, and timestamp.
+- Every Task must reference an existing `subject_id` and a `subject_brief_id` belonging to that same Subject. The referenced SubjectBrief must be `ACCEPTED` before the Task may move from `READY` to `CLAIMED`. This cross-record invariant is enforced by runtime/transaction logic; Draft 2020-12 validation of one Task record cannot prove the referenced records exist, match, or have the required status.
 - A WorkOrder may be `READY` before an agent exists. It may become `ACTIVE` only when linked to an AgentRun with host evidence.
 - An AgentRole, MissionPack member, planned worker, or delegated request is not an AgentRun.
 - A DelegationRequest's `AUTHORIZED` state records MYLUFT's decision; it does not prove the host spawned the child.
@@ -80,7 +81,7 @@ The canonical state vocabulary and allowed transition graph live only in `data/l
 |---|---|
 | Subject | INTAKE through LEARNED, with BLOCKED/CANCELLED |
 | SubjectBrief | DRAFT, READY, BLOCKED, ACCEPTED, CANCELLED |
-| Task | READY, CLAIMED, ACTIVE, BLOCKED, REVIEW, ACCEPTED, FAILED, CANCELLED |
+| Task | READY, CLAIMED, ACTIVE, BLOCKED, REVIEW, ACCEPTED, FAILED, CANCELLED; READY→CLAIMED requires an accepted matching SubjectBrief |
 | WorkOrder | READY, CLAIMED, ACTIVE, BLOCKED, REVIEW, ACCEPTED, FAILED, CANCELLED |
 | AgentRun | QUEUED, ACTIVE, COMPLETED, FAILED, INTERRUPTED, CANCELLED |
 | DelegationRequest | REQUESTED, AUTHORIZED, REJECTED, NARROWED, CANCELLED |
@@ -89,7 +90,7 @@ The canonical state vocabulary and allowed transition graph live only in `data/l
 
 **Protection Preflight is a gate/activity, not a Subject lifecycle status.** For material protection work it must complete before Mission Pack activation or the relevant execution transition. Its outcome and evidence belong in the Protection Case and applicable GateEvaluations.
 
-A JSON Schema validates an individual record's shape and recognized status. The runtime must still enforce allowed transitions, authorization, identity, transition history, and aggregate invariants.
+A JSON Schema validates an individual record's shape and recognized status. The runtime must still enforce allowed transitions, authorization, identity, transition history, aggregate invariants, and cross-record reference resolution (including Task-to-Subject/SubjectBrief matching).
 
 ## 5. Execution-mode contract
 
