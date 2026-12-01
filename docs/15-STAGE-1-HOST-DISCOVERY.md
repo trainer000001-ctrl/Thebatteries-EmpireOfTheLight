@@ -4,8 +4,8 @@
 **Review date:** 2026-12-01  
 **Repository:** `trainer000001-ctrl/Thebatteries-EmpireOfTheLight`  
 **Observed default branch:** `main`  
-**Observed main commit:** `6333f3bc71863d3960211f4113472e527f6629e5`  
-**Latest observed main validation:** [Workflow run #65](https://github.com/trainer000001-ctrl/Thebatteries-EmpireOfTheLight/actions/runs/46562948388) — SUCCESS
+**Observed main commit:** `58a593f10d2d913a230261e2c018fecd07026e94`  
+**Latest observed main validation:** [Workflow run #69](https://github.com/trainer000001-ctrl/Thebatteries-EmpireOfTheLight/actions/runs/46657668122) — SUCCESS
 
 ## 1. Purpose and evidence boundary
 
@@ -25,7 +25,7 @@ The connected GitHub integration is not the owner's local workstation and must n
 | Repository | GitHub repository metadata | Public repository |
 | Default branch | Repository metadata | `main` |
 | Main commit | `6333f3bc71863d3960211f4113472e527f6629e5` | Current reviewed baseline |
-| Validation workflow | Main push workflow run #65 | SUCCESS |
+| Validation workflow | Main push workflow run #69 | SUCCESS |
 | Open pull requests | GitHub PR search | 0 at review time |
 | Phase tracker | Issue #6 | OPEN |
 | Readiness tracker | Issue #16 | REOPENED; owner actions pending |
@@ -168,5 +168,6 @@ A successful CI workflow, completed documentation PR, closed issue, schema, role
 - [System Architecture](05-SYSTEM-ARCHITECTURE.md)
 - [Local Development & Host Workflow](07-LOCAL-DEVELOPMENT.md)
 - [Architecture Decision Records](08-DECISIONS.md)
+- [Contract Catalog](16-CONTRACT-CATALOG.md)
 - [First Vertical Slice Entry Gate](14-FIRST-VERTICAL-SLICE-ENTRY-GATE.md)
 - [Stage 1 host discovery tracker — Issue #26](https://github.com/trainer000001-ctrl/Thebatteries-EmpireOfTheLight/issues/26)
