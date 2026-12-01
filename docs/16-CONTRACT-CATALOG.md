@@ -28,6 +28,9 @@ If an overview and a schema disagree, do not choose the more convenient statemen
 | DelegationRequest | `schemas/delegation-request.schema.json` | A request for MYLUFT to authorize, reject, or narrow a child WorkOrder |
 | ProtectionCase | `schemas/protection-case.schema.json` | Authority, protected interests, safeguards, evidence, verification, and residual risk |
 | GateEvaluation | `schemas/gate-evaluation.schema.json` | One immutable result for one assurance checkpoint |
+| KnowledgeSource | `schemas/knowledge-source.schema.json` | Versioned source/edition/rights record; review lifecycle uses status |
+| EvidenceRecord | `schemas/evidence-record.schema.json` | Versioned claim/observation; review lifecycle uses review_status |
+| KnowledgeRecord | `schemas/knowledge-record.schema.json` | Versioned knowledge summary; review lifecycle uses review_status |
 | CriticFinding | `schemas/critic-finding.schema.json` | An evidence-backed finding and its disposition |
 | VerificationRun | `schemas/verification-run.schema.json` | An observed verification command/result tied to an exact commit SHA |
 | DeliveryRecord | `schemas/delivery-record.schema.json` | Separate evidence for commit, push, CI, and release state |
@@ -94,10 +97,13 @@ The canonical state vocabulary and allowed transition graph live only in `data/l
 | DelegationRequest | REQUESTED, AUTHORIZED, REJECTED, NARROWED, CANCELLED |
 | ProtectionCase | DRAFT, INTAKE, AUTHORITY_REVIEW, THREAT_MODEL, MITIGATION_PLANNED, AUTHORIZED, EXECUTING, VERIFYING, PROTECTED, PARTIALLY_PROTECTED, BLOCKED, CLOSED |
 | GateEvaluation | PASS, CONDITIONAL, FAIL, BLOCKED, NOT_APPLICABLE |
+| KnowledgeSource | NEEDS_REVIEW, VERIFIED, DISPUTED, UNKNOWN; VERIFIED is terminal per version |
+| EvidenceRecord | NEEDS_REVIEW, VERIFIED, DISPUTED, UNKNOWN; VERIFIED is terminal per version |
+| KnowledgeRecord | NEEDS_REVIEW, VERIFIED, DISPUTED, UNKNOWN; VERIFIED is terminal per version |
 
 **Protection Preflight is a gate/activity, not a Subject lifecycle status.** For material protection work it must complete before Mission Pack activation or the relevant execution transition. Its outcome and evidence belong in the Protection Case and applicable GateEvaluations.
 
-A JSON Schema validates an individual record's shape and recognized status. The runtime must still enforce allowed transitions, authorization, identity, transition history, aggregate invariants, and cross-record reference resolution (including Task-to-Subject/SubjectBrief matching and EvidenceRecord/KnowledgeRecord source/evidence IDs).
+Knowledge provenance review follows NEEDS_REVIEW → VERIFIED/DISPUTED/UNKNOWN. DISPUTED and UNKNOWN may return to NEEDS_REVIEW when a new review version is created; VERIFIED is immutable and terminal for that version. UNKNOWN requires a review note.\n\nA JSON Schema validates an individual record's shape and recognized status. The runtime must still enforce allowed transitions, authorization, identity, transition history, aggregate invariants, and cross-record reference resolution (including Task-to-Subject/SubjectBrief matching and EvidenceRecord/KnowledgeRecord source/evidence IDs).
 
 ## 5. Execution-mode contract
 
