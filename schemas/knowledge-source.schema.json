@@ -148,6 +148,10 @@
           "commercial_use"
         ]
       }
+    },
+    "license_name": {
+      "type": "string",
+      "minLength": 1
     }
   },
   "allOf": [
@@ -198,6 +202,7 @@
       },
       "then": {
         "required": [
+          "license_name",
           "license_url",
           "rights_note"
         ]
