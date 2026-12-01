@@ -4,8 +4,8 @@
 **Review date:** 2026-12-01  
 **Repository:** `trainer000001-ctrl/Thebatteries-EmpireOfTheLight`  
 **Observed default branch:** `main`  
-**Observed main commit:** `58a593f10d2d913a230261e2c018fecd07026e94`  
-**Latest observed main validation:** [Workflow run #69](https://github.com/trainer000001-ctrl/Thebatteries-EmpireOfTheLight/actions/runs/46657668122) — SUCCESS
+**Observed main commit:** `14e99e99d96d8d021ae53f91be6baa45df46ef76`  
+**Latest verified successful main validation surfaced in this review:** [Workflow run #82](https://github.com/trainer000001-ctrl/Thebatteries-EmpireOfTheLight/actions/runs/46668354800) — SUCCESS on predecessor commit `1360f4dfc0679c05c3a2e39fc9c4d6aeac8ad98f`
 
 ## 1. Purpose and evidence boundary
 
@@ -24,16 +24,16 @@ The connected GitHub integration is not the owner's local workstation and must n
 |---|---|---|
 | Repository | GitHub repository metadata | Public repository |
 | Default branch | Repository metadata | `main` |
-| Main commit | `6333f3bc71863d3960211f4113472e527f6629e5` | Current reviewed baseline |
-| Validation workflow | Main push workflow run #69 | SUCCESS |
-| Open pull requests | GitHub PR search | 0 at review time |
+| Main commit | `14e99e99d96d8d021ae53f91be6baa45df46ef76` | Current reviewed baseline after PR #34 |
+| Latest verified main validation | Run #82 on predecessor commit `1360f4dfc0679c05c3a2e39fc9c4d6aeac8ad98f` | SUCCESS; does not validate current `main` SHA `14e99e99d96d8d021ae53f91be6baa45df46ef76` |
+| Contract follow-ups | PRs #29–#34 | Merged; latest `main` includes versioned knowledge-provenance review lifecycles |
 | Phase tracker | Issue #6 | OPEN |
 | Readiness tracker | Issue #16 | REOPENED; owner actions pending |
 | Main rulesets | Repository rulesets API | Empty array observed |
 | Branch metadata | Branch listing | `protected: false` for listed refs |
 | Detailed main protection | Branch protection endpoint | HTTP 403; effective rules not readable |
 
-The last three facts mean effective protection for `main` remains unverified and should be treated as not configured until the owner checks GitHub Settings directly.
+The last three facts mean effective protection for `main` remains unverified and should be treated as not configured until the owner checks GitHub Settings directly. PRs #29–#34 subsequently advanced the blueprint/contract set; they did not change the owner-only Stage 1 or repository-governance requirements. For the current `main` SHA, the connected status and commit-workflow queries returned no result in this review, so exact-SHA CI remains unverified until a new run is observed.
 
 ## 3. Connected-tool capability inventory — OBSERVED
 
