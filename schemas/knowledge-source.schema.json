@@ -34,7 +34,13 @@
         "official_text_api",
         "research_paper",
         "repository",
-        "secondary_website"
+        "secondary_website",
+        "ci_run",
+        "test_log",
+        "internal_artifact",
+        "repository_commit",
+        "measurement_dataset",
+        "user_provided_document"
       ],
       "type": "string"
     },
