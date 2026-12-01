@@ -76,7 +76,7 @@ Key distinctions:
 - An AgentRole, MissionPack member, planned worker, or delegated request is not an AgentRun.
 - A DelegationRequest's `AUTHORIZED` state records MYLUFT's decision; it does not prove the host spawned the child.
 - KnowledgeSource is the source metadata anchor; EvidenceRecord points to its source ID and locator; KnowledgeRecord aggregates evidence/source links without duplicating edition and rights metadata.
-- `intended_uses` is mandatory and non-empty. Rights status `UNKNOWN`, `RESTRICTED`, or `PERMISSION_REQUIRED` must not be treated as permission to retain source text locally, redistribute, or commercially reuse source content. CC_LICENSE records require the exact license name, license URL and rights note.
+- `intended_uses` is mandatory and non-empty. Rights status `UNKNOWN`, `RESTRICTED`, or `PERMISSION_REQUIRED` permits only metadata cataloguing, citation, and private research without retaining source text; it does not permit summaries, quotations, local source-text storage, redistribution, or commercial use. CC_LICENSE records require the exact license name, license URL and rights note.
 - GateEvaluations are immutable result records. A correction creates a new evaluation rather than rewriting the prior result.
 - Commit, push, CI, release, and deployment are distinct events. A green CI result is not proof of deployment.
 
