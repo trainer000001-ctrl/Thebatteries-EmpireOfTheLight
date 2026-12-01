@@ -715,7 +715,8 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         with self.assertRaises(ValidationError):
             validator.validate(unknown_rights_redistribution)
         missing_cc_license = dict(source)
-        missing_cc_license.update({"rights_status":"CC_LICENSE","license_url":None,"rights_note":"Creative Commons terms"})
+        missing_cc_license.update({"rights_status":"CC_LICENSE","rights_note":"Creative Commons terms"})
+        missing_cc_license.pop("license_url", None)
         with self.assertRaises(ValidationError):
             validator.validate(missing_cc_license)
 
