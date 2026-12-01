@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:the-subject:schema:knowledge-source:2.0.0",
+  "$id": "urn:the-subject:schema:knowledge-source:3.0.0",
   "title": "THE SUBJECT Knowledge Source",
   "type": "object",
   "additionalProperties": false,
@@ -262,6 +262,33 @@
             "intended_uses"
           ]
         }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source_type": {
+            "enum": [
+              "quran",
+              "tafsir",
+              "scripture_translation",
+              "torah_textual_witness",
+              "psalms_textual_witness",
+              "gospel_textual_witness",
+              "scripture_commentary"
+            ]
+          }
+        },
+        "required": [
+          "source_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "scripture_id",
+          "edition_id",
+          "language"
+        ]
       }
     }
   ]
