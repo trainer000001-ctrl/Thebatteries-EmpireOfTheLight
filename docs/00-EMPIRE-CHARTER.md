@@ -9,7 +9,8 @@
 2. **Root `AGENTS.md`** — instructions for this repository only: paths, local validation, source-of-truth files, and repository workflow. It does not replace the portable constitution.
 3. **`docs/`** — this Charter, product/system blueprints, architecture, domain model, orchestration, roadmap, decisions, and assurance doctrines.
 4. **`data/`** — canonical machine-readable registries and reference catalogues.
-5. **`schemas/` and `scripts/`** — machine-readable contracts and the validation implementation that checks them.
+5. **`docs/16-CONTRACT-CATALOG.md`** — navigation, lifecycle ownership, and version/change policy for all machine-readable contracts.
+6. **`schemas/` and `scripts/`** — machine-readable contracts and the validation implementation that checks them.
 
 When sources conflict, identify the aggregate and its canonical source, then update dependent documents, registries, schemas, tests, and validation together. A narrative statement does not override a machine-readable contract, and a schema does not prove that a runtime capability is live.
 

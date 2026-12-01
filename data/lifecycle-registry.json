@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "registry_id": "lifecycle-registry",
   "purpose": "Canonical state vocabularies and permitted transitions. Schema validation checks state membership; runtime guards must enforce transition authorization and record transition history.",
   "state_machines": [
@@ -113,6 +113,47 @@
         "VERIFIED->DELIVERY": "Allowed only when no separate approval is required or approval is already recorded.",
         "DELIVERY->LEARNED": "Exact delivery commit and observed CI/delivery state are recorded.",
         "BLOCKED->*": "A named owner records the blocker resolution and the last safe resume point."
+      }
+    },
+    {
+      "aggregate": "SubjectBrief",
+      "schema_path": "schemas/subject-brief.schema.json",
+      "status_property": "status",
+      "states": [
+        "DRAFT",
+        "READY",
+        "BLOCKED",
+        "ACCEPTED",
+        "CANCELLED"
+      ],
+      "terminal_states": [
+        "ACCEPTED",
+        "CANCELLED"
+      ],
+      "transitions": {
+        "DRAFT": [
+          "READY",
+          "BLOCKED",
+          "CANCELLED"
+        ],
+        "READY": [
+          "ACCEPTED",
+          "BLOCKED",
+          "CANCELLED"
+        ],
+        "BLOCKED": [
+          "DRAFT",
+          "READY",
+          "CANCELLED"
+        ],
+        "ACCEPTED": [],
+        "CANCELLED": []
+      },
+      "guards": {
+        "DRAFT->READY": "The brief has a named owner, subject, objective, non-empty included scope, exclusions, and measurable acceptance criteria.",
+        "READY->ACCEPTED": "The named decision authority accepts the brief version and its scope; accepted versions are immutable.",
+        "BLOCKED->*": "A named owner records blocker resolution; any material change creates or updates a draft version before acceptance.",
+        "record_policy": "An ACCEPTED SubjectBrief is immutable. Material changes create a new subject_brief_id/version rather than rewriting the accepted record."
       }
     },
     {

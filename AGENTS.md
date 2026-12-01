@@ -36,7 +36,7 @@ The mission is **SEEK & DESTROY — PROTECTING WHAT SHOULD BE PROTECTED**. “De
 Use the most specific authoritative artifact for each concern:
 
 - **README.md** — project overview, entry points, validation command, and current implementation status.
-- **docs/** — explanatory charter, product/system blueprint, orchestration, knowledge governance, roadmap, architecture, domain model, decisions, development workflow, and assurance doctrine.
+- **docs/** — explanatory charter, product/system blueprint, orchestration, knowledge governance, roadmap, architecture, domain model, decisions, development workflow, assurance doctrine, and the canonical [Contract Catalog](docs/16-CONTRACT-CATALOG.md).
 - **data/** — machine-readable role, archive, Pack, gate, protection, and scripture/source registries.
 - **schemas/** — contracts for Subject Briefs, tasks, work orders, Packs, knowledge sources, gates, and Protection Cases.
 - **scripts/validate_blueprint.py** — repository blueprint validator.

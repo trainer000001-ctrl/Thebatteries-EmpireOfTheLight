@@ -148,13 +148,20 @@ def schema_samples():
             "status": "VERIFIED",
         },
         "subject-brief.schema.json": {
+            "subject_brief_id": "BRIEF-1",
             "subject_id": "SUBJECT-1",
             "title": "Example subject",
+            "subject_type": "problem",
             "intent": "Verify contract integrity.",
             "desired_outcome": "A reproducible validation result.",
             "owner": "human-owner",
             "scope": {"include": ["schemas/"], "exclude": ["runtime/"]},
             "acceptance_criteria": ["The schema checks pass."],
+            "decision_authority": ["human-owner"],
+            "risk_level": "LOW",
+            "status": "DRAFT",
+            "created_at": "2026-01-01T00:00:00Z",
+            "version": 1,
         },
         "mission-pack.schema.json": {
             "pack_id": "SAMPLE",
@@ -438,7 +445,7 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         with self.assertRaises(ValidationError):
             validator.validate(not_applicable)
 
-    def test_full_batteries_swarm_requires_ten_actual_primary_runs(self):
+    def test_full_batteries_swarm_requires_at_least_ten_actual_primary_runs(self):
         schema = json.loads((SCHEMA_DIR / "task.schema.json").read_text(encoding="utf-8"))
         validator = Draft202012Validator(schema)
         task = {
@@ -448,8 +455,10 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
             "owner": "human-owner",
             "execution_mode": "FULL_BATTERIES_SWARM",
             "minimum_primary_actual_runs": 10,
-            "acceptance_criteria": ["Ten real primary AgentRuns are evidenced."]
+            "acceptance_criteria": ["At least ten real primary AgentRuns are evidenced."]
         }
+        validator.validate(task)
+        task["minimum_primary_actual_runs"] = 12
         validator.validate(task)
         task["minimum_primary_actual_runs"] = 9
         with self.assertRaises(ValidationError):
@@ -467,6 +476,8 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
             "minimum_primary_actual_runs": 1,
             "acceptance_criteria": ["A bounded task output is accepted."]
         }
+        validator.validate(task)
+        task["minimum_primary_actual_runs"] = 9
         validator.validate(task)
         task["minimum_primary_actual_runs"] = 10
         with self.assertRaises(ValidationError):
@@ -526,10 +537,18 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
     def test_charter_hierarchy_and_cross_cutting_roadmap_are_explicit(self):
         charter = (REPO_ROOT / "docs/00-EMPIRE-CHARTER.md").read_text(encoding="utf-8")
         roadmap = (REPO_ROOT / "docs/04-ROADMAP.md").read_text(encoding="utf-8")
+        readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+        catalog = (REPO_ROOT / "docs/16-CONTRACT-CATALOG.md").read_text(encoding="utf-8")
+        project_agent = (REPO_ROOT / "AGENTS.md").read_text(encoding="utf-8")
         self.assertIn("AGENTS-PORTABLE.md", charter)
         self.assertIn("repository-specific guidance", charter)
         self.assertNotIn("The root `AGENTS.md` is THE SUBJECT operating constitution", charter)
         self.assertIn("Owner review status — PENDING", charter)
+        self.assertIn("docs/16-CONTRACT-CATALOG.md", readme)
+        self.assertIn("docs/16-CONTRACT-CATALOG.md", project_agent)
+        self.assertIn("SubjectBrief", catalog)
+        self.assertIn("data/lifecycle-registry.json", catalog)
+        self.assertIn("semantic version", catalog)
         self.assertLess(
             roadmap.index("## Cross-cutting Stage 6 — Protection & Resilience"),
             roadmap.index("## Stage gates")
@@ -538,12 +557,27 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
     def test_subject_and_task_status_vocabularies_are_separate(self):
         subject_schema = json.loads((SCHEMA_DIR / "subject.schema.json").read_text(encoding="utf-8"))
         task_schema = json.loads((SCHEMA_DIR / "task.schema.json").read_text(encoding="utf-8"))
+        brief_schema = json.loads((SCHEMA_DIR / "subject-brief.schema.json").read_text(encoding="utf-8"))
         subject_validator = Draft202012Validator(subject_schema)
         task_validator = Draft202012Validator(task_schema)
+        brief_validator = Draft202012Validator(brief_schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
         subject = schema_samples()["subject.schema.json"]
         task = schema_samples()["task.schema.json"]
+        brief = schema_samples()["subject-brief.schema.json"]
         subject_validator.validate(subject)
         task_validator.validate(task)
+        brief_validator.validate(brief)
+        self.assertEqual(
+            set(subject_schema["properties"]["subject_type"]["enum"]),
+            set(brief_schema["properties"]["subject_type"]["enum"])
+        )
+        brief_asset = dict(brief)
+        brief_asset["subject_type"] = "asset"
+        brief_validator.validate(brief_asset)
+        missing_brief_id = dict(brief)
+        missing_brief_id.pop("subject_brief_id")
+        with self.assertRaises(ValidationError):
+            brief_validator.validate(missing_brief_id)
         task_with_subject_state = dict(task)
         task_with_subject_state["status"] = "INTAKE"
         with self.assertRaises(ValidationError):
@@ -552,6 +586,35 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         subject_with_execution_state["status"] = "CLAIMED"
         with self.assertRaises(ValidationError):
             subject_validator.validate(subject_with_execution_state)
+
+    def test_protection_preflight_is_a_gate_not_a_subject_status(self):
+        subject_schema = json.loads((SCHEMA_DIR / "subject.schema.json").read_text(encoding="utf-8"))
+        subject_states = set(subject_schema["properties"]["status"]["enum"])
+        self.assertNotIn("PROTECTION_PREFLIGHT", subject_states)
+        for relative in ("AGENTS-PORTABLE.md", "docs/09-THE-SUBJECT-SYSTEM-BLUEPRINT.md"):
+            text = (REPO_ROOT / relative).read_text(encoding="utf-8")
+            self.assertIn("gate/activity, not a Subject status", text)
+        orchestration = (REPO_ROOT / "docs/02-ORCHESTRATION.md").read_text(encoding="utf-8")
+        self.assertIn("not a Subject lifecycle status", orchestration)
+
+    def test_subject_brief_lifecycle_requires_explicit_human_acceptance(self):
+        brief_schema = json.loads((SCHEMA_DIR / "subject-brief.schema.json").read_text(encoding="utf-8"))
+        validator = Draft202012Validator(brief_schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+        brief = schema_samples()["subject-brief.schema.json"]
+        validator.validate(brief)
+        accepted = dict(brief)
+        accepted.update({"status":"ACCEPTED","accepted_by":"human-owner","accepted_at":"2026-01-01T00:00:00Z"})
+        validator.validate(accepted)
+        without_acceptance = dict(brief)
+        without_acceptance["status"] = "ACCEPTED"
+        with self.assertRaises(ValidationError):
+            validator.validate(without_acceptance)
+        blocked = dict(brief)
+        blocked["status"] = "BLOCKED"
+        with self.assertRaises(ValidationError):
+            validator.validate(blocked)
+        blocked["blocked_reason"] = "Owner input required."
+        validator.validate(blocked)
 
     def test_task_rejects_unstructured_embedded_evidence_objects(self):
         schema = json.loads((SCHEMA_DIR / "task.schema.json").read_text(encoding="utf-8"))
@@ -567,7 +630,7 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         registry = json.loads((REPO_ROOT / "data/lifecycle-registry.json").read_text(encoding="utf-8"))
         self.assertEqual(
             {machine["aggregate"] for machine in registry["state_machines"]},
-            {"Subject","Task","WorkOrder","AgentRun","DelegationRequest","ProtectionCase","GateEvaluation"}
+            {"Subject","SubjectBrief","Task","WorkOrder","AgentRun","DelegationRequest","ProtectionCase","GateEvaluation"}
         )
         for machine in registry["state_machines"]:
             with self.subTest(aggregate=machine["aggregate"]):
