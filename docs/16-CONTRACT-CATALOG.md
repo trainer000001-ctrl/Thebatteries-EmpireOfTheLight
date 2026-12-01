@@ -50,24 +50,23 @@ The normal work graph is:
 
 ```text
 Subject
-  ├── SubjectBrief (one or more versioned proposals)
-  └── Task
-       └── Task
-            ├── WorkOrder
+  ├── SubjectBrief (versioned proposal; owner-accepted before execution)
+  └── Task (references the same Subject and an accepted SubjectBrief)
+       ├── WorkOrder
        │    └── AgentRun (only after real host spawn evidence)
        ├── DelegationRequest
        │    └── resulting WorkOrder (authorization is not a spawn)
-            ├── CriticFinding
-            ├── VerificationRun
-            ├── GateEvaluation
-            └── DeliveryRecord
+       ├── CriticFinding
+       ├── VerificationRun
+       ├── GateEvaluation
+       └── DeliveryRecord
 ```
 
 Key distinctions:
 
 - A Subject is not a Task. Subject lifecycle describes the mission; Task lifecycle describes execution.
 - A SubjectBrief is not an approval by itself. A brief becomes `ACCEPTED` only with a recorded human decision authority, acceptance actor, and timestamp.
-- Every Task must reference an existing `subject_id` and an `subject_brief_id` whose SubjectBrief is `ACCEPTED` and has the same `subject_id`. This cross-record invariant is enforced by runtime/transaction logic; Draft 2020-12 validation of one Task record cannot prove the referenced records exist or match.
+- Every Task must reference an existing `subject_id` and a `subject_brief_id` belonging to that same Subject. The referenced SubjectBrief must be `ACCEPTED` before the Task may move from `READY` to `CLAIMED`. This cross-record invariant is enforced by runtime/transaction logic; Draft 2020-12 validation of one Task record cannot prove the referenced records exist, match, or have the required status.
 - A WorkOrder may be `READY` before an agent exists. It may become `ACTIVE` only when linked to an AgentRun with host evidence.
 - An AgentRole, MissionPack member, planned worker, or delegated request is not an AgentRun.
 - A DelegationRequest's `AUTHORIZED` state records MYLUFT's decision; it does not prove the host spawned the child.
