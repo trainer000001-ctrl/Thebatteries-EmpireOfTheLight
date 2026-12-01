@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1.0",
+  "schema_version": "1.2.0",
   "registry_id": "lifecycle-registry",
   "purpose": "Canonical state vocabularies and permitted transitions. Schema validation checks state membership; runtime guards must enforce transition authorization and record transition history.",
   "state_machines": [
@@ -354,6 +354,114 @@
         "REQUESTED->AUTHORIZED": "MYLUFT verifies host capability, permission, budget, non-duplication, scope and parent authority.",
         "REQUESTED->NARROWED": "MYLUFT records the narrowed scope and reason; the requester must accept through a follow-up authorization decision.",
         "NARROWED->AUTHORIZED": "MYLUFT records explicit acceptance of the narrowed work order/scope and authorizes the resulting WorkOrder."
+      }
+    },
+    {
+      "aggregate": "KnowledgeSource",
+      "schema_path": "schemas/knowledge-source.schema.json",
+      "status_property": "status",
+      "states": [
+        "NEEDS_REVIEW",
+        "VERIFIED",
+        "DISPUTED",
+        "UNKNOWN"
+      ],
+      "terminal_states": [
+        "VERIFIED"
+      ],
+      "transitions": {
+        "NEEDS_REVIEW": [
+          "VERIFIED",
+          "DISPUTED",
+          "UNKNOWN"
+        ],
+        "VERIFIED": [],
+        "DISPUTED": [
+          "NEEDS_REVIEW"
+        ],
+        "UNKNOWN": [
+          "NEEDS_REVIEW"
+        ]
+      },
+      "guards": {
+        "NEEDS_REVIEW->VERIFIED": "A named reviewer checks the exact source/evidence/knowledge version, records the review timestamp and note, and satisfies the schema's evidence/provenance conditions. The verified record version becomes immutable.",
+        "NEEDS_REVIEW->DISPUTED": "A named reviewer records the review timestamp, note, and the conflicting evidence or disagreement required by the record type.",
+        "NEEDS_REVIEW->UNKNOWN": "A review note states what cannot be established and why; do not silently equate UNKNOWN with VERIFIED.",
+        "DISPUTED->NEEDS_REVIEW": "A new review version is opened with additional evidence or a clarified source locator; preserve the prior disputed record.",
+        "UNKNOWN->NEEDS_REVIEW": "New source/evidence or a corrected locator justifies a new review version; preserve the prior unknown record.",
+        "record_policy": "Records are versioned. A VERIFIED version is immutable. Material source, claim, locator, rights, or interpretation corrections create a new version or new record ID; do not overwrite prior evidence."
+      }
+    },
+    {
+      "aggregate": "EvidenceRecord",
+      "schema_path": "schemas/evidence-record.schema.json",
+      "status_property": "review_status",
+      "states": [
+        "NEEDS_REVIEW",
+        "VERIFIED",
+        "DISPUTED",
+        "UNKNOWN"
+      ],
+      "terminal_states": [
+        "VERIFIED"
+      ],
+      "transitions": {
+        "NEEDS_REVIEW": [
+          "VERIFIED",
+          "DISPUTED",
+          "UNKNOWN"
+        ],
+        "VERIFIED": [],
+        "DISPUTED": [
+          "NEEDS_REVIEW"
+        ],
+        "UNKNOWN": [
+          "NEEDS_REVIEW"
+        ]
+      },
+      "guards": {
+        "NEEDS_REVIEW->VERIFIED": "A named reviewer checks the exact source/evidence/knowledge version, records the review timestamp and note, and satisfies the schema's evidence/provenance conditions. The verified record version becomes immutable.",
+        "NEEDS_REVIEW->DISPUTED": "A named reviewer records the review timestamp, note, and the conflicting evidence or disagreement required by the record type.",
+        "NEEDS_REVIEW->UNKNOWN": "A review note states what cannot be established and why; do not silently equate UNKNOWN with VERIFIED.",
+        "DISPUTED->NEEDS_REVIEW": "A new review version is opened with additional evidence or a clarified source locator; preserve the prior disputed record.",
+        "UNKNOWN->NEEDS_REVIEW": "New source/evidence or a corrected locator justifies a new review version; preserve the prior unknown record.",
+        "record_policy": "Records are versioned. A VERIFIED version is immutable. Material source, claim, locator, rights, or interpretation corrections create a new version or new record ID; do not overwrite prior evidence."
+      }
+    },
+    {
+      "aggregate": "KnowledgeRecord",
+      "schema_path": "schemas/knowledge-record.schema.json",
+      "status_property": "review_status",
+      "states": [
+        "NEEDS_REVIEW",
+        "VERIFIED",
+        "DISPUTED",
+        "UNKNOWN"
+      ],
+      "terminal_states": [
+        "VERIFIED"
+      ],
+      "transitions": {
+        "NEEDS_REVIEW": [
+          "VERIFIED",
+          "DISPUTED",
+          "UNKNOWN"
+        ],
+        "VERIFIED": [],
+        "DISPUTED": [
+          "NEEDS_REVIEW"
+        ],
+        "UNKNOWN": [
+          "NEEDS_REVIEW"
+        ]
+      },
+      "guards": {
+        "NEEDS_REVIEW->VERIFIED": "A named reviewer checks the exact source/evidence/knowledge version, records the review timestamp and note, and satisfies the schema's evidence/provenance conditions. The verified record version becomes immutable.",
+        "NEEDS_REVIEW->DISPUTED": "A named reviewer records the review timestamp, note, and the conflicting evidence or disagreement required by the record type.",
+        "NEEDS_REVIEW->UNKNOWN": "A review note states what cannot be established and why; do not silently equate UNKNOWN with VERIFIED.",
+        "DISPUTED->NEEDS_REVIEW": "A new review version is opened with additional evidence or a clarified source locator; preserve the prior disputed record.",
+        "UNKNOWN->NEEDS_REVIEW": "New source/evidence or a corrected locator justifies a new review version; preserve the prior unknown record.",
+        "record_policy": "Records are versioned. A VERIFIED version is immutable. Material source, claim, locator, rights, or interpretation corrections create a new version or new record ID; do not overwrite prior evidence."
       }
     },
     {
