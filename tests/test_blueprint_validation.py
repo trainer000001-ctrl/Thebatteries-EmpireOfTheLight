@@ -539,9 +539,41 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
 
     def test_mission_pack_templates_are_not_marked_as_worker_count(self):
         schema = json.loads((SCHEMA_DIR / "mission-pack.schema.json").read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema)
         self.assertIn("full_swarm_minimum_primary_workers", schema["required"])
         self.assertNotIn("minimum_primary_workers", schema["properties"])
+        self.assertNotIn("maximum", schema["properties"]["full_swarm_minimum_primary_workers"])
+        self.assertGreaterEqual(schema["properties"]["full_swarm_minimum_primary_workers"]["minimum"], 10)
         self.assertIn("reusable role-template catalogue", schema["properties"]["members"]["description"].casefold())
+        pack = schema_samples()["mission-pack.schema.json"]
+        validator.validate(pack)
+        pack["full_swarm_minimum_primary_workers"] = 12
+        validator.validate(pack)
+        pack["full_swarm_minimum_primary_workers"] = 9
+        with self.assertRaises(ValidationError):
+            validator.validate(pack)
+
+    def test_evidence_reference_fields_are_record_ids_not_free_text(self):
+        fields = (
+            ("critic-finding.schema.json", "evidence_refs"),
+            ("verification-run.schema.json", "evidence_refs"),
+            ("protection-case.schema.json", "evidence_refs"),
+            ("gate-evaluation.schema.json", "evidence"),
+        )
+        for filename, field in fields:
+            with self.subTest(filename=filename):
+                schema = json.loads((SCHEMA_DIR / filename).read_text(encoding="utf-8"))
+                description = schema["properties"][field].get("description", "")
+                self.assertIn("EvidenceRecord", description)
+        protection = json.loads((SCHEMA_DIR / "protection-case.schema.json").read_text(encoding="utf-8"))
+        self.assertIn(
+            "EvidenceRecord",
+            protection["properties"]["threat_model"]["items"]["properties"]["evidence_refs"]["description"]
+        )
+        self.assertIn(
+            "EvidenceRecord",
+            protection["properties"]["verification_result"]["properties"]["evidence_refs"]["description"]
+        )
 
     def test_agent_run_requires_host_spawn_evidence_and_terminal_timestamp(self):
         schema = json.loads((SCHEMA_DIR / "agent-run.schema.json").read_text(encoding="utf-8"))
