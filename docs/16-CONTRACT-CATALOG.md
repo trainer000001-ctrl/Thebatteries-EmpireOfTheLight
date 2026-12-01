@@ -116,7 +116,8 @@ If a required full swarm is unavailable, record `SWARM_UNAVAILABLE`. Degraded ex
 - `AUTHORIZED`, `EXECUTING`, and `VERIFYING` require the approval assessment defined by the Protection Case schema.
 - `PROTECTED` requires applied controls, PASS verification evidence, a residual-risk statement, and a review date; it never means zero risk.
 - `PARTIALLY_PROTECTED` requires explicit remaining gaps and residual risk.
-- CriticFinding.evidence_refs, VerificationRun.evidence_refs, ProtectionCase.evidence_refs (including nested threat and verification records), and GateEvaluation.evidence contain EvidenceRecord IDs, not free-form explanations. Each EvidenceRecord points to a KnowledgeSource ID and exact locator. Cross-record resolution is a runtime/store invariant.\n- Gate `PASS` requires a reviewer and non-empty EvidenceRecord IDs. `CONDITIONAL` requires an authorized disposition. `FAIL` requires findings and disposition. `BLOCKED` and `NOT_APPLICABLE` require their reasons.
+- CriticFinding.evidence_refs, VerificationRun.evidence_refs, ProtectionCase.evidence_refs (including nested threat and verification records), and GateEvaluation.evidence contain EvidenceRecord IDs, not free-form explanations. Each EvidenceRecord points to a KnowledgeSource ID and exact locator. Cross-record resolution is a runtime/store invariant.
+- Gate `PASS` requires a reviewer and non-empty EvidenceRecord IDs. `CONDITIONAL` requires an authorized disposition. `FAIL` requires findings and disposition. `BLOCKED` and `NOT_APPLICABLE` require their reasons.
 - JSON Schema cannot establish that a person truly holds the claimed authority or that a reviewer is independent. Runtime/signed-review controls must establish those facts.
 
 ## 7. Schema and registry versioning
