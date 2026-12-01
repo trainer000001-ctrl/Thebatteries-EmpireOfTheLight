@@ -1,14 +1,17 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:the-subject:schema:task:1.4.0",
+  "$id": "urn:the-subject:schema:task:2.0.0",
   "title": "THE SUBJECT Task",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "task_id",
+    "subject_id",
+    "subject_brief_id",
     "title",
     "status",
     "owner",
+    "risk_level",
     "acceptance_criteria",
     "execution_mode",
     "minimum_primary_actual_runs"
@@ -19,10 +22,14 @@
       "minLength": 1
     },
     "subject_id": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "description": "Canonical Subject aggregate ID that owns this Task."
     },
     "subject_brief_id": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "description": "ID of the ACCEPTED SubjectBrief version authorizing this Task's scope."
     },
     "title": {
       "type": "string",
@@ -57,7 +64,8 @@
         "HIGH",
         "CRITICAL",
         "UNKNOWN"
-      ]
+      ],
+      "description": "Explicit task risk classification. Use UNKNOWN when it cannot yet be assessed; do not omit the field."
     },
     "dependency_ids": {
       "type": "array",
@@ -170,6 +178,25 @@
     }
   },
   "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "READY"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "subject_id",
+          "subject_brief_id",
+          "risk_level"
+        ]
+      }
+    },
     {
       "if": {
         "properties": {
