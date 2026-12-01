@@ -148,13 +148,17 @@ def schema_samples():
             "status": "VERIFIED",
         },
         "subject-brief.schema.json": {
+            "subject_brief_id": "BRIEF-1",
             "subject_id": "SUBJECT-1",
             "title": "Example subject",
+            "subject_type": "problem",
             "intent": "Verify contract integrity.",
             "desired_outcome": "A reproducible validation result.",
             "owner": "human-owner",
             "scope": {"include": ["schemas/"], "exclude": ["runtime/"]},
             "acceptance_criteria": ["The schema checks pass."],
+            "risk_level": "LOW",
+            "status": "DRAFT",
         },
         "mission-pack.schema.json": {
             "pack_id": "SAMPLE",
@@ -468,9 +472,13 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
             "acceptance_criteria": ["A bounded task output is accepted."]
         }
         validator.validate(task)
-        task["minimum_primary_actual_runs"] = 10
+        task["minimum_primary_actual_runs"] = 9
         with self.assertRaises(ValidationError):
             validator.validate(task)
+        task["minimum_primary_actual_runs"] = 10
+        validator.validate(task)
+        task["minimum_primary_actual_runs"] = 12
+        validator.validate(task)
 
     def test_mission_pack_templates_are_not_marked_as_worker_count(self):
         schema = json.loads((SCHEMA_DIR / "mission-pack.schema.json").read_text(encoding="utf-8"))
@@ -538,12 +546,27 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
     def test_subject_and_task_status_vocabularies_are_separate(self):
         subject_schema = json.loads((SCHEMA_DIR / "subject.schema.json").read_text(encoding="utf-8"))
         task_schema = json.loads((SCHEMA_DIR / "task.schema.json").read_text(encoding="utf-8"))
+        brief_schema = json.loads((SCHEMA_DIR / "subject-brief.schema.json").read_text(encoding="utf-8"))
         subject_validator = Draft202012Validator(subject_schema)
         task_validator = Draft202012Validator(task_schema)
+        brief_validator = Draft202012Validator(brief_schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
         subject = schema_samples()["subject.schema.json"]
         task = schema_samples()["task.schema.json"]
+        brief = schema_samples()["subject-brief.schema.json"]
         subject_validator.validate(subject)
         task_validator.validate(task)
+        brief_validator.validate(brief)
+        self.assertEqual(
+            set(subject_schema["properties"]["subject_type"]["enum"]),
+            set(brief_schema["properties"]["subject_type"]["enum"])
+        )
+        brief_asset = dict(brief)
+        brief_asset["subject_type"] = "asset"
+        brief_validator.validate(brief_asset)
+        missing_brief_id = dict(brief)
+        missing_brief_id.pop("subject_brief_id")
+        with self.assertRaises(ValidationError):
+            brief_validator.validate(missing_brief_id)
         task_with_subject_state = dict(task)
         task_with_subject_state["status"] = "INTAKE"
         with self.assertRaises(ValidationError):
@@ -552,6 +575,25 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         subject_with_execution_state["status"] = "CLAIMED"
         with self.assertRaises(ValidationError):
             subject_validator.validate(subject_with_execution_state)
+
+    def test_subject_brief_lifecycle_requires_explicit_human_acceptance(self):
+        brief_schema = json.loads((SCHEMA_DIR / "subject-brief.schema.json").read_text(encoding="utf-8"))
+        validator = Draft202012Validator(brief_schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+        brief = schema_samples()["subject-brief.schema.json"]
+        validator.validate(brief)
+        accepted = dict(brief)
+        accepted.update({"status":"ACCEPTED","accepted_by":"human-owner","accepted_at":"2026-01-01T00:00:00Z"})
+        validator.validate(accepted)
+        without_acceptance = dict(brief)
+        without_acceptance["status"] = "ACCEPTED"
+        with self.assertRaises(ValidationError):
+            validator.validate(without_acceptance)
+        blocked = dict(brief)
+        blocked["status"] = "BLOCKED"
+        with self.assertRaises(ValidationError):
+            validator.validate(blocked)
+        blocked["blocked_reason"] = "Owner input required."
+        validator.validate(blocked)
 
     def test_task_rejects_unstructured_embedded_evidence_objects(self):
         schema = json.loads((SCHEMA_DIR / "task.schema.json").read_text(encoding="utf-8"))
@@ -567,7 +609,7 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         registry = json.loads((REPO_ROOT / "data/lifecycle-registry.json").read_text(encoding="utf-8"))
         self.assertEqual(
             {machine["aggregate"] for machine in registry["state_machines"]},
-            {"Subject","Task","WorkOrder","AgentRun","DelegationRequest","ProtectionCase","GateEvaluation"}
+            {"Subject","SubjectBrief","Task","WorkOrder","AgentRun","DelegationRequest","ProtectionCase","GateEvaluation"}
         )
         for machine in registry["state_machines"]:
             with self.subTest(aggregate=machine["aggregate"]):
