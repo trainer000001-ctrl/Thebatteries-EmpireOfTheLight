@@ -6,8 +6,8 @@
 
 This is an evidence-based readiness assessment, not a decision made on behalf of ROCKSOUL. No Stage 2 implementation may begin until the human owner records an explicit GO decision for a defined Subject in Focus.
 
-**Reviewed against main:** `356c659814d09c2f8b8821e514d48910e6942071`  
-**Review date:** 2026-11-30
+**Reviewed against main:** `7838538bfab119aec9f2a053ccad58bb5649df61`  
+**Review date:** 2026-12-01
 
 ## 1. Purpose and boundary
 
@@ -32,22 +32,28 @@ The following workstreams are closed in GitHub:
 | W07 — Subject/Task lifecycle and evidence records | #13 | PR #21 | 31 tests; 913/913 checks |
 | W08 — Charter and Roadmap alignment | #14 | PR #22 | 32 tests; 919/919 checks |
 | W09 — Asmaul Husna provenance and orthography | #15 | PR #23 | 35 tests; 929/929 checks |
+| W10 — First Vertical Slice readiness gate | #16 | PR #24 | 36 tests; 936/936 checks |
 
-PR #20, #21 and #22 were already merged into `main` when this gate was prepared; their merged state and successful CI runs were independently checked. Do not attribute those three PRs to the author of this document.
+PR #20, #21 and #22 were already merged into `main` when the earlier gate was prepared; their merged state and successful CI runs were independently checked. Do not attribute those three PRs to the author of that earlier document.
 
-All seven PRs above are merged. At the time this gate was prepared, there were no open pull requests. The phase controller #6 and this readiness issue #16 remain open.
+PRs #17–#24 are all confirmed merged into `main`. The phase controller #6 remains open. Readiness issue #16 is closed in GitHub, but its acceptance criteria and owner-only actions remain pending; closing the issue is not evidence of a human GO decision.
+
+The latest observed validation workflow on the current `main` commit at this audit was successful: [run #63](https://github.com/trainer000001-ctrl/Thebatteries-EmpireOfTheLight/actions/runs/46443072897), commit `7838538bfab119aec9f2a053ccad58bb5649df61`, conclusion `success`, 2026-11-30 14:48:46 UTC. This confirms the latest main workflow run observed during this audit; it does not establish runtime readiness.
 
 ## 3. Repository governance — current evidence and limitations
 
-### 3.1 What was observed
+### 3.1 What was observed on 2026-12-01
 
-- The last branch-protection audit snapshot (2026-11-30) reported `protected: false` for the listed branches.
-- The Rulesets listing returned an empty result in that audit.
-- The detailed branch-protection request returned HTTP 403, so the effective rule configuration could not be fully inspected.
-- The current connected GitHub actions can list branch names and inspect pull requests, but do not expose actions to read/write repository rulesets, edit branch protection, or delete branch refs.
-- The current branch listing still contains head branches for merged PRs #17–#23. Those branches are identified below as cleanup candidates, not deleted branches.
+- The repository default branch is `main`, at commit `7838538bfab119aec9f2a053ccad58bb5649df61`.
+- The branch listing contained 15 refs: `main` plus 14 non-main branches.
+- GitHub's repository rulesets endpoint returned an empty array.
+- GitHub's branch listing reported `protected: false` for every listed branch, including `main`.
+- The detailed branch-protection endpoint for `main` returned HTTP 403 (`Resource not accessible by integration`). Therefore, effective protection details could not be read.
+- The latest `main` workflow run observed was successful (run #63, linked above).
+- There were no open pull requests at the time of this audit.
+- The connected GitHub toolset available for this audit exposes branch listing and read operations, but no branch-ref deletion action and no ruleset/branch-protection write action. No branch was deleted and no repository setting was changed during this audit.
 
-**Conclusion:** effective protection for `main` is **not verified**. Do not describe `main` as protected until a repository owner checks and records the active settings.
+**Conclusion:** `main` is not verified as protected. The observed rulesets list is empty and branch metadata reports `protected: false`; do not describe `main` as protected until the owner configures and verifies the effective settings in GitHub.
 
 ### 3.2 Required owner action for `main`
 
@@ -67,35 +73,65 @@ Recommended rules for this repository:
 
 After saving, the owner must revisit the ruleset page and verify it is Active and targets `main`. Record the ruleset name, enforcement state, target branch, required check name, review rule, bypass actors, and verification date in this document or a linked governance record.
 
-### 3.3 Merged branch cleanup candidates
+### 3.3 Confirmed merged branch refs — cleanup candidates
 
-The branch listing still contains these head branches whose associated PRs are confirmed merged:
+The following 13 non-main branch refs each match the exact head SHA of a pull request that GitHub confirms as merged. No later commit exists on these branch refs beyond the corresponding PR head. They are therefore stale PR-head refs and are eligible for deletion after confirming no external automation or local workflow depends on them.
 
 | Branch | Merged PR | Merge commit |
 |---|---:|---|
+| `blueprint/empire-foundation` | #1 | `bc0a6b03996e017e0e40c63f659bd849cbc2ab70` |
+| `subject/system-blueprint-scripture-tools` | #2 | `7d9c38e7e2f8c223241c7f79cb4b4e62dfa576f9` |
+| `subject/protection-doctrine-blueprint` | #3 | `27aa75f03457d3ce2faabc406350b182f4ceb21c` |
+| `docs/agents-project-portable-separation` | #4 | `805bb82be8dee4f328ff68b96f68132723bcf4da` |
+| `maturity/portable-integrity-validation` | #5 | `c089fa7d2ae35c2e535ef8dc245b7c81127dc032` |
 | `fix/blueprint-validator-registry-integrity` | #17 | `84a47db38750062ce598f3fa42ba3e19eb169819` |
 | `fix/protection-and-gate-evaluation-contracts` | #18 | `f87f68c28c35c938d04f79fe178b2e5b101b5f9a` |
 | `feat/explicit-batteries-execution-mode` | #19 | `dda117929c30e140d52ec8e1c15dfa727c14de6d` |
 | `feat/agent-run-delegation-workorder-contracts` | #20 | `9c00c957648348c7f325b751b5ce36e7917e6c31` |
 | `feat/subject-task-lifecycle-evidence-contracts` | #21 | `25020adcd0dcf19811c63d7e3cb810119908ad5a` |
-| `docs/charter-roadmap-alignment` | #22 | `5e52b434ee2367cdafdaf6def0b261945d1f846a` |
+| `docs/charter-roadmap-alignment` | #22 | `5e52b434ee2367cdafdaf6d2d8e4b3ca2f513a8` |
 | `feat/asmaul-husna-provenance` | #23 | `356c659814d09c2f8b8821e514d48910e6942071` |
+| `docs/first-vertical-slice-readiness-gate` | #24 | `7838538bfab119aec9f2a053ccad58bb5649df61` |
 
-These are eligible for deletion only after the owner confirms there is no local work, dependent automation, or reuse requirement. No branch was deleted during this phase because the connected GitHub actions do not expose branch deletion. Other legacy branches in the current listing were not conclusively mapped to merged PRs and must be reviewed individually rather than assumed stale.
+The audit also confirmed that each current branch head SHA exactly matches the corresponding PR's recorded `head_sha`. The PRs were merged via merge commits; GitHub's ahead/behind comparison can report these old PR branches as divergent after squash-style integration. That divergence alone does not mean their merged changes are missing from `main`.
+
+**Cleanup execution status:** deletion has not been performed. The connected GitHub actions available to this audit do not expose branch-ref deletion. The owner can remove the 13 confirmed merged refs from the repository's **Branches** page after reviewing the table above. Keep `main`.
+
+### 3.4 Unmatched branch — preserve pending review
+
+One non-main branch is not the head of any pull request found in the repository's PR history:
+
+| Branch | Current head | Observed content | Decision |
+|---|---|---|---|
+| `data/asmaul-husna-reference-provenance` | `c616c605e72fa1ff63079c887f8f70f170067367` | An alternative provenance model, a separate reference schema, and source observations for role entries #48 and #65. | **PRESERVE — do not delete or merge automatically.** |
+
+This branch is not identical to merged PR #23. PR #23 established a source-qualified Arabic orthography and transliteration model for all 99 entries. The unmatched branch contains a different research/selection approach for #48 and #65, including source observations not represented in the same form on `main`. A human owner should decide whether any of that research should be intentionally reconciled into the canonical registry. Until then, retain this branch as a review source.
+
+### 3.5 Branch policy from this point forward
+
+- `main` is the only canonical integration branch.
+- Create one focused branch per workstream using `feat/<topic>`, `fix/<topic>`, `docs/<topic>`, or `chore/<topic>`.
+- Every change targets `main` through a pull request.
+- Require the validation workflow to pass before merge.
+- After a PR is merged, delete its head branch once no dependent work remains.
+- Do not create parallel branches for the same task or retain merged PR branches as working branches.
+- Do not merge or delete an unmatched branch until its unique content has been reviewed.
 
 ## 4. First Vertical Slice GO / NO-GO checklist
 
 All items below must be checked with evidence before Stage 2:
 
 ### Blueprint and repository
+
 - [ ] Issues #7–#15 remain closed or have an explicit owner-approved disposition.
 - [ ] No unresolved P0/P1 finding blocks the chosen Subject.
 - [ ] Required schemas, regression tests, and repository validator pass on the exact `main` commit selected for Stage 2.
 - [ ] The effective `main` ruleset/branch protection is verified Active, including required PR and CI rules, force-push blocking, and deletion restrictions.
-- [ ] Merged branch cleanup candidates have been reviewed; any deletion is owner-authorized and evidence-based.
+- [ ] The 13 merged branch refs listed above have been deleted after confirming no dependency; the unmatched Asmaul Husna provenance branch has an explicit retain/reconcile/discard decision.
 - [ ] Portable and repository-specific instruction hierarchy remains aligned.
 
 ### Stage 1 — actual workspace and host discovery
+
 - [ ] The actual development workspace, repository, host, and instructions have been inspected.
 - [ ] Actual agent-spawn capability, run identity, concurrency, task tracker, tool permissions, Git, and CI have been tested or explicitly recorded as unavailable.
 - [ ] No provider, agent host, permission, or runtime capability is assumed from a blueprint or Pack template.
@@ -103,6 +139,7 @@ All items below must be checked with evidence before Stage 2:
 - [ ] Any degraded mode has explicit human-owner authorization and clearly records missing workers/reviews.
 
 ### Subject in Focus
+
 - [ ] The human owner has named the first Subject in Focus.
 - [ ] The desired outcome and non-goals are explicit.
 - [ ] Scope, exclusions, dependencies, accountable owner, risk level, and acceptance criteria are measurable.
@@ -111,6 +148,7 @@ All items below must be checked with evidence before Stage 2:
 - [ ] Required critic, independent verifier, Angelic Gate checkpoints, and human approvals are identified.
 
 ### Human owner decision
+
 - [ ] ROCKSOUL / the human owner has reviewed the complete evidence package.
 - [ ] The owner records **GO** or **NO-GO**, with decision date, selected Subject, scope/version, rationale, accepted residual risks, and conditions.
 - [ ] A GO applies only to the named Subject and approved scope; a material change requires a new review.
@@ -119,7 +157,7 @@ All items below must be checked with evidence before Stage 2:
 
 **Current state:** `NO-GO — OWNER ACTION REQUIRED`
 
-**Why:** repository protection is not verified through the connected GitHub access; owner review of merged branch cleanup candidates remains outstanding; no first Subject in Focus or human GO decision has been recorded in this repository.
+**Why:** the `main` ruleset is not configured/verified; 13 stale merged-PR refs are identified but not yet deleted; the unmatched Asmaul Husna provenance branch requires an explicit disposition; no first Subject in Focus or human GO decision has been recorded in this repository.
 
 The state may change only through an updated evidence record and an explicit human-owner decision. This document deliberately does not sign a GO on the owner's behalf.
 
@@ -129,7 +167,8 @@ The state may change only through an updated evidence record and an explicit hum
 | Approved scope/version | Pending |
 | Ruleset name and Active status | Pending owner verification |
 | Required status check | Pending owner verification |
-| Branch cleanup review | Pending owner review |
+| 13 merged branch refs deleted | Pending owner action |
+| Unmatched Asmaul Husna provenance branch disposition | Pending owner review |
 | Decision | NO-GO — OWNER ACTION REQUIRED |
 | Decision owner | Pending |
 | Decision date | Pending |
