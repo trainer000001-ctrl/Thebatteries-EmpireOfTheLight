@@ -771,6 +771,8 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
             validator.validate(derived)
         user_supplied = dict(record)
         user_supplied["provenance_kind"] = "user_supplied"
+        user_supplied["origin_note"] = "Supplied directly by the human owner."
+        validator.validate(user_supplied)
         user_supplied.pop("origin_note")
         with self.assertRaises(ValidationError):
             validator.validate(user_supplied)
