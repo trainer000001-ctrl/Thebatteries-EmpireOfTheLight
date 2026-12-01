@@ -10,6 +10,7 @@
     "title",
     "locator",
     "rights_status",
+    "intended_uses",
     "status"
   ],
   "properties": {
@@ -133,8 +134,8 @@
     },
     "intended_uses": {
       "type": "array",
-      "uniqueItems": true,
       "minItems": 1,
+      "uniqueItems": true,
       "items": {
         "type": "string",
         "enum": [
@@ -142,8 +143,8 @@
           "citation",
           "summary",
           "short_quotation",
-          "private_research",
-          "local_storage",
+          "private_research_without_retaining_source_text",
+          "retain_source_text_locally",
           "redistribution",
           "commercial_use"
         ]
@@ -238,19 +239,20 @@
       },
       "then": {
         "not": {
-          "required": [
-            "intended_uses"
-          ],
           "properties": {
             "intended_uses": {
               "contains": {
                 "enum": [
+                  "retain_source_text_locally",
                   "redistribution",
                   "commercial_use"
                 ]
               }
             }
-          }
+          },
+          "required": [
+            "intended_uses"
+          ]
         }
       }
     }
