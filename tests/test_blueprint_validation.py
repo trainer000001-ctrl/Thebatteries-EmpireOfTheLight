@@ -856,7 +856,7 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         registry = json.loads((REPO_ROOT / "data/lifecycle-registry.json").read_text(encoding="utf-8"))
         self.assertEqual(
             {machine["aggregate"] for machine in registry["state_machines"]},
-            {"Subject","SubjectBrief","Task","WorkOrder","AgentRun","DelegationRequest","ProtectionCase","GateEvaluation"}
+            {"Subject","SubjectBrief","Task","WorkOrder","AgentRun","DelegationRequest","KnowledgeSource","EvidenceRecord","KnowledgeRecord","ProtectionCase","GateEvaluation"}
         )
         task_machine = next(machine for machine in registry["state_machines"] if machine["aggregate"] == "Task")
         claim_guard = task_machine["guards"]["READY->CLAIMED"].casefold()
@@ -868,6 +868,13 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         acceptance_guard = brief_machine["guards"]["READY->ACCEPTED"].casefold()
         self.assertIn("decision_authority", acceptance_guard)
         self.assertIn("same subject", acceptance_guard)
+        for aggregate in ("KnowledgeSource", "EvidenceRecord", "KnowledgeRecord"):
+            review_machine = next(machine for machine in registry["state_machines"] if machine["aggregate"] == aggregate)
+            self.assertEqual(review_machine["status_property"], "status" if aggregate == "KnowledgeSource" else "review_status")
+            self.assertEqual(review_machine["terminal_states"], ["VERIFIED"])
+            self.assertEqual(review_machine["transitions"]["VERIFIED"], [])
+            self.assertIn("NEEDS_REVIEW->VERIFIED", review_machine["guards"])
+            self.assertIn("UNKNOWN->NEEDS_REVIEW", review_machine["guards"])
         for machine in registry["state_machines"]:
             with self.subTest(aggregate=machine["aggregate"]):
                 schema = json.loads((REPO_ROOT / machine["schema_path"]).read_text(encoding="utf-8"))
