@@ -106,7 +106,7 @@ Every Task explicitly selects one mode:
 - `STANDARD` is the default. `minimum_primary_actual_runs` is bounded from 0 through 9; no ten-run minimum applies.
 - `FULL_BATTERIES_SWARM` must be explicitly selected. `minimum_primary_actual_runs` is a lower bound of **at least 10**; a larger value is valid when the host and owner-approved budget support it.
 
-The field is a planned acceptance threshold, not proof that any worker was spawned. Actual worker count and identity come from linked AgentRun records and observed host evidence. The MYLUFT coordinator is outside the primary-worker count. Mission Pack roster size is not a worker count.
+The field is a planned acceptance threshold, not proof that any worker was spawned. Actual worker count and identity come from linked AgentRun records and observed host evidence. The MYLUFT coordinator is outside the primary-worker count. Mission Pack roster size is not a worker count. `full_swarm_minimum_primary_workers` is a lower-bound policy value (10 or more); the canonical registry currently configures 10 as the baseline minimum. A larger configured threshold is valid.
 
 If a required full swarm is unavailable, record `SWARM_UNAVAILABLE`. Degraded execution requires explicit owner authorization and an honest record of missing capacity/reviews.
 
@@ -116,7 +116,7 @@ If a required full swarm is unavailable, record `SWARM_UNAVAILABLE`. Degraded ex
 - `AUTHORIZED`, `EXECUTING`, and `VERIFYING` require the approval assessment defined by the Protection Case schema.
 - `PROTECTED` requires applied controls, PASS verification evidence, a residual-risk statement, and a review date; it never means zero risk.
 - `PARTIALLY_PROTECTED` requires explicit remaining gaps and residual risk.
-- Gate `PASS` requires a reviewer and non-empty evidence. `CONDITIONAL` requires an authorized disposition. `FAIL` requires findings and disposition. `BLOCKED` and `NOT_APPLICABLE` require their reasons.
+- CriticFinding.evidence_refs, VerificationRun.evidence_refs, ProtectionCase.evidence_refs (including nested threat and verification records), and GateEvaluation.evidence contain EvidenceRecord IDs, not free-form explanations. Each EvidenceRecord points to a KnowledgeSource ID and exact locator. Cross-record resolution is a runtime/store invariant.\n- Gate `PASS` requires a reviewer and non-empty EvidenceRecord IDs. `CONDITIONAL` requires an authorized disposition. `FAIL` requires findings and disposition. `BLOCKED` and `NOT_APPLICABLE` require their reasons.
 - JSON Schema cannot establish that a person truly holds the claimed authority or that a reviewer is independent. Runtime/signed-review controls must establish those facts.
 
 ## 7. Schema and registry versioning
