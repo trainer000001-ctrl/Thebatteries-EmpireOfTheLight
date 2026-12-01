@@ -56,7 +56,7 @@ verification_run_id, target_type/target_id, command, environment, exact commit_s
 delivery_id, task_id, exact commit_sha, remote, branch, push_status, ci_state, timestamps and observed workflow/release references. A commit, push, CI result and deployment are distinct events.
 
 ### KnowledgeSource
-source_id, source_type, title, scripture_id (when applicable), edition_id, language, translator_or_editor, publisher, published_at, locator, url, retrieved_at, rights_status, intended_uses (mandatory/non-empty), license_name/license_url/rights_note, status, checked_at, reviewed_by, review_note, confidence.
+source_id, source_type (including scripture/research sources and CI runs, test logs, commits, internal artifacts and datasets), title, scripture_id (when applicable), edition_id, language, translator_or_editor, publisher, published_at, locator, url, retrieved_at, rights_status, intended_uses (mandatory/non-empty), license_name/license_url/rights_note, status, checked_at, reviewed_by, review_note, confidence.
 
 KnowledgeSource is the canonical source/edition/rights record. `rights_status` and a non-empty `intended_uses` list are mandatory. UNKNOWN is an explicit state, not permission to retain source text locally, redistribute, or use commercially. Online sources require `retrieved_at`. VERIFIED and DISPUTED records require a reviewer and checked timestamp. CC_LICENSE requires exact license name, license URL and rights note.
 
