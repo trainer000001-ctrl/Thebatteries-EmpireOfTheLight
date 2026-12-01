@@ -15,7 +15,7 @@ Project: project_id, name, mission, owner_id, status.
 Workspace: workspace_id, project_id, root_path, repo_url, branch/remote metadata, host_profile, capability_snapshot. Discover values from the real environment.
 
 ### ProtectionCase
-case_id, subject_id, title, owner_or_steward, protected_interests, authority_basis, consent_status/consent_basis, scope/exclusions, risk_level, threat_model, evidence_refs, planned_controls, applied_controls, prohibited_side_effects, verification_plan, recovery_plan, approval_requirement, approval_record, verification_result, residual_risks/residual_risk_statement, review_due_at, status, block_reason, closure_reason, closed_at.
+case_id, subject_id, title, owner_or_steward, protected_interests, authority_basis, consent_status/consent_basis, scope/exclusions, risk_level, threat_model, evidence_refs (EvidenceRecord IDs), planned_controls, applied_controls, prohibited_side_effects, verification_plan, recovery_plan, approval_requirement, approval_record, verification_result (EvidenceRecord IDs), residual_risks/residual_risk_statement, review_due_at, status, block_reason, closure_reason, closed_at.
 
 DRAFT and INTAKE may contain only the case identity/title/status. Later statuses progressively require authority, consent, threat/evidence, and mitigation data. AUTHORIZED/EXECUTING/VERIFYING require an approval assessment. If HUMAN_APPROVAL_REQUIRED is selected, an APPROVED human decision record is required; NOT_REQUIRED_WITH_BASIS must record the rationale, assessor and timestamp. PROTECTED requires applied controls, PASS verification with evidence, residual-risk statement, and a review date. A schema-valid record does not prove the approver's identity or authority; runtime checks must verify both.
 
@@ -23,7 +23,7 @@ DRAFT and INTAKE may contain only the case identity/title/status. Later statuses
 interest_id, category, description, legitimate_owner_or_steward, purpose, scope, review_date, source_refs, status. Register entries describe what may be protected; they do not independently prove legal authority or ownership.
 
 ### MissionPack
-pack_id, version, mission_profile, role_ids, required_gates, allowed_tools, delegation_policy, resource_budget, status.
+pack_id, version, mission_profile, role_ids, required_gates, allowed_tools, delegation_policy, resource_budget, full_swarm_minimum_primary_workers (10 or more; a minimum threshold, not a spawned-worker count), status.
 
 ### AgentRole / AgentRun
 - AgentRole is a reusable functional template from the 99-role registry.
@@ -44,13 +44,13 @@ delegation_id, task_id, parent_agent_run_id, requested_role_id/team_id, objectiv
 A DelegationRequest is only a request. MYLUFT decides AUTHORIZED, REJECTED, or NARROWED; it does not prove a child AgentRun has been spawned. Scope may only stay equal where justified or become narrower, never broader than parent authority.
 
 ### GateEvaluation
-evaluation_id, subject_id, task_id, gate_id, owner, reviewer, status, evidence, finding_ids, disposition, disposition_authority, not_applicable_reason, block_reason, evaluated_at. Each entry in evidence is an evidence reference or EvidenceRecord ID. PASS requires reviewer and non-empty evidence. CONDITIONAL also requires an authorized mitigation/disposition. FAIL requires evidence, findings and disposition. BLOCKED requires a reason. NOT_APPLICABLE requires reviewer and a non-empty rationale. Reviewer independence from owner is an identity/runtime check, not a JSON Schema guarantee. GateEvaluations are immutable result records; corrections create a new evaluation ID.
+evaluation_id, subject_id, task_id, gate_id, owner, reviewer, status, evidence (EvidenceRecord IDs), finding_ids, disposition, disposition_authority, not_applicable_reason, block_reason, evaluated_at. Every evidence entry points to an EvidenceRecord, not arbitrary prose. PASS requires reviewer and non-empty evidence. CONDITIONAL also requires an authorized mitigation/disposition. FAIL requires evidence, findings and disposition. BLOCKED requires a reason. NOT_APPLICABLE requires reviewer and a non-empty rationale. Reviewer independence from owner is an identity/runtime check, not a JSON Schema guarantee. GateEvaluations are immutable result records; corrections create a new evaluation ID.
 
 ### CriticFinding
-finding_id, task_id, severity, summary, affected_scope, evidence_refs, recommended_fix, owner, status, reviewer, disposition, disposition_reason, reviewed_at, resolved_at.
+finding_id, task_id, severity, summary, affected_scope, evidence_refs (EvidenceRecord IDs), recommended_fix, owner, status, reviewer, disposition, disposition_reason, reviewed_at, resolved_at.
 
 ### VerificationRun
-verification_run_id, target_type/target_id, command, environment, exact commit_sha, status, start/completion timestamps, evidence_refs, summary and limitations. A PASS or FAIL must carry observed execution times and non-empty evidence; NOT_RUN/BLOCKED requires a reason.
+verification_run_id, target_type/target_id, command, environment, exact commit_sha, status, start/completion timestamps, evidence_refs (EvidenceRecord IDs), summary and limitations. A PASS or FAIL must carry observed execution times and non-empty evidence; NOT_RUN/BLOCKED requires a reason.
 
 ### DeliveryRecord
 delivery_id, task_id, exact commit_sha, remote, branch, push_status, ci_state, timestamps and observed workflow/release references. A commit, push, CI result and deployment are distinct events.
@@ -101,7 +101,7 @@ PASS, CONDITIONAL, FAIL, BLOCKED and NOT_APPLICABLE are immutable evaluation out
 
 ## 3. Structured evidence contracts
 
-- CriticFinding, VerificationRun and DeliveryRecord each have a dedicated Draft 2020-12 schema.
+- CriticFinding, VerificationRun and DeliveryRecord each have a dedicated Draft 2020-12 schema. CriticFinding.evidence_refs, VerificationRun.evidence_refs, ProtectionCase.evidence_refs / nested verification evidence, and GateEvaluation.evidence all reference EvidenceRecord IDs.
 - Task stores IDs referencing these records; it does not embed arbitrary unvalidated objects.
 - VerificationRun ties a command and environment to the exact commit SHA and observed result/evidence.
 - DeliveryRecord separately captures exact commit, remote/branch, push result and CI state. Do not infer deployment from CI.
