@@ -596,7 +596,7 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         with self.assertRaises(ValidationError):
             subject_validator.validate(subject_with_execution_state)
 
-    def test_task_requires_subject_and_accepted_brief_references(self):
+    def test_task_requires_subject_and_subject_brief_references_and_risk(self):
         schema = json.loads((SCHEMA_DIR / "task.schema.json").read_text(encoding="utf-8"))
         validator = Draft202012Validator(schema)
         task = schema_samples()["task.schema.json"]
@@ -607,6 +607,7 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(ValidationError):
                 validator.validate(invalid)
         self.assertEqual(schema["$id"], "urn:the-subject:schema:task:2.0.0")
+        self.assertTrue({"subject_id", "subject_brief_id", "risk_level"} <= set(schema["required"]))
 
     def test_protection_preflight_is_a_gate_not_a_subject_status(self):
         subject_schema = json.loads((SCHEMA_DIR / "subject.schema.json").read_text(encoding="utf-8"))
@@ -636,6 +637,10 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
             validator.validate(blocked)
         blocked["blocked_reason"] = "Owner input required."
         validator.validate(blocked)
+        without_risk = dict(brief)
+        without_risk.pop("risk_level")
+        with self.assertRaises(ValidationError):
+            validator.validate(without_risk)
 
     def test_task_rejects_unstructured_embedded_evidence_objects(self):
         schema = json.loads((SCHEMA_DIR / "task.schema.json").read_text(encoding="utf-8"))
@@ -653,6 +658,12 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
             {machine["aggregate"] for machine in registry["state_machines"]},
             {"Subject","SubjectBrief","Task","WorkOrder","AgentRun","DelegationRequest","ProtectionCase","GateEvaluation"}
         )
+        task_machine = next(machine for machine in registry["state_machines"] if machine["aggregate"] == "Task")
+        claim_guard = task_machine["guards"]["READY->CLAIMED"].casefold()
+        self.assertIn("subject_id", claim_guard)
+        self.assertIn("subject_brief_id", claim_guard)
+        self.assertIn("accepted", claim_guard)
+        self.assertIn("same subject", claim_guard)
         for machine in registry["state_machines"]:
             with self.subTest(aggregate=machine["aggregate"]):
                 schema = json.loads((REPO_ROOT / machine["schema_path"]).read_text(encoding="utf-8"))
