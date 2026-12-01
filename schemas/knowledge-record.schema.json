@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:the-subject:schema:knowledge-record:1.0.0",
+  "title": "THE SUBJECT Knowledge Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "knowledge_id",
+    "category",
+    "identifier",
+    "title",
+    "content_or_summary",
+    "provenance_kind",
+    "review_status",
+    "version",
+    "created_by",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "knowledge_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "scripture",
+        "textual_witness",
+        "hadith",
+        "tafsir",
+        "prophetic_legacy",
+        "angelic_reference",
+        "asmaul_husna",
+        "user_reflection",
+        "scholarly_note",
+        "research_summary",
+        "technical_reference"
+      ]
+    },
+    "identifier": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "content_or_summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A concise, source-aware summary or knowledge statement; not a substitute for the referenced source text."
+    },
+    "provenance_kind": {
+      "type": "string",
+      "enum": [
+        "source_based",
+        "user_supplied",
+        "derived_analysis"
+      ]
+    },
+    "source_record_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "evidence_record_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "VERIFIED",
+        "NEEDS_REVIEW",
+        "DISPUTED",
+        "UNKNOWN"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reviewed_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "review_note": {
+      "type": "string",
+      "minLength": 1
+    },
+    "origin_note": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "interpretation_notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "disagreement_notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "provenance_kind": {
+            "const": "source_based"
+          }
+        },
+        "required": [
+          "provenance_kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "source_record_ids"
+        ],
+        "properties": {
+          "source_record_ids": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "provenance_kind": {
+            "const": "user_supplied"
+          }
+        },
+        "required": [
+          "provenance_kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "origin_note"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "provenance_kind": {
+            "const": "derived_analysis"
+          }
+        },
+        "required": [
+          "provenance_kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "evidence_record_ids"
+        ],
+        "properties": {
+          "evidence_record_ids": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "review_status": {
+            "const": "VERIFIED"
+          }
+        },
+        "required": [
+          "review_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "reviewed_by",
+          "reviewed_at",
+          "review_note",
+          "evidence_record_ids"
+        ],
+        "properties": {
+          "evidence_record_ids": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "review_status": {
+            "const": "DISPUTED"
+          }
+        },
+        "required": [
+          "review_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "reviewed_by",
+          "reviewed_at",
+          "review_note",
+          "disagreement_notes"
+        ],
+        "properties": {
+          "disagreement_notes": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}
