@@ -697,6 +697,14 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         missing_rights.pop("rights_status")
         with self.assertRaises(ValidationError):
             validator.validate(missing_rights)
+        missing_intended_use = dict(source)
+        missing_intended_use.pop("intended_uses")
+        with self.assertRaises(ValidationError):
+            validator.validate(missing_intended_use)
+        empty_intended_use = dict(source)
+        empty_intended_use["intended_uses"] = []
+        with self.assertRaises(ValidationError):
+            validator.validate(empty_intended_use)
         missing_review = dict(source)
         missing_review.pop("reviewed_by")
         with self.assertRaises(ValidationError):
@@ -705,7 +713,7 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         missing_retrieval.pop("retrieved_at")
         with self.assertRaises(ValidationError):
             validator.validate(missing_retrieval)
-        for prohibited_use in ("redistribution", "commercial_use"):
+        for prohibited_use in ("retain_source_text_locally", "redistribution", "commercial_use"):
             unknown_rights_use = dict(source)
             unknown_rights_use["intended_uses"] = [prohibited_use]
             with self.subTest(prohibited_use=prohibited_use), self.assertRaises(ValidationError):
