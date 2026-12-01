@@ -9,6 +9,8 @@
 - Four-scripture knowledge and source/tool registers.
 
 ## Stage 1 — Workspace and host discovery
+
+See [Stage 1 Host Discovery Record](15-STAGE-1-HOST-DISCOVERY.md) for the current evidence snapshot, capability gaps, candidate Subject, and owner decisions.
 - Inspect actual local runtime, repository and host instructions.
 - Verify agent spawn, permissions, concurrency, task tracker, Git and CI.
 - Define first Subject in Focus and measurable acceptance criteria.
