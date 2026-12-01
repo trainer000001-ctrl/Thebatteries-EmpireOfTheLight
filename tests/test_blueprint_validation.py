@@ -653,6 +653,7 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
                 validator.validate(invalid)
         self.assertEqual(schema["$id"], "urn:the-subject:schema:task:2.1.0")
         self.assertTrue({"subject_id", "subject_brief_id", "risk_level"} <= set(schema["required"]))
+        self.assertIn("evidence_record_ids", schema["properties"])
 
     def test_protection_preflight_is_a_gate_not_a_subject_status(self):
         subject_schema = json.loads((SCHEMA_DIR / "subject.schema.json").read_text(encoding="utf-8"))
@@ -704,15 +705,24 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         missing_retrieval.pop("retrieved_at")
         with self.assertRaises(ValidationError):
             validator.validate(missing_retrieval)
-        unknown_rights_redistribution = dict(source)
-        unknown_rights_redistribution["intended_uses"] = ["redistribution"]
+        for prohibited_use in ("redistribution", "commercial_use"):
+            unknown_rights_use = dict(source)
+            unknown_rights_use["intended_uses"] = [prohibited_use]
+            with self.subTest(prohibited_use=prohibited_use), self.assertRaises(ValidationError):
+                validator.validate(unknown_rights_use)
+        scripture_source = dict(source)
+        scripture_source["scripture_id"] = "quran"
         with self.assertRaises(ValidationError):
-            validator.validate(unknown_rights_redistribution)
+            validator.validate(scripture_source)
         missing_cc_license = dict(source)
         missing_cc_license.update({"rights_status":"CC_LICENSE","rights_note":"Creative Commons terms"})
         missing_cc_license.pop("license_url", None)
         with self.assertRaises(ValidationError):
             validator.validate(missing_cc_license)
+        missing_cc_name = dict(source)
+        missing_cc_name.update({"rights_status":"CC_LICENSE","license_url":"https://creativecommons.org/licenses/by/4.0/","rights_note":"Creative Commons terms"})
+        with self.assertRaises(ValidationError):
+            validator.validate(missing_cc_name)
 
     def test_evidence_record_requires_a_source_locator_and_review_evidence(self):
         schema = json.loads((SCHEMA_DIR / "evidence-record.schema.json").read_text(encoding="utf-8"))
