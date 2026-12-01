@@ -664,6 +664,10 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         self.assertIn("subject_brief_id", claim_guard)
         self.assertIn("accepted", claim_guard)
         self.assertIn("same subject", claim_guard)
+        brief_machine = next(machine for machine in registry["state_machines"] if machine["aggregate"] == "SubjectBrief")
+        acceptance_guard = brief_machine["guards"]["READY->ACCEPTED"].casefold()
+        self.assertIn("decision_authority", acceptance_guard)
+        self.assertIn("same subject", acceptance_guard)
         for machine in registry["state_machines"]:
             with self.subTest(aggregate=machine["aggregate"]):
                 schema = json.loads((REPO_ROOT / machine["schema_path"]).read_text(encoding="utf-8"))
