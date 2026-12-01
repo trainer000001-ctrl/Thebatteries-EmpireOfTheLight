@@ -25,7 +25,7 @@ A Mission Pack is a versioned configuration selected by MYLUFT for a Subject in 
 | 10 | Anti-Ego Critic | Attack overclaim and weak assumptions |
 | 51 | Truth Verifier | Verify claims, citations and final evidence |
 
-MYLUFT remains coordinator and is not one of the ten workers. MYLUFT adds UX, privacy, security, data, performance or operations roles when relevant.
+MYLUFT remains the coordinator and does not count toward the minimum number of primary Agent Runs. MYLUFT adds UX, privacy, security, data, performance or operations roles when relevant.
 
 ### 2.2 RAHMAH — Human Impact & Trust
 
