@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:the-subject:schema:knowledge-record:1.0.0",
+  "$id": "urn:the-subject:schema:knowledge-record:2.0.0",
   "title": "THE SUBJECT Knowledge Record",
   "type": "object",
   "additionalProperties": false,
