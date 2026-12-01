@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:the-subject:schema:subject-brief:2.0.0",
+  "$id": "urn:the-subject:schema:subject-brief:3.0.0",
   "title": "THE SUBJECT Brief",
   "type": "object",
   "additionalProperties": false,
@@ -17,7 +17,8 @@
     "decision_authority",
     "status",
     "created_at",
-    "version"
+    "version",
+    "risk_level"
   ],
   "properties": {
     "subject_id": {
@@ -108,7 +109,8 @@
         "HIGH",
         "CRITICAL",
         "UNKNOWN"
-      ]
+      ],
+      "description": "Explicit risk classification for the proposed Subject scope. Use UNKNOWN when it cannot yet be assessed."
     },
     "decision_authority": {
       "type": "array",
