@@ -150,6 +150,23 @@
           "review_note"
         ]
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "review_status": {
+            "const": "UNKNOWN"
+          }
+        },
+        "required": [
+          "review_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "review_note"
+        ]
+      }
     }
   ]
 }
