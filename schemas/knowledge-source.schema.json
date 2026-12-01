@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:the-subject:schema:knowledge-source:1.1.0",
+  "$id": "urn:the-subject:schema:knowledge-source:2.0.0",
   "title": "THE SUBJECT Knowledge Source",
   "type": "object",
   "additionalProperties": false,
@@ -9,6 +9,7 @@
     "source_type",
     "title",
     "locator",
+    "rights_status",
     "status"
   ],
   "properties": {
@@ -33,7 +34,8 @@
         "research_paper",
         "repository",
         "secondary_website"
-      ]
+      ],
+      "type": "string"
     },
     "scripture_id": {
       "enum": [
@@ -41,28 +43,36 @@
         "tawrah",
         "zabur",
         "injil"
-      ]
+      ],
+      "type": "string"
     },
     "title": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "edition_id": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "language": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "translator_or_editor": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "publisher": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "published_at": {
-      "type": "string"
+      "type": "string",
+      "minLength": 4
     },
     "locator": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "url": {
       "type": "string",
@@ -80,7 +90,8 @@
         "RESTRICTED",
         "UNKNOWN",
         "NOT_APPLICABLE"
-      ]
+      ],
+      "type": "string"
     },
     "status": {
       "enum": [
@@ -88,7 +99,8 @@
         "NEEDS_REVIEW",
         "DISPUTED",
         "UNKNOWN"
-      ]
+      ],
+      "type": "string"
     },
     "checked_at": {
       "type": "string",
@@ -99,12 +111,143 @@
       "format": "date-time"
     },
     "notes": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "confidence": {
       "type": "number",
       "minimum": 0,
       "maximum": 1
+    },
+    "reviewed_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "review_note": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rights_note": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intended_uses": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "metadata_cataloguing",
+          "citation",
+          "summary",
+          "short_quotation",
+          "private_research",
+          "local_storage",
+          "redistribution",
+          "commercial_use"
+        ]
+      }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "VERIFIED",
+              "DISPUTED"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "checked_at",
+          "reviewed_by",
+          "review_note"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "url"
+        ]
+      },
+      "then": {
+        "required": [
+          "retrieved_at"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "rights_status": {
+            "const": "CC_LICENSE"
+          }
+        },
+        "required": [
+          "rights_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "license_url",
+          "rights_note"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "scripture_id"
+        ]
+      },
+      "then": {
+        "required": [
+          "edition_id",
+          "language"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "rights_status": {
+            "enum": [
+              "UNKNOWN",
+              "PERMISSION_REQUIRED",
+              "RESTRICTED"
+            ]
+          }
+        },
+        "required": [
+          "rights_status"
+        ]
+      },
+      "then": {
+        "not": {
+          "required": [
+            "intended_uses"
+          ],
+          "properties": {
+            "intended_uses": {
+              "contains": {
+                "enum": [
+                  "redistribution",
+                  "commercial_use"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }
