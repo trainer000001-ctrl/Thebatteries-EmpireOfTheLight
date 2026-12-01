@@ -548,7 +548,7 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         self.assertIn("docs/16-CONTRACT-CATALOG.md", project_agent)
         self.assertIn("SubjectBrief", catalog)
         self.assertIn("data/lifecycle-registry.json", catalog)
-        self.assertIn("Semantic version", catalog)
+        self.assertIn("semantic version", catalog)
         self.assertLess(
             roadmap.index("## Cross-cutting Stage 6 — Protection & Resilience"),
             roadmap.index("## Stage gates")
