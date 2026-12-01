@@ -195,12 +195,6 @@ def schema_samples():
             "review_note": "Summary matches the source-backed evidence."
         },
 
-            "source_id": "SRC-1",
-            "source_type": "repository",
-            "title": "Example repository",
-            "locator": "README.md",
-            "status": "VERIFIED",
-        },
         "subject-brief.schema.json": {
             "subject_brief_id": "BRIEF-1",
             "subject_id": "SUBJECT-1",
