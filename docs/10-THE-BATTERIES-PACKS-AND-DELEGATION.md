@@ -52,7 +52,7 @@ Prophetic/Angelic callsigns are archive index labels only. They are not canonica
 Execution mode belongs to the Task, not to the role catalogue:
 
 - `STANDARD` is the default. MYLUFT selects a small, bounded set of relevant role templates and actual Agent Runs as justified by task scope, risk, host capacity and approved budget. There is no ten-run minimum.
-- `FULL_BATTERIES_SWARM` must be explicitly selected. Its target is one MYLUFT coordinator plus at least ten actual primary Agent Runs, when host capacity and owner-approved budget genuinely permit them.
+- `FULL_BATTERIES_SWARM` must be explicitly selected. Its target is one MYLUFT coordinator plus at least ten actual primary Agent Runs, when host capacity and owner-approved budget genuinely permit them. The Mission Pack field `full_swarm_minimum_primary_workers` records the lower-bound threshold (10 or more); values above 10 are valid and do not assert that any worker has already spawned.
 
 GREENMAN and RAHMAH retain ten role templates each so that the complete Batteries composition is available for full-swarm missions. A STANDARD mission may select a subset. A role template, Pack member or planned worker is never evidence of spawn. Every actual worker needs a distinct bounded work order. Critic and verifier must remain independent; a builder cannot verify its own work.
 
