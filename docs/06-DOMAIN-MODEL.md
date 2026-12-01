@@ -6,7 +6,9 @@
 subject_id, name, subject_type, intent, mission, owner_id, status, desired_outcome, constraints, risk_level. Subject status belongs to the Subject lifecycle state machine, not the worker execution state machine.
 
 ### SubjectBrief
-brief_id, subject_id, context_refs, scope, exclusions, assumptions, acceptance_criteria, decision_authority, risks, created_at, version.
+subject_brief_id, subject_id, title, subject_type, intent, desired_outcome, owner, scope (include/exclude), constraints, assumptions, acceptance_criteria, risks, risk_level, decision_authority, context_refs, protection metadata, status, created_at, accepted_by/accepted_at, blocked_reason, cancellation_reason, version.
+
+A SubjectBrief is a versioned proposal for one Subject. DRAFT becomes READY when its owner, scope and measurable acceptance criteria are complete. READY becomes ACCEPTED only when the named human decision authority records acceptance. An accepted brief version is immutable; material changes create a new subject_brief_id/version.
 
 ### Project / Workspace
 Project: project_id, name, mission, owner_id, status.  
@@ -61,8 +63,13 @@ KnowledgeRecord: knowledge_id, category, identifier, content_or_summary, source_
 
 The canonical status vocabularies, transitions, terminal states and guards are in `data/lifecycle-registry.json`. JSON Schemas validate that a status is recognized; the eventual runtime must enforce legal transitions, authorization and transition history.
 
+### SubjectBrief lifecycle
+DRAFT → READY → ACCEPTED. DRAFT/READY may become BLOCKED or CANCELLED; BLOCKED may return to DRAFT/READY after an owner records the resolution. ACCEPTED and CANCELLED are terminal; create a new brief version for material revisions.
+
 ### Subject lifecycle
 INTAKE → CONTEXT → DISCOVERY → RESEARCH → DECISION → READY → EXECUTING → INTEGRATING → REVIEW → VERIFIED → APPROVAL (when required) → DELIVERY → LEARNED.
+
+Protection Preflight is a gate/activity for material protection work, not a Subject status; its result is recorded in the applicable Protection Case/GateEvaluation and must be complete before Pack activation or execution.
 Discovery may proceed directly to DECISION when research is unnecessary. REVIEW may return to EXECUTING after findings. BLOCKED can resume only after an owner records the blocker resolution and safe resume point. CANCELLED and LEARNED are terminal.
 
 ### Task execution lifecycle
