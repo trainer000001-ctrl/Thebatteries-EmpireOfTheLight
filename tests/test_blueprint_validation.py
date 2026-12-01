@@ -731,6 +731,17 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         missing_cc_name.update({"rights_status":"CC_LICENSE","license_url":"https://creativecommons.org/licenses/by/4.0/","rights_note":"Creative Commons terms"})
         with self.assertRaises(ValidationError):
             validator.validate(missing_cc_name)
+        valid_cc = dict(source)
+        valid_cc.update({
+            "rights_status":"CC_LICENSE",
+            "license_name":"Creative Commons Attribution 4.0 International",
+            "license_url":"https://creativecommons.org/licenses/by/4.0/",
+            "rights_note":"Attribution is required."
+        })
+        validator.validate(valid_cc)
+        disputed = dict(source)
+        disputed["status"] = "DISPUTED"
+        validator.validate(disputed)
 
     def test_evidence_record_requires_a_source_locator_and_review_evidence(self):
         schema = json.loads((SCHEMA_DIR / "evidence-record.schema.json").read_text(encoding="utf-8"))
