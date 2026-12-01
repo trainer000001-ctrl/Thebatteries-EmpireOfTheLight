@@ -209,7 +209,7 @@
         "CANCELLED": []
       },
       "guards": {
-        "READY->CLAIMED": "subject_id resolves to an existing Subject; subject_brief_id resolves to an ACCEPTED SubjectBrief whose subject_id matches the Task; dependencies are accepted; an accountable owner exists; execution mode, risk level and budget are explicit.",
+        "READY->CLAIMED": "subject_id resolves to an existing Subject; subject_brief_id resolves to an ACCEPTED SubjectBrief whose subject_id matches the Task and therefore belongs to the same Subject; dependencies are accepted; an accountable owner exists; execution mode, risk level and budget are explicit.",
         "CLAIMED->ACTIVE": "At least one required WorkOrder is active and references a host-evidenced AgentRun.",
         "ACTIVE->REVIEW": "Required outputs and evidence references are attached.",
         "REVIEW->ACCEPTED": "Acceptance criteria, required VerificationRuns and applicable GateEvaluations pass; no unresolved blocking finding remains.",
