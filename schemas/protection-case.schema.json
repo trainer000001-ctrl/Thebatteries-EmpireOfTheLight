@@ -110,7 +110,8 @@
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "IDs of EvidenceRecord objects supporting this specific threat statement."
           },
           "affected_interests": {
             "type": "array",
@@ -135,7 +136,8 @@
         "type": "string",
         "minLength": 1
       },
-      "minItems": 1
+      "minItems": 1,
+      "description": "IDs of EvidenceRecord objects supporting authority, threat model, controls, or protection claims."
     },
     "planned_controls": {
       "type": "array",
@@ -285,7 +287,8 @@
           "items": {
             "type": "string",
             "minLength": 1
-          }
+          },
+          "description": "IDs of EvidenceRecord objects demonstrating the observed verification outcome."
         },
         "notes": {
           "type": "string"

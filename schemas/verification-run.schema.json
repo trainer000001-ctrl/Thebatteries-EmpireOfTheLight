@@ -91,7 +91,8 @@
       "items": {
         "type": "string",
         "minLength": 1
-      }
+      },
+      "description": "IDs of EvidenceRecord objects supporting the observed verification result, including source/locator links for CI logs or artifacts."
     },
     "summary": {
       "type": "string"

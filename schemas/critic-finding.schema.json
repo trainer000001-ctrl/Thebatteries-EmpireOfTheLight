@@ -67,7 +67,8 @@
       "items": {
         "type": "string",
         "minLength": 1
-      }
+      },
+      "description": "IDs of EvidenceRecord objects supporting or qualifying this finding. Each referenced record must resolve to the canonical evidence store."
     },
     "recommended_fix": {
       "type": "string",

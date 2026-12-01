@@ -25,7 +25,7 @@ A Mission Pack is a versioned configuration selected by MYLUFT for a Subject in 
 | 10 | Anti-Ego Critic | Attack overclaim and weak assumptions |
 | 51 | Truth Verifier | Verify claims, citations and final evidence |
 
-MYLUFT remains coordinator and is not one of the ten workers. MYLUFT adds UX, privacy, security, data, performance or operations roles when relevant.
+MYLUFT remains the coordinator and does not count toward the minimum number of primary Agent Runs. MYLUFT adds UX, privacy, security, data, performance or operations roles when relevant.
 
 ### 2.2 RAHMAH — Human Impact & Trust
 
@@ -52,7 +52,7 @@ Prophetic/Angelic callsigns are archive index labels only. They are not canonica
 Execution mode belongs to the Task, not to the role catalogue:
 
 - `STANDARD` is the default. MYLUFT selects a small, bounded set of relevant role templates and actual Agent Runs as justified by task scope, risk, host capacity and approved budget. There is no ten-run minimum.
-- `FULL_BATTERIES_SWARM` must be explicitly selected. Its target is one MYLUFT coordinator plus at least ten actual primary Agent Runs, when host capacity and owner-approved budget genuinely permit them.
+- `FULL_BATTERIES_SWARM` must be explicitly selected. Its target is one MYLUFT coordinator plus at least ten actual primary Agent Runs, when host capacity and owner-approved budget genuinely permit them. The Mission Pack field `full_swarm_minimum_primary_workers` records the lower-bound threshold (10 or more); values above 10 are valid and do not assert that any worker has already spawned.
 
 GREENMAN and RAHMAH retain ten role templates each so that the complete Batteries composition is available for full-swarm missions. A STANDARD mission may select a subset. A role template, Pack member or planned worker is never evidence of spawn. Every actual worker needs a distinct bounded work order. Critic and verifier must remain independent; a builder cannot verify its own work.
 
