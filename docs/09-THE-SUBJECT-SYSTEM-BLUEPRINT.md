@@ -154,7 +154,7 @@ Do not create one microservice per role, archive entry, pack, or checkpoint. Mai
 
 ## 11. End-to-end Subject Cycle
 
-ROCKSOUL intent → Subject Brief → Moonwitness observation → Protection Preflight when material → Empire governance → capability discovery → MYLUFT Pack selection → bounded work orders and DAG → Batteries execution → authorized recursive delegation → integration and critic → Angelic Gate evaluation → independent verification → human approval where required → delivery → Moonwitness archive and learning.
+ROCKSOUL intent → Subject Brief (owner-accepted version) → Moonwitness observation → Protection Preflight when material → Empire governance → capability discovery → MYLUFT Task creation bound to the accepted SubjectBrief → Pack selection → bounded work orders and DAG → Batteries execution → authorized recursive delegation → integration and critic → Angelic Gate evaluation → independent verification → human approval where required → delivery → Moonwitness archive and learning.
 
 ## 12. Lifecycle states
 
