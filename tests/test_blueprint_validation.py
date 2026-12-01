@@ -81,9 +81,12 @@ def schema_samples():
         },
         "task.schema.json": {
             "task_id": "TASK-1",
+            "subject_id": "SUBJECT-1",
+            "subject_brief_id": "BRIEF-1",
             "title": "Validate source references",
             "status": "READY",
             "owner": "myluft",
+            "risk_level": "LOW",
             "execution_mode": "STANDARD",
             "minimum_primary_actual_runs": 0,
             "acceptance_criteria": ["All references resolve."],
@@ -450,9 +453,12 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         validator = Draft202012Validator(schema)
         task = {
             "task_id": "TASK-SWARM",
+            "subject_id": "SUBJECT-SWARM",
+            "subject_brief_id": "BRIEF-SWARM",
             "title": "Full Batteries mission",
             "status": "READY",
             "owner": "human-owner",
+            "risk_level": "MEDIUM",
             "execution_mode": "FULL_BATTERIES_SWARM",
             "minimum_primary_actual_runs": 10,
             "acceptance_criteria": ["At least ten real primary AgentRuns are evidenced."]
@@ -469,9 +475,12 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         validator = Draft202012Validator(schema)
         task = {
             "task_id": "TASK-STANDARD",
+            "subject_id": "SUBJECT-STANDARD",
+            "subject_brief_id": "BRIEF-STANDARD",
             "title": "Bounded standard task",
             "status": "READY",
             "owner": "human-owner",
+            "risk_level": "LOW",
             "execution_mode": "STANDARD",
             "minimum_primary_actual_runs": 1,
             "acceptance_criteria": ["A bounded task output is accepted."]
@@ -586,6 +595,18 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         subject_with_execution_state["status"] = "CLAIMED"
         with self.assertRaises(ValidationError):
             subject_validator.validate(subject_with_execution_state)
+
+    def test_task_requires_subject_and_accepted_brief_references(self):
+        schema = json.loads((SCHEMA_DIR / "task.schema.json").read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema)
+        task = schema_samples()["task.schema.json"]
+        validator.validate(task)
+        for field in ("subject_id", "subject_brief_id", "risk_level"):
+            invalid = dict(task)
+            invalid.pop(field)
+            with self.subTest(field=field), self.assertRaises(ValidationError):
+                validator.validate(invalid)
+        self.assertEqual(schema["$id"], "urn:the-subject:schema:task:2.0.0")
 
     def test_protection_preflight_is_a_gate_not_a_subject_status(self):
         subject_schema = json.loads((SCHEMA_DIR / "subject.schema.json").read_text(encoding="utf-8"))
