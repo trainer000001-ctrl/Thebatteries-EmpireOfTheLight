@@ -805,6 +805,7 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(ValidationError):
                 validator.validate(invalid)
         self.assertIn("source_id", schema["required"])
+        self.assertEqual(schema["$id"], "urn:the-subject:schema:evidence-record:2.0.0")
         unknown = dict(evidence)
         unknown["review_status"] = "UNKNOWN"
         unknown.pop("review_note")
@@ -816,6 +817,7 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
         record = schema_samples()["knowledge-record.schema.json"]
         validator.validate(record)
+        self.assertEqual(schema["$id"], "urn:the-subject:schema:knowledge-record:2.0.0")
         source_based = dict(record)
         source_based.pop("source_record_ids")
         with self.assertRaises(ValidationError):
@@ -873,8 +875,11 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
             self.assertEqual(review_machine["status_property"], "status" if aggregate == "KnowledgeSource" else "review_status")
             self.assertEqual(review_machine["terminal_states"], ["VERIFIED"])
             self.assertEqual(review_machine["transitions"]["VERIFIED"], [])
+            self.assertEqual(set(review_machine["transitions"]["NEEDS_REVIEW"]), {"VERIFIED","DISPUTED","UNKNOWN"})
             self.assertIn("NEEDS_REVIEW->VERIFIED", review_machine["guards"])
+            self.assertIn("NEEDS_REVIEW->DISPUTED", review_machine["guards"])
             self.assertIn("UNKNOWN->NEEDS_REVIEW", review_machine["guards"])
+            self.assertIn("immutable", review_machine["guards"]["record_policy"].casefold())
         for machine in registry["state_machines"]:
             with self.subTest(aggregate=machine["aggregate"]):
                 schema = json.loads((REPO_ROOT / machine["schema_path"]).read_text(encoding="utf-8"))
