@@ -65,7 +65,8 @@
         "CRITICAL",
         "UNKNOWN"
       ],
-      "description": "Explicit task risk classification. Use UNKNOWN when it cannot yet be assessed; do not omit the field."
+      "description": "Explicit task risk classification. Use UNKNOWN when it cannot yet be assessed; do not omit the field.",
+      "type": "string"
     },
     "dependency_ids": {
       "type": "array",
