@@ -28,7 +28,15 @@ These are provider references, not claims that live integrations are connected. 
 
 ## 4. Source record requirements
 
-Every material religious record preserves source type; exact locator; original wording only when verified; translation, translator/editor, edition and language; source URL, publisher/provider and retrieval timestamp; review status and confidence; interpretation notes and disagreement; license and intended reuse; checked timestamp and reviewer.
+Every material religious record preserves source type; exact locator; original wording only when verified; translation, translator/editor, edition and language; source URL, publisher/provider and retrieval timestamp; review status and confidence; interpretation notes and disagreement; rights/license status and intended use; checked timestamp and reviewer.
+
+Use three distinct record layers:
+
+- **KnowledgeSource** is the canonical source/edition record. It carries publisher/provider, exact edition/language/locator, retrieval time for online sources, mandatory rights status, intended uses, review status, checked time and reviewer. `UNKNOWN` rights do not authorize redistribution or commercial use. A VERIFIED or DISPUTED source record requires a named reviewer and checked timestamp; a CC-licensed record identifies its license URL and rights note.
+- **EvidenceRecord** connects one claim or observation to a `source_id` and exact locator. It records evidence kind, whether it supports/contradicts/qualifies/contextualizes a claim, confidence, limitations and review. It references the KnowledgeSource instead of copying publisher, edition, URL and license fields into every claim. Avoid retaining long copyrighted passages; preserve concise claims and exact locators.
+- **KnowledgeRecord** is a versioned summary or knowledge item. It declares whether its provenance is source-based, user-supplied or derived analysis and links to source-record/evidence IDs accordingly. VERIFIED records require review metadata and evidence references; disputed records preserve disagreement notes.
+
+The schemas are `schemas/knowledge-source.schema.json`, `schemas/evidence-record.schema.json`, and `schemas/knowledge-record.schema.json`. JSON Schema validates individual records; the future store/runtime must verify that linked IDs resolve and point to the intended versions.
 
 Never invent verse, hadith, Arabic text, locator, quotation or translation from model memory. Verify exact quotes against the named edition. Thematic similarity does not prove textual identity or direct borrowing. For contested interpretation, state limits and require qualified human review.
 
