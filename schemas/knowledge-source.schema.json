@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:the-subject:schema:knowledge-source:3.0.0",
+  "$id": "urn:the-subject:schema:knowledge-source:4.0.0",
   "title": "THE SUBJECT Knowledge Source",
   "type": "object",
   "additionalProperties": false,
@@ -11,7 +11,11 @@
     "locator",
     "rights_status",
     "intended_uses",
-    "status"
+    "status",
+    "version",
+    "created_by",
+    "created_at",
+    "updated_at"
   ],
   "properties": {
     "source_id": {
@@ -159,6 +163,23 @@
     "license_name": {
       "type": "string",
       "minLength": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Immutable source-record version; corrections create a new version, not a silent overwrite."
+    },
+    "created_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
     }
   },
   "allOf": [
@@ -288,6 +309,23 @@
           "scripture_id",
           "edition_id",
           "language"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "UNKNOWN"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "review_note"
         ]
       }
     }

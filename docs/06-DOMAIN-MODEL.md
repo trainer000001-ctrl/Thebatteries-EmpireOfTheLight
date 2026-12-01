@@ -56,17 +56,28 @@ verification_run_id, target_type/target_id, command, environment, exact commit_s
 delivery_id, task_id, exact commit_sha, remote, branch, push_status, ci_state, timestamps and observed workflow/release references. A commit, push, CI result and deployment are distinct events.
 
 ### KnowledgeSource
-source_id, source_type (including scripture/research sources and CI runs, test logs, commits, internal artifacts and datasets), title, scripture_id (when applicable), edition_id, language, translator_or_editor, publisher, published_at, locator, url, retrieved_at, rights_status, intended_uses (mandatory/non-empty), license_name/license_url/rights_note, status, checked_at, reviewed_by, review_note, confidence.
+source_id, source_type (including scripture/research sources and CI runs, test logs, commits, internal artifacts and datasets), title, scripture_id (when applicable), edition_id, language, translator_or_editor, publisher, published_at, locator, url, retrieved_at, rights_status, intended_uses (mandatory/non-empty), license_name/license_url/rights_note, status, checked_at, reviewed_by, review_note, version, created_by/created_at/updated_at, confidence.
 
-KnowledgeSource is the canonical source/edition/rights record. Scripture-specific source types require `scripture_id`, `edition_id`, and `language`; an edition may not be inferred from a provider name. `rights_status` and a non-empty `intended_uses` list are mandatory. UNKNOWN is an explicit state, not permission to retain source text locally, redistribute, or use commercially. Online sources require `retrieved_at`. VERIFIED and DISPUTED records require a reviewer and checked timestamp. CC_LICENSE requires exact license name, license URL and rights note.
+KnowledgeSource is the canonical source/edition/rights record. Scripture-specific source types require `scripture_id`, `edition_id`, and `language`; an edition may not be inferred from a provider name. `rights_status` and a non-empty `intended_uses` list are mandatory. UNKNOWN is an explicit state, not permission to retain source text locally, redistribute, or use commercially. Online sources require `retrieved_at`. VERIFIED and DISPUTED records require a reviewer and checked timestamp. UNKNOWN requires a review note. CC_LICENSE requires exact license name, license URL and rights note. Each KnowledgeSource version is immutable once VERIFIED; corrections create a new version. UNKNOWN review status requires an explanatory review note.
 
 ### EvidenceRecord
-evidence_id, subject_id/task_id (optional), claim, evidence_kind, relation_to_claim, source_id, locator, confidence, limitations, corroborating_evidence_ids, review_status, created_by, created_at, version, reviewed_by/reviewed_at/review_note. An EvidenceRecord references a KnowledgeSource by `source_id` and identifies an exact locator within that source edition. It stores the claim/observation and review, not a duplicate copy of publisher, license, edition or source URL. Avoid storing long copyrighted passages; preserve the locator and a concise claim instead.
+evidence_id, subject_id/task_id (optional), claim, evidence_kind, relation_to_claim, source_id, locator, confidence, limitations, corroborating_evidence_ids, review_status, created_by, created_at, version, reviewed_by/reviewed_at/review_note. An EvidenceRecord references a KnowledgeSource by `source_id` and identifies an exact locator within that source edition. It stores the claim/observation and review, not a duplicate copy of publisher, license, edition or source URL. `VERIFIED` is terminal for that record version; `UNKNOWN` requires an explanatory review note. Avoid storing long copyrighted passages; preserve the locator and a concise claim instead.
 
 ### KnowledgeRecord
-knowledge_id, category, identifier, title, content_or_summary, provenance_kind, source_record_ids, evidence_record_ids, review_status, version, created_by/created_at, updated_at, reviewed_by/reviewed_at/review_note, origin_note, limitations, interpretation_notes, disagreement_notes. Categories include scripture, textual_witness, hadith, tafsir, prophetic_legacy, angelic_reference, asmaul_husna, user_reflection, scholarly_note, research_summary and technical_reference. Source-based records link source IDs; derived analysis links evidence IDs; user-supplied records state their origin. VERIFIED requires review metadata and evidence references.
+knowledge_id, category, identifier, title, content_or_summary, provenance_kind, source_record_ids, evidence_record_ids, review_status, version, created_by/created_at, updated_at, reviewed_by/reviewed_at/review_note, origin_note, limitations, interpretation_notes, disagreement_notes. Categories include scripture, textual_witness, hadith, tafsir, prophetic_legacy, angelic_reference, asmaul_husna, user_reflection, scholarly_note, research_summary and technical_reference. Source-based records link source IDs; derived analysis links evidence IDs; user-supplied records state their origin. VERIFIED requires review metadata and evidence references; `UNKNOWN` requires a review note. A verified version is immutable; changes create a new version.
 
 ## 2. State machines and transitions
+
+### Knowledge provenance review lifecycle
+
+KnowledgeSource, EvidenceRecord, and KnowledgeRecord each use `NEEDS_REVIEW`, `VERIFIED`, `DISPUTED`, and `UNKNOWN` states, defined in the canonical lifecycle registry.
+
+- `NEEDS_REVIEW` may transition to `VERIFIED`, `DISPUTED`, or `UNKNOWN` after review.
+- `DISPUTED` and `UNKNOWN` may return to `NEEDS_REVIEW` only when additional evidence, corrected locators, or a new review version exists.
+- `VERIFIED` is terminal for that record version. Do not silently modify a verified source, evidence claim, or knowledge summary; create a new version or record and retain the previous record for traceability.
+- `UNKNOWN` requires an explanatory review note. It is not equivalent to PASS or VERIFIED.
+
+
 
 The canonical status vocabularies, transitions, terminal states and guards are in `data/lifecycle-registry.json`. JSON Schemas validate that a status is recognized; the eventual runtime must enforce legal transitions, authorization and transition history.
 
