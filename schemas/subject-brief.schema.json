@@ -110,7 +110,8 @@
         "CRITICAL",
         "UNKNOWN"
       ],
-      "description": "Explicit risk classification for the proposed Subject scope. Use UNKNOWN when it cannot yet be assessed."
+      "description": "Explicit risk classification for the proposed Subject scope. Use UNKNOWN when it cannot yet be assessed.",
+      "type": "string"
     },
     "decision_authority": {
       "type": "array",
