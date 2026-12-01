@@ -733,10 +733,11 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         missing_rights.pop("rights_status")
         with self.assertRaises(ValidationError):
             validator.validate(missing_rights)
-        missing_version = dict(source)
-        missing_version.pop("version")
-        with self.assertRaises(ValidationError):
-            validator.validate(missing_version)
+        for field in ("version", "created_by", "created_at", "updated_at"):
+            missing_metadata = dict(source)
+            missing_metadata.pop(field)
+            with self.subTest(field=field), self.assertRaises(ValidationError):
+                validator.validate(missing_metadata)
         unknown_status_without_reason = dict(source)
         unknown_status_without_reason["status"] = "UNKNOWN"
         unknown_status_without_reason.pop("review_note")
