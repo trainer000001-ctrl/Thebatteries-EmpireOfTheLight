@@ -31,7 +31,7 @@ If an overview and a schema disagree, do not choose the more convenient statemen
 | CriticFinding | `schemas/critic-finding.schema.json` | An evidence-backed finding and its disposition |
 | VerificationRun | `schemas/verification-run.schema.json` | An observed verification command/result tied to an exact commit SHA |
 | DeliveryRecord | `schemas/delivery-record.schema.json` | Separate evidence for commit, push, CI, and release state |
-| KnowledgeSource | `schemas/knowledge-source.schema.json` | Canonical source type, edition, locator, rights, retrieval, intended-use, and review metadata |
+| KnowledgeSource | `schemas/knowledge-source.schema.json` | Canonical source type, edition, locator, mandatory rights status/intended uses, retrieval, license identity and review metadata |
 | EvidenceRecord | `schemas/evidence-record.schema.json` | A claim or observation linked to one KnowledgeSource and exact locator |
 | KnowledgeRecord | `schemas/knowledge-record.schema.json` | A versioned summary with explicit source-based, user-supplied, or derived provenance |
 | MissionPack | `schemas/mission-pack.schema.json` and `data/mission-pack-registry.json` | A reusable role-template and policy configuration, not a running agent |
@@ -76,7 +76,7 @@ Key distinctions:
 - An AgentRole, MissionPack member, planned worker, or delegated request is not an AgentRun.
 - A DelegationRequest's `AUTHORIZED` state records MYLUFT's decision; it does not prove the host spawned the child.
 - KnowledgeSource is the source metadata anchor; EvidenceRecord points to its source ID and locator; KnowledgeRecord aggregates evidence/source links without duplicating edition and rights metadata.
-- Rights status `UNKNOWN`, `RESTRICTED`, or `PERMISSION_REQUIRED` must not be treated as permission to redistribute or commercially reuse source content.
+- `intended_uses` is mandatory and non-empty. Rights status `UNKNOWN`, `RESTRICTED`, or `PERMISSION_REQUIRED` must not be treated as permission to retain source text locally, redistribute, or commercially reuse source content. CC_LICENSE records require the exact license name, license URL and rights note.
 - GateEvaluations are immutable result records. A correction creates a new evaluation rather than rewriting the prior result.
 - Commit, push, CI, release, and deployment are distinct events. A green CI result is not proof of deployment.
 
