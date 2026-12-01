@@ -53,6 +53,21 @@ The normal work graph is:
 ```text
 Subject
   ├── SubjectBrief (versioned proposal; owner-accepted before execution)
+  └── Task (references the same Subject and an accepted SubjectBrief)
+       ├── EvidenceRecord IDs (optional Task evidence links)
+       ├── WorkOrder
+       │    └── AgentRun (only after real host spawn evidence)
+       ├── DelegationRequest
+       │    └── resulting WorkOrder (authorization is not a spawn)
+       ├── CriticFinding
+       ├── VerificationRun
+       ├── GateEvaluation
+       └── DeliveryRecord
+
+KnowledgeSource → EvidenceRecord → KnowledgeRecord
+```text
+Subject
+  ├── SubjectBrief (versioned proposal; owner-accepted before execution)
   └── Task (references the same Subject and an accepted SubjectBrief)\n       └── EvidenceRecord links\n\nKnowledgeSource → EvidenceRecord → KnowledgeRecord
        ├── WorkOrder
        │    └── AgentRun (only after real host spawn evidence)
@@ -71,7 +86,9 @@ Key distinctions:
 - Every Task must reference an existing `subject_id` and a `subject_brief_id` belonging to that same Subject. The referenced SubjectBrief must be `ACCEPTED` before the Task may move from `READY` to `CLAIMED`. This cross-record invariant is enforced by runtime/transaction logic; Draft 2020-12 validation of one Task record cannot prove the referenced records exist, match, or have the required status.
 - A WorkOrder may be `READY` before an agent exists. It may become `ACTIVE` only when linked to an AgentRun with host evidence.
 - An AgentRole, MissionPack member, planned worker, or delegated request is not an AgentRun.
-- A DelegationRequest's `AUTHORIZED` state records MYLUFT's decision; it does not prove the host spawned the child.\n- KnowledgeSource is the source metadata anchor; EvidenceRecord points to its source ID and locator; KnowledgeRecord aggregates evidence/source links without duplicating edition and rights metadata.\n- Rights status `UNKNOWN`, `RESTRICTED`, or `PERMISSION_REQUIRED` must not be treated as permission to redistribute or commercially reuse source content.
+- A DelegationRequest's `AUTHORIZED` state records MYLUFT's decision; it does not prove the host spawned the child.
+- KnowledgeSource is the source metadata anchor; EvidenceRecord points to its source ID and locator; KnowledgeRecord aggregates evidence/source links without duplicating edition and rights metadata.
+- Rights status `UNKNOWN`, `RESTRICTED`, or `PERMISSION_REQUIRED` must not be treated as permission to redistribute or commercially reuse source content.
 - GateEvaluations are immutable result records. A correction creates a new evaluation rather than rewriting the prior result.
 - Commit, push, CI, release, and deployment are distinct events. A green CI result is not proof of deployment.
 
