@@ -28,15 +28,12 @@ If an overview and a schema disagree, do not choose the more convenient statemen
 | DelegationRequest | `schemas/delegation-request.schema.json` | A request for MYLUFT to authorize, reject, or narrow a child WorkOrder |
 | ProtectionCase | `schemas/protection-case.schema.json` | Authority, protected interests, safeguards, evidence, verification, and residual risk |
 | GateEvaluation | `schemas/gate-evaluation.schema.json` | One immutable result for one assurance checkpoint |
-| KnowledgeSource | `schemas/knowledge-source.schema.json` | Versioned source/edition/rights record; review lifecycle uses status |
-| EvidenceRecord | `schemas/evidence-record.schema.json` | Versioned claim/observation; review lifecycle uses review_status |
-| KnowledgeRecord | `schemas/knowledge-record.schema.json` | Versioned knowledge summary; review lifecycle uses review_status |
+| KnowledgeSource | `schemas/knowledge-source.schema.json` | Versioned source/edition/rights record with rights and intended-use metadata, scripture identity where applicable, and review provenance |
+| EvidenceRecord | `schemas/evidence-record.schema.json` | Versioned claim or observation linked to a KnowledgeSource ID and exact locator, with confidence, limitations, and review status |
+| KnowledgeRecord | `schemas/knowledge-record.schema.json` | Versioned source-based, user-supplied, or derived knowledge item with explicit provenance links and review status |
 | CriticFinding | `schemas/critic-finding.schema.json` | An evidence-backed finding and its disposition |
 | VerificationRun | `schemas/verification-run.schema.json` | An observed verification command/result tied to an exact commit SHA |
 | DeliveryRecord | `schemas/delivery-record.schema.json` | Separate evidence for commit, push, CI, and release state |
-| KnowledgeSource | `schemas/knowledge-source.schema.json` | Canonical source type (including CI runs, test logs, commits and datasets), scripture/edition/language identity where applicable, locator, mandatory rights status/intended uses, retrieval, license identity and review metadata |
-| EvidenceRecord | `schemas/evidence-record.schema.json` | A claim or observation linked to one KnowledgeSource and exact locator |
-| KnowledgeRecord | `schemas/knowledge-record.schema.json` | A versioned summary with explicit source-based, user-supplied, or derived provenance |
 | MissionPack | `schemas/mission-pack.schema.json` and `data/mission-pack-registry.json` | A reusable role-template and policy configuration; full-swarm worker threshold is a minimum, not evidence of running agents |
 | AgentRole | `data/asmaul-husna-role-registry.json` | A reusable functional role template, not an AgentRun |
 
@@ -103,7 +100,7 @@ The canonical state vocabulary and allowed transition graph live only in `data/l
 
 **Protection Preflight is a gate/activity, not a Subject lifecycle status.** For material protection work it must complete before Mission Pack activation or the relevant execution transition. Its outcome and evidence belong in the Protection Case and applicable GateEvaluations.
 
-Knowledge provenance review follows NEEDS_REVIEW → VERIFIED/DISPUTED/UNKNOWN. DISPUTED and UNKNOWN may return to NEEDS_REVIEW when a new review version is created; VERIFIED is immutable and terminal for that version. UNKNOWN requires a review note.
+Knowledge provenance review follows NEEDS_REVIEW → VERIFIED/DISPUTED/UNKNOWN for KnowledgeSource, EvidenceRecord, and KnowledgeRecord. DISPUTED and UNKNOWN may return to NEEDS_REVIEW only through a new review version that preserves the prior record; VERIFIED is immutable and terminal for that version. UNKNOWN requires an explanatory review note.
 
 A JSON Schema validates an individual record's shape and recognized status. The runtime must still enforce allowed transitions, authorization, identity, transition history, aggregate invariants, and cross-record reference resolution (including Task-to-Subject/SubjectBrief matching and EvidenceRecord/KnowledgeRecord source/evidence IDs).
 

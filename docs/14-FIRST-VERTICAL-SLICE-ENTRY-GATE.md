@@ -6,7 +6,7 @@
 
 This is an evidence-based readiness assessment, not a decision made on behalf of ROCKSOUL. No Stage 2 implementation may begin until the human owner records an explicit GO decision for a defined Subject in Focus.
 
-**Reviewed against main:** `58a593f10d2d913a230261e2c018fecd07026e94`  
+**Reviewed against main:** `14e99e99d96d8d021ae53f91be6baa45df46ef76`  
 **Review date:** 2026-12-01
 
 ## 1. Purpose and boundary
@@ -34,18 +34,33 @@ The following workstreams are closed in GitHub:
 | W09 — Asmaul Husna provenance and orthography | #15 | PR #23 | 35 tests; 929/929 checks |
 | W10 — First Vertical Slice readiness gate | #16 | PR #24 | 36 tests; 936/936 checks |
 
+### Contract hardening merged after W10
+
+These follow-up PRs strengthen the same blueprint contracts; they do not add runtime implementation or authorize Stage 2.
+
+| Follow-up | PR | Scope | Verification evidence |
+|---|---:|---|---|
+| SubjectBrief identity/lifecycle and full-swarm lower bound | #29 | SubjectBrief own lifecycle; `FULL_BATTERIES_SWARM` accepts 10+ primary runs | PR run #70 and main run #71 passed |
+| Task-to-accepted-SubjectBrief traceability | #30 | Required Subject/Brief/risk links and `READY → CLAIMED` guard | PR run #74 and main run #75 passed |
+| Knowledge/evidence provenance | #31 | Rights/intended-use requirements; EvidenceRecord and KnowledgeRecord schemas | PR run #77 and main run #78 passed |
+| Evidence references and swarm bounds | #32 | EvidenceRecord ID semantics; Mission Pack swarm minimum is a lower bound | PR run #79 and main run #80 passed |
+| Scripture source identity | #33 | Scripture-specific sources require scripture ID, edition ID, and language | PR run #81 and main run #82 passed |
+| Knowledge provenance review lifecycle | #34 | Versioned source/evidence/knowledge records; canonical review state machines | Merge is present on current `main`; exact-SHA CI status was not returned by the connected status/workflow queries in this refresh |
+
 PR #20, #21 and #22 were already merged into `main` when the earlier gate was prepared; their merged state and successful CI runs were independently checked. Do not attribute those three PRs to the author of that earlier document.
 
-PRs #17–#25 and #27–#28 are confirmed merged into `main`. PR #27 added the Stage 1 host-discovery record (issue #26), linked from README and the roadmap. Issue #26 remains open because the actual local workspace/agent host and first Subject selection still require owner input. The phase controller #6 and readiness issue #16 are open. Issue #16 was deliberately reopened because its owner-only acceptance actions remain pending; closing an issue is not evidence of a human GO decision.
+PRs #17–#25 and #27–#28 are confirmed merged into `main`. PRs #29–#34 are also present on `main` and provide the follow-up contract hardening listed above. PR #27 added the Stage 1 host-discovery record (issue #26), linked from README and the roadmap. Issue #26 remains open because the actual local workspace/agent host and first Subject selection still require owner input. The phase controller #6 and readiness issue #16 are open. Issue #16 was deliberately reopened because its owner-only acceptance actions remain pending; closing an issue is not evidence of a human GO decision.
 
-The latest observed validation workflow on the current `main` commit at this audit was successful: [run #69](https://github.com/trainer000001-ctrl/Thebatteries-EmpireOfTheLight/actions/runs/46657668122), commit `58a593f10d2d913a230261e2c018fecd07026e94`, conclusion `success`, 2026-12-01. PR #27 also passed in [run #66](https://github.com/trainer000001-ctrl/Thebatteries-EmpireOfTheLight/actions/runs/46657231203), and PR #28 passed in its PR validation before merge. This confirms the observed repository validation, not runtime readiness.
+Before the follow-up contract series, main run #69 passed on `58a593f10d2d913a230261e2c018fecd07026e94`. PR/main validation then passed for PRs #29–#33 (runs #70–#82 as itemized above). Current `main` is now `14e99e99d96d8d021ae53f91be6baa45df46ef76` after PR #34. The connected status query and commit-workflow lookup returned no status/workflow records for this exact SHA in this refresh. Therefore, run #82 is the latest verified green main run surfaced here, but it is on predecessor SHA `1360f4dfc0679c05c3a2e39fc9c4d6aeac8ad98f`; do not claim the current SHA is CI-green until exact-SHA validation is observed. This is a documentation/contract readiness statement, not runtime readiness.
 
 ## 3. Repository governance — current evidence and limitations
 
-### 3.1 What was observed on 2026-12-01
+### 3.1 Last directly verified repository-governance snapshot
+
+The settings evidence below was captured against the earlier baseline commit `58a593f10d2d913a230261e2c018fecd07026e94` on 2026-12-01. This refresh did not obtain a newer ruleset/protection read; treat effective `main` protection as **UNVERIFIED** until the owner checks the repository settings directly.
 
 - The repository default branch is `main`, at commit `58a593f10d2d913a230261e2c018fecd07026e94`.
-- The branch listing contained 18 refs: `main`, 16 branches whose PRs are confirmed merged, and one unmatched Asmaul Husna provenance branch retained for review.
+- At the earlier `58a593f...` snapshot, the branch listing contained 18 refs. After PRs #29–#34, the current branch listing contains 25 refs: `main` plus 24 non-main refs. The 16 merged-PR refs in the baseline inventory below are joined by six additional merged PR refs (#29–#34); two unmatched refs remain pending review.
 - GitHub's repository rulesets endpoint returned an empty array.
 - GitHub's branch listing reported `protected: false` for every listed branch, including `main`.
 - The detailed branch-protection endpoint for `main` returned HTTP 403 (`Resource not accessible by integration`). Therefore, effective protection details could not be read.
@@ -53,7 +68,7 @@ The latest observed validation workflow on the current `main` commit at this aud
 - There were no open pull requests at the time of this audit.
 - The connected GitHub toolset available for this audit exposes branch listing and read operations, but no branch-ref deletion action and no ruleset/branch-protection write action. No branch was deleted and no repository setting was changed during this audit.
 
-**Conclusion:** `main` is not verified as protected. The observed rulesets list is empty and branch metadata reports `protected: false`; do not describe `main` as protected until the owner configures and verifies the effective settings in GitHub.
+**Conclusion:** `main` is not verified as protected. The last directly observed rulesets list was empty and branch metadata reported `protected: false`; the detailed protection read returned 403. This refresh could not re-read the effective settings, so do not describe `main` as protected until the owner configures and verifies the effective rules in GitHub.
 
 ### 3.2 Required owner action for `main`
 
@@ -75,7 +90,7 @@ After saving, the owner must revisit the ruleset page and verify it is Active an
 
 ### 3.3 Confirmed merged branch refs — cleanup candidates
 
-The following 16 non-main branch refs each match the exact head SHA of a pull request that GitHub confirms as merged. No later commit exists on these branch refs beyond the corresponding PR head. They are therefore stale PR-head refs and are eligible for deletion after confirming no external automation or local workflow depends on them.
+The following 16 non-main branch refs were matched to confirmed merged PRs in the earlier baseline audit. They are the original cleanup set. Six later merged PR refs (#29–#34) are listed separately below. All 22 merged-PR head refs are cleanup candidates only; deletion remains an owner/admin action and must not be performed without checking dependencies.
 
 | Branch | Merged PR | Merge commit |
 |---|---:|---|
@@ -96,19 +111,35 @@ The following 16 non-main branch refs each match the exact head SHA of a pull re
 | `docs/stage-1-host-discovery` | #27 | `8b0855502a0973c4e1211f4113472e527f6629e5` |
 | `docs/readiness-current-snapshot` | #28 | `58a593f10d2d913a230261e2c018fecd07026e94` |
 
-The audit also confirmed that each current branch head SHA exactly matches the corresponding PR's recorded `head_sha`. The PRs were merged via merge commits; GitHub's ahead/behind comparison can report these old PR branches as divergent after squash-style integration. That divergence alone does not mean their merged changes are missing from `main`.
+#### Additional merged-PR refs added after the baseline inventory
+
+| Branch | Merged PR | Merge commit |
+|---|---:|---|
+| `docs-contract/subject-lifecycle-coherence` | #29 | `09d3717063a2b14418383761fc8b154997c98767` |
+| `docs-contract/task-subject-traceability` | #30 | `60a3bee9fbdd5503872d7b37e409781e26a4ea18` |
+| `docs-contract/knowledge-evidence-provenance` | #31 | `a037b85758a7602a67e5359a73f6304c7a9acd63` |
+| `docs-contract/evidence-reference-and-swarm-bounds` | #32 | `6d68fd4889a2755f57cbb2b38afd69dd78d7e81b` |
+| `docs-contract/scripture-source-identity` | #33 | `1360f4dfc0679c05c3a2e39fc9c4d6aeac8ad98f` |
+| `docs-contract/knowledge-record-review-lifecycle` | #34 | `14e99e99d96d8d021ae53f91be6baa45df46ef76` |
+
+The current branch search returned 25 refs (one `main` and 24 non-main). The 22 merged refs above are identified by their merged PRs; two non-main refs are unmatched and must be reviewed separately before any cleanup.
+
+The baseline audit confirmed that the 16 original branch heads matched their corresponding PR heads. The six later PR branches are recorded above by merge commit. The current inventory is a count of refs, not permission to delete them; verify each branch's current head and dependencies in GitHub before cleanup. GitHub's ahead/behind comparison can report old PR branches as divergent after merge commits; divergence alone does not mean their changes are missing from `main`.
 
 **Cleanup execution status:** deletion has not been performed. The connected GitHub actions available to this audit do not expose branch-ref deletion. The owner can remove the 16 confirmed merged refs from the repository's **Branches** page after reviewing the table above. Keep `main`.
 
-### 3.4 Unmatched branch — preserve pending review
+### 3.4 Unmatched branches — preserve pending review
 
-One non-main branch is not the head of any pull request found in the repository's PR history:
+Two non-main refs in the current branch inventory are not mapped to the merged PRs listed above:
 
 | Branch | Current head | Observed content | Decision |
 |---|---|---|---|
-| `data/asmaul-husna-reference-provenance` | `c616c605e72fa1ff63079c887f8f70f170067367` | An alternative provenance model, a separate reference schema, and source observations for role entries #48 and #65. | **PRESERVE — do not delete or merge automatically.** |
+| `data/asmaul-husna-reference-provenance` | `c616c605e72fa1ff63079c887f8f70f170067367` (last baseline observation) | An alternative provenance model, a separate reference schema, and source observations for role entries #48 and #65. | **PRESERVE — do not delete or merge automatically.** |
+| `docs-contract/knowledge-review-lifecycle` | Not retrieved in this refresh | A second review-lifecycle work branch not mapped to merged PR #34; its changes have not been compared file-by-file in this audit. | **PRESERVE pending diff review — do not delete automatically.** |
 
-This branch is not identical to merged PR #23. PR #23 established a source-qualified Arabic orthography and transliteration model for all 99 entries. The unmatched branch contains a different research/selection approach for #48 and #65, including source observations not represented in the same form on `main`. A human owner should decide whether any of that research should be intentionally reconciled into the canonical registry. Until then, retain this branch as a review source.
+The Asmaul Husna branch is not identical to merged PR #23. PR #23 established a source-qualified Arabic orthography and transliteration model for all 99 entries. The unmatched branch contains a different research/selection approach for #48 and #65, including source observations not represented in the same form on `main`. A human owner should decide whether any of that research should be intentionally reconciled into the canonical registry.
+
+The second unmatched review-lifecycle branch may overlap with merged PR #34, but overlap is not sufficient proof that every unique change is superseded. Compare its complete diff against `main` before deciding whether to archive, retain, or delete it.
 
 ### 3.5 Branch policy from this point forward
 
@@ -130,7 +161,7 @@ All items below must be checked with evidence before Stage 2:
 - [ ] No unresolved P0/P1 finding blocks the chosen Subject.
 - [ ] Required schemas, regression tests, and repository validator pass on the exact `main` commit selected for Stage 2.
 - [ ] The effective `main` ruleset/branch protection is verified Active, including required PR and CI rules, force-push blocking, and deletion restrictions.
-- [ ] The 16 merged branch refs listed above have been deleted after confirming no dependency; the unmatched Asmaul Husna provenance branch has an explicit retain/reconcile/discard decision.
+- [ ] The 22 merged-PR branch refs listed above have been deleted after confirming no dependency; both unmatched branches have explicit retain/reconcile/discard decisions.
 - [ ] Portable and repository-specific instruction hierarchy remains aligned.
 
 ### Stage 1 — actual workspace and host discovery
@@ -160,7 +191,7 @@ All items below must be checked with evidence before Stage 2:
 
 **Current state:** `NO-GO — OWNER ACTION REQUIRED`
 
-**Why:** the `main` ruleset is not configured/verified; 16 stale merged-PR refs are identified but not yet deleted; the unmatched Asmaul Husna provenance branch requires an explicit disposition; no first Subject in Focus or human GO decision has been recorded in this repository.
+**Why:** effective `main` protection remains unverified; 22 merged-PR refs are identified but not deleted; two unmatched branches require explicit review/disposition; the current `main` SHA has no exact-SHA validation evidence surfaced in this refresh; no first Subject in Focus or human GO decision has been recorded in this repository.
 
 The state may change only through an updated evidence record and an explicit human-owner decision. This document deliberately does not sign a GO on the owner's behalf.
 
@@ -170,8 +201,8 @@ The state may change only through an updated evidence record and an explicit hum
 | Approved scope/version | Pending |
 | Ruleset name and Active status | Pending owner verification |
 | Required status check | Pending owner verification |
-| 16 merged branch refs deleted | Pending owner action |
-| Unmatched Asmaul Husna provenance branch disposition | Pending owner review |
+| 22 merged-PR branch refs deleted | Pending owner action |
+| Two unmatched branch refs dispositioned | Pending owner review |
 | Decision | NO-GO — OWNER ACTION REQUIRED |
 | Decision owner | Pending |
 | Decision date | Pending |
