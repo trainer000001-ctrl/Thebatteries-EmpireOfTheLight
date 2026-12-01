@@ -31,6 +31,7 @@ Seek what matters and what threatens it. Expose root causes. Dismantle harmful m
 9. [Angelic Gate Assurance](docs/12-ANGELIC-GATE-ASSURANCE.md).
 10. [First Vertical Slice Entry Gate](docs/14-FIRST-VERTICAL-SLICE-ENTRY-GATE.md) — readiness evidence, repository governance, and human GO/NO-GO.
 11. [Stage 1 Host Discovery](docs/15-STAGE-1-HOST-DISCOVERY.md) — verified GitHub integration capabilities, local-host unknowns, architecture options, and first Subject candidate.
+12. [Contract Catalog](docs/16-CONTRACT-CATALOG.md) — canonical aggregate map, lifecycle ownership, execution-mode semantics, versioning, and contract change policy.
 
 ## Collaborative pillars
 
