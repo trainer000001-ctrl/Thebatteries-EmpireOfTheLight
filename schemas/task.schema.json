@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:the-subject:schema:task:2.0.0",
+  "$id": "urn:the-subject:schema:task:2.1.0",
   "title": "THE SUBJECT Task",
   "type": "object",
   "additionalProperties": false,
@@ -176,6 +176,15 @@
     "cancellation_reason": {
       "type": "string",
       "minLength": 1
+    },
+    "evidence_record_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "References to EvidenceRecord records supporting or contextualizing this Task."
     }
   },
   "allOf": [

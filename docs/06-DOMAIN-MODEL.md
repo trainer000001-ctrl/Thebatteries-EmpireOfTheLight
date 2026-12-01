@@ -33,7 +33,7 @@ pack_id, version, mission_profile, role_ids, required_gates, allowed_tools, dele
 - AgentRun status: QUEUED, ACTIVE, COMPLETED, FAILED, INTERRUPTED, CANCELLED. A role template or planned worker alone cannot create an AgentRun.
 
 ### Task / WorkOrder
-Task: task_id, subject_id, subject_brief_id, title/goal, execution status, execution_mode, minimum_primary_actual_runs, acceptance_criteria, dependency_ids, owner, risk_level, critic_finding_ids, verification_run_ids, delivery_record_id, timestamps. Task execution status is separate from Subject lifecycle status. Every Task must reference an existing Subject and a SubjectBrief version belonging to that same Subject; the brief must be ACCEPTED before the Task can move from READY to CLAIMED.
+Task: task_id, subject_id, subject_brief_id, title/goal, execution status, execution_mode, minimum_primary_actual_runs, acceptance_criteria, dependency_ids, owner, risk_level, evidence_record_ids, critic_finding_ids, verification_run_ids, delivery_record_id, timestamps. Task execution status is separate from Subject lifecycle status. Every Task must reference an existing Subject and a SubjectBrief version belonging to that same Subject; the brief must be ACCEPTED before the Task can move from READY to CLAIMED.
 WorkOrder: work_order_id, task_id, accountable_owner_id, role_id, team_id, actual_agent_run_id (nullable until a real run is linked), parent_agent_run_id, delegation_depth, pack_id, objective, scope/owned resources, allowed tools, dependency_ids, acceptance_criteria, evidence_required, resource_budget, status.
 
 A WorkOrder is a bounded assignment and may exist before a worker is spawned. `role_id` identifies the reusable job template; `actual_agent_run_id` is a nullable reference to a separate AgentRun ledger record. The old ambiguous `agent_id` and `agent_run_id` WorkOrder fields are not canonical.
@@ -44,7 +44,7 @@ delegation_id, task_id, parent_agent_run_id, requested_role_id/team_id, objectiv
 A DelegationRequest is only a request. MYLUFT decides AUTHORIZED, REJECTED, or NARROWED; it does not prove a child AgentRun has been spawned. Scope may only stay equal where justified or become narrower, never broader than parent authority.
 
 ### GateEvaluation
-gate_evaluation_id, subject_id, task_id, gate_id, owner, reviewer, status, evidence_refs, findings, disposition, disposition_authority, not_applicable_reason, block_reason, evaluated_at. PASS requires reviewer and non-empty evidence. CONDITIONAL also requires an authorized mitigation/disposition. FAIL requires evidence, findings and disposition. BLOCKED requires a reason. NOT_APPLICABLE requires reviewer and a non-empty rationale. Reviewer independence from owner is an identity/runtime check, not a JSON Schema guarantee. GateEvaluations are immutable result records; corrections create a new evaluation ID.
+evaluation_id, subject_id, task_id, gate_id, owner, reviewer, status, evidence, finding_ids, disposition, disposition_authority, not_applicable_reason, block_reason, evaluated_at. Each entry in evidence is an evidence reference or EvidenceRecord ID. PASS requires reviewer and non-empty evidence. CONDITIONAL also requires an authorized mitigation/disposition. FAIL requires evidence, findings and disposition. BLOCKED requires a reason. NOT_APPLICABLE requires reviewer and a non-empty rationale. Reviewer independence from owner is an identity/runtime check, not a JSON Schema guarantee. GateEvaluations are immutable result records; corrections create a new evaluation ID.
 
 ### CriticFinding
 finding_id, task_id, severity, summary, affected_scope, evidence_refs, recommended_fix, owner, status, reviewer, disposition, disposition_reason, reviewed_at, resolved_at.
@@ -55,9 +55,16 @@ verification_run_id, target_type/target_id, command, environment, exact commit_s
 ### DeliveryRecord
 delivery_id, task_id, exact commit_sha, remote, branch, push_status, ci_state, timestamps and observed workflow/release references. A commit, push, CI result and deployment are distinct events.
 
-### EvidenceRecord / KnowledgeRecord
-EvidenceRecord: evidence_id, claim, source_type, source_url, publisher, published_at, retrieved_at, edition, locator, license, confidence, limitations, review_status.
-KnowledgeRecord: knowledge_id, category, identifier, content_or_summary, source_records, review_status, version, created_by, updated_at. Categories include scripture, textual_witness, hadith, tafsir, prophetic_legacy, angelic_reference, asmaul_husna, user_reflection, scholarly_note.
+### KnowledgeSource
+source_id, source_type (including scripture/research sources and CI runs, test logs, commits, internal artifacts and datasets), title, scripture_id (when applicable), edition_id, language, translator_or_editor, publisher, published_at, locator, url, retrieved_at, rights_status, intended_uses (mandatory/non-empty), license_name/license_url/rights_note, status, checked_at, reviewed_by, review_note, confidence.
+
+KnowledgeSource is the canonical source/edition/rights record. `rights_status` and a non-empty `intended_uses` list are mandatory. UNKNOWN is an explicit state, not permission to retain source text locally, redistribute, or use commercially. Online sources require `retrieved_at`. VERIFIED and DISPUTED records require a reviewer and checked timestamp. CC_LICENSE requires exact license name, license URL and rights note.
+
+### EvidenceRecord
+evidence_id, subject_id/task_id (optional), claim, evidence_kind, relation_to_claim, source_id, locator, confidence, limitations, corroborating_evidence_ids, review_status, created_by, created_at, version, reviewed_by/reviewed_at/review_note. An EvidenceRecord references a KnowledgeSource by `source_id` and identifies an exact locator within that source edition. It stores the claim/observation and review, not a duplicate copy of publisher, license, edition or source URL. Avoid storing long copyrighted passages; preserve the locator and a concise claim instead.
+
+### KnowledgeRecord
+knowledge_id, category, identifier, title, content_or_summary, provenance_kind, source_record_ids, evidence_record_ids, review_status, version, created_by/created_at, updated_at, reviewed_by/reviewed_at/review_note, origin_note, limitations, interpretation_notes, disagreement_notes. Categories include scripture, textual_witness, hadith, tafsir, prophetic_legacy, angelic_reference, asmaul_husna, user_reflection, scholarly_note, research_summary and technical_reference. Source-based records link source IDs; derived analysis links evidence IDs; user-supplied records state their origin. VERIFIED requires review metadata and evidence references.
 
 ## 2. State machines and transitions
 
@@ -117,7 +124,7 @@ PASS, CONDITIONAL, FAIL, BLOCKED and NOT_APPLICABLE are immutable evaluation out
 ## 5. Runtime-only invariants and future enforcement
 
 - One active owner per WorkOrder, dependency DAG acyclicity, parent/child completion, budget aggregation, actual host capacity, identity uniqueness, and transition-history authorization require runtime/transaction enforcement.
-- JSON Schema validates one record's shape; it cannot prove that subject_id/subject_brief_id resolve, that the brief is ACCEPTED and belongs to the same Subject, that a host actually spawned a worker, or that a person has legal authority. Runtime/transaction checks must enforce these cross-record invariants.
+- JSON Schema validates one record's shape; it cannot prove that subject_id/subject_brief_id resolve, that the brief is ACCEPTED and belongs to the same Subject, that source_id/source_record_ids/evidence_record_ids resolve, that a host actually spawned a worker, or that a person has legal authority. Runtime/transaction checks must enforce these cross-record invariants.
 - The application/runtime is not implemented in this repository; these are contract requirements, not a claim of live enforcement.
 
 ## 6. Retention and privacy

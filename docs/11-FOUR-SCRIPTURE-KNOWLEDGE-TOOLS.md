@@ -102,7 +102,9 @@ Authentic Sunnah is not a fifth revealed book. Each hadith record must include c
 
 - `data/scripture-register.json`: order, source priority and access notes.
 - `data/scripture-tools-registry.json`: provider catalogue and proposed tool contracts.
-- `schemas/knowledge-source.schema.json`: source record shape.
+- `schemas/knowledge-source.schema.json`: canonical source/edition/rights/review record, including technical evidence types such as CI runs, test logs, commits, and measurement datasets.
+- `schemas/evidence-record.schema.json`: a concise claim/observation tied to a KnowledgeSource ID and exact locator.
+- `schemas/knowledge-record.schema.json`: versioned knowledge summary linked to source and evidence records.
 - `docs/03-KNOWLEDGE-GOVERNANCE.md`: general provenance policy.
 
 **Status:** Source guidance and adapter design only. Provider credentials, live API clients, local corpus ingestion, and publication workflow have not yet been implemented.

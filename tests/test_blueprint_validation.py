@@ -92,6 +92,7 @@ def schema_samples():
             "acceptance_criteria": ["All references resolve."],
             "critic_finding_ids": [],
             "verification_run_ids": [],
+            "evidence_record_ids": [],
             "work_order_ids": [],
             "agent_run_ids": [],
         },
@@ -147,9 +148,53 @@ def schema_samples():
             "source_id": "SRC-1",
             "source_type": "repository",
             "title": "Example repository",
+            "publisher": "GitHub",
             "locator": "README.md",
+            "url": "https://github.com/example/project",
+            "retrieved_at": "2026-01-01T00:00:00Z",
+            "rights_status": "UNKNOWN",
+            "intended_uses": ["metadata_cataloguing", "citation"],
             "status": "VERIFIED",
+            "checked_at": "2026-01-01T00:01:00Z",
+            "reviewed_by": "research-reviewer",
+            "review_note": "Repository identity and locator were checked."
         },
+        "evidence-record.schema.json": {
+            "evidence_id": "EV-1",
+            "claim": "The README identifies the repository's setup instructions.",
+            "evidence_kind": "document_reference",
+            "relation_to_claim": "SUPPORTS",
+            "source_id": "SRC-1",
+            "locator": "README.md#installation",
+            "confidence": 0.95,
+            "limitations": ["Only the README section was inspected."],
+            "review_status": "VERIFIED",
+            "created_by": "research-agent",
+            "created_at": "2026-01-01T00:02:00Z",
+            "version": 1,
+            "reviewed_by": "independent-reviewer",
+            "reviewed_at": "2026-01-01T00:03:00Z",
+            "review_note": "The claim is narrowly supported by the referenced section."
+        },
+        "knowledge-record.schema.json": {
+            "knowledge_id": "KN-1",
+            "category": "technical_reference",
+            "identifier": "repository-installation",
+            "title": "Repository installation reference",
+            "content_or_summary": "The repository README contains installation instructions.",
+            "provenance_kind": "source_based",
+            "source_record_ids": ["SRC-1"],
+            "evidence_record_ids": ["EV-1"],
+            "review_status": "VERIFIED",
+            "version": 1,
+            "created_by": "knowledge-curator",
+            "created_at": "2026-01-01T00:04:00Z",
+            "updated_at": "2026-01-01T00:04:00Z",
+            "reviewed_by": "independent-reviewer",
+            "reviewed_at": "2026-01-01T00:05:00Z",
+            "review_note": "Summary matches the source-backed evidence."
+        },
+
         "subject-brief.schema.json": {
             "subject_brief_id": "BRIEF-1",
             "subject_id": "SUBJECT-1",
@@ -606,8 +651,9 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
             invalid.pop(field)
             with self.subTest(field=field), self.assertRaises(ValidationError):
                 validator.validate(invalid)
-        self.assertEqual(schema["$id"], "urn:the-subject:schema:task:2.0.0")
+        self.assertEqual(schema["$id"], "urn:the-subject:schema:task:2.1.0")
         self.assertTrue({"subject_id", "subject_brief_id", "risk_level"} <= set(schema["required"]))
+        self.assertIn("evidence_record_ids", schema["properties"])
 
     def test_protection_preflight_is_a_gate_not_a_subject_status(self):
         subject_schema = json.loads((SCHEMA_DIR / "subject.schema.json").read_text(encoding="utf-8"))
@@ -641,6 +687,99 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         without_risk.pop("risk_level")
         with self.assertRaises(ValidationError):
             validator.validate(without_risk)
+
+    def test_knowledge_source_requires_rights_and_review_provenance(self):
+        schema = json.loads((SCHEMA_DIR / "knowledge-source.schema.json").read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+        source = schema_samples()["knowledge-source.schema.json"]
+        validator.validate(source)
+        missing_rights = dict(source)
+        missing_rights.pop("rights_status")
+        with self.assertRaises(ValidationError):
+            validator.validate(missing_rights)
+        missing_intended_use = dict(source)
+        missing_intended_use.pop("intended_uses")
+        with self.assertRaises(ValidationError):
+            validator.validate(missing_intended_use)
+        empty_intended_use = dict(source)
+        empty_intended_use["intended_uses"] = []
+        with self.assertRaises(ValidationError):
+            validator.validate(empty_intended_use)
+        missing_review = dict(source)
+        missing_review.pop("reviewed_by")
+        with self.assertRaises(ValidationError):
+            validator.validate(missing_review)
+        missing_retrieval = dict(source)
+        missing_retrieval.pop("retrieved_at")
+        with self.assertRaises(ValidationError):
+            validator.validate(missing_retrieval)
+        for prohibited_use in ("summary", "short_quotation", "retain_source_text_locally", "redistribution", "commercial_use"):
+            unknown_rights_use = dict(source)
+            unknown_rights_use["intended_uses"] = [prohibited_use]
+            with self.subTest(prohibited_use=prohibited_use), self.assertRaises(ValidationError):
+                validator.validate(unknown_rights_use)
+        scripture_source = dict(source)
+        scripture_source["scripture_id"] = "quran"
+        with self.assertRaises(ValidationError):
+            validator.validate(scripture_source)
+        missing_cc_license = dict(source)
+        missing_cc_license.update({"rights_status":"CC_LICENSE","rights_note":"Creative Commons terms"})
+        missing_cc_license.pop("license_url", None)
+        with self.assertRaises(ValidationError):
+            validator.validate(missing_cc_license)
+        missing_cc_name = dict(source)
+        missing_cc_name.update({"rights_status":"CC_LICENSE","license_url":"https://creativecommons.org/licenses/by/4.0/","rights_note":"Creative Commons terms"})
+        with self.assertRaises(ValidationError):
+            validator.validate(missing_cc_name)
+        valid_cc = dict(source)
+        valid_cc.update({
+            "rights_status":"CC_LICENSE",
+            "license_name":"Creative Commons Attribution 4.0 International",
+            "license_url":"https://creativecommons.org/licenses/by/4.0/",
+            "rights_note":"Attribution is required."
+        })
+        validator.validate(valid_cc)
+        disputed = dict(source)
+        disputed["status"] = "DISPUTED"
+        validator.validate(disputed)
+
+    def test_evidence_record_requires_a_source_locator_and_review_evidence(self):
+        schema = json.loads((SCHEMA_DIR / "evidence-record.schema.json").read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+        evidence = schema_samples()["evidence-record.schema.json"]
+        validator.validate(evidence)
+        for field in ("source_id", "locator", "reviewed_by", "reviewed_at"):
+            invalid = dict(evidence)
+            invalid.pop(field)
+            with self.subTest(field=field), self.assertRaises(ValidationError):
+                validator.validate(invalid)
+        self.assertIn("source_id", schema["required"])
+
+    def test_knowledge_record_requires_explicit_provenance_by_kind(self):
+        schema = json.loads((SCHEMA_DIR / "knowledge-record.schema.json").read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+        record = schema_samples()["knowledge-record.schema.json"]
+        validator.validate(record)
+        source_based = dict(record)
+        source_based.pop("source_record_ids")
+        with self.assertRaises(ValidationError):
+            validator.validate(source_based)
+        derived = dict(record)
+        derived["provenance_kind"] = "derived_analysis"
+        derived.pop("evidence_record_ids")
+        with self.assertRaises(ValidationError):
+            validator.validate(derived)
+        user_supplied = dict(record)
+        user_supplied["provenance_kind"] = "user_supplied"
+        user_supplied["origin_note"] = "Supplied directly by the human owner."
+        validator.validate(user_supplied)
+        user_supplied.pop("origin_note")
+        with self.assertRaises(ValidationError):
+            validator.validate(user_supplied)
+        unreviewed_verified = dict(record)
+        unreviewed_verified.pop("reviewed_by")
+        with self.assertRaises(ValidationError):
+            validator.validate(unreviewed_verified)
 
     def test_task_rejects_unstructured_embedded_evidence_objects(self):
         schema = json.loads((SCHEMA_DIR / "task.schema.json").read_text(encoding="utf-8"))

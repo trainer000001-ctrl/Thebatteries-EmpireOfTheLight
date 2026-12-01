@@ -298,7 +298,7 @@ REQUIRED = [
     "data/mission-pack-registry.json", "data/angelic-gate-registry.json",
     "data/scripture-tools-registry.json",
     "schemas/agent-work-order.schema.json", "schemas/agent-run.schema.json", "schemas/delegation-request.schema.json", "schemas/task.schema.json",
-    "schemas/knowledge-source.schema.json", "schemas/subject-brief.schema.json",
+    "schemas/knowledge-source.schema.json", "schemas/evidence-record.schema.json", "schemas/knowledge-record.schema.json", "schemas/subject-brief.schema.json",
     "schemas/mission-pack.schema.json", "schemas/gate-evaluation.schema.json", "schemas/protection-case.schema.json",
     "data/protection-principles.json",
     "docs/13-PROTECTION-DOCTRINE.md",
