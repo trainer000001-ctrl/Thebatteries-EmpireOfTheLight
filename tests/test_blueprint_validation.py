@@ -147,6 +147,10 @@ def schema_samples():
         "knowledge-source.schema.json": {
             "source_id": "SRC-1",
             "source_type": "repository",
+            "version": 1,
+            "created_by": "research-agent",
+            "created_at": "2026-01-01T00:00:00Z",
+            "updated_at": "2026-01-01T00:00:00Z",
             "title": "Example repository",
             "publisher": "GitHub",
             "locator": "README.md",
@@ -729,6 +733,15 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         missing_rights.pop("rights_status")
         with self.assertRaises(ValidationError):
             validator.validate(missing_rights)
+        missing_version = dict(source)
+        missing_version.pop("version")
+        with self.assertRaises(ValidationError):
+            validator.validate(missing_version)
+        unknown_status_without_reason = dict(source)
+        unknown_status_without_reason["status"] = "UNKNOWN"
+        unknown_status_without_reason.pop("review_note")
+        with self.assertRaises(ValidationError):
+            validator.validate(unknown_status_without_reason)
         missing_intended_use = dict(source)
         missing_intended_use.pop("intended_uses")
         with self.assertRaises(ValidationError):
@@ -759,7 +772,7 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         scripture_source.pop("edition_id")
         with self.assertRaises(ValidationError):
             validator.validate(scripture_source)
-        self.assertEqual(schema["$id"], "urn:the-subject:schema:knowledge-source:3.0.0")
+        self.assertEqual(schema["$id"], "urn:the-subject:schema:knowledge-source:4.0.0")
         missing_cc_license = dict(source)
         missing_cc_license.update({"rights_status":"CC_LICENSE","rights_note":"Creative Commons terms"})
         missing_cc_license.pop("license_url", None)
@@ -792,6 +805,11 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(ValidationError):
                 validator.validate(invalid)
         self.assertIn("source_id", schema["required"])
+        unknown = dict(evidence)
+        unknown["review_status"] = "UNKNOWN"
+        unknown.pop("review_note")
+        with self.assertRaises(ValidationError):
+            validator.validate(unknown)
 
     def test_knowledge_record_requires_explicit_provenance_by_kind(self):
         schema = json.loads((SCHEMA_DIR / "knowledge-record.schema.json").read_text(encoding="utf-8"))
@@ -818,6 +836,11 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         unreviewed_verified.pop("reviewed_by")
         with self.assertRaises(ValidationError):
             validator.validate(unreviewed_verified)
+        unknown = dict(record)
+        unknown["review_status"] = "UNKNOWN"
+        unknown.pop("review_note")
+        with self.assertRaises(ValidationError):
+            validator.validate(unknown)
 
     def test_task_rejects_unstructured_embedded_evidence_objects(self):
         schema = json.loads((SCHEMA_DIR / "task.schema.json").read_text(encoding="utf-8"))
