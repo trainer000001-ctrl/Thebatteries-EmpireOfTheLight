@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:the-subject:schema:mission-pack:1.1.0",
+  "$id": "urn:the-subject:schema:mission-pack:1.2.0",
   "title": "THE SUBJECT Mission Pack",
   "type": "object",
   "additionalProperties": false,
@@ -87,8 +87,7 @@
     "full_swarm_minimum_primary_workers": {
       "type": "integer",
       "minimum": 10,
-      "maximum": 10,
-      "description": "Target actual primary runs only for FULL_BATTERIES_SWARM. STANDARD tasks may select fewer role templates and spawn fewer workers."
+      "description": "Minimum number of actual primary Agent Runs required when FULL_BATTERIES_SWARM is selected; this is a lower bound (10 or more), not an exact count or a claim that workers already exist."
     }
   }
 }
