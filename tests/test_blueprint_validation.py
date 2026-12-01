@@ -442,7 +442,7 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         with self.assertRaises(ValidationError):
             validator.validate(not_applicable)
 
-    def test_full_batteries_swarm_requires_ten_actual_primary_runs(self):
+    def test_full_batteries_swarm_requires_at_least_ten_actual_primary_runs(self):
         schema = json.loads((SCHEMA_DIR / "task.schema.json").read_text(encoding="utf-8"))
         validator = Draft202012Validator(schema)
         task = {
@@ -452,8 +452,10 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
             "owner": "human-owner",
             "execution_mode": "FULL_BATTERIES_SWARM",
             "minimum_primary_actual_runs": 10,
-            "acceptance_criteria": ["Ten real primary AgentRuns are evidenced."]
+            "acceptance_criteria": ["At least ten real primary AgentRuns are evidenced."]
         }
+        validator.validate(task)
+        task["minimum_primary_actual_runs"] = 12
         validator.validate(task)
         task["minimum_primary_actual_runs"] = 9
         with self.assertRaises(ValidationError):
@@ -473,12 +475,10 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         }
         validator.validate(task)
         task["minimum_primary_actual_runs"] = 9
+        validator.validate(task)
+        task["minimum_primary_actual_runs"] = 10
         with self.assertRaises(ValidationError):
             validator.validate(task)
-        task["minimum_primary_actual_runs"] = 10
-        validator.validate(task)
-        task["minimum_primary_actual_runs"] = 12
-        validator.validate(task)
 
     def test_mission_pack_templates_are_not_marked_as_worker_count(self):
         schema = json.loads((SCHEMA_DIR / "mission-pack.schema.json").read_text(encoding="utf-8"))
@@ -575,6 +575,16 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         subject_with_execution_state["status"] = "CLAIMED"
         with self.assertRaises(ValidationError):
             subject_validator.validate(subject_with_execution_state)
+
+    def test_protection_preflight_is_a_gate_not_a_subject_status(self):
+        subject_schema = json.loads((SCHEMA_DIR / "subject.schema.json").read_text(encoding="utf-8"))
+        subject_states = set(subject_schema["properties"]["status"]["enum"])
+        self.assertNotIn("PROTECTION_PREFLIGHT", subject_states)
+        for relative in ("AGENTS-PORTABLE.md", "docs/09-THE-SUBJECT-SYSTEM-BLUEPRINT.md"):
+            text = (REPO_ROOT / relative).read_text(encoding="utf-8")
+            self.assertIn("gate/activity, not a Subject status", text)
+        orchestration = (REPO_ROOT / "docs/02-ORCHESTRATION.md").read_text(encoding="utf-8")
+        self.assertIn("not a Subject lifecycle status", orchestration)
 
     def test_subject_brief_lifecycle_requires_explicit_human_acceptance(self):
         brief_schema = json.loads((SCHEMA_DIR / "subject-brief.schema.json").read_text(encoding="utf-8"))
