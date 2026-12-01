@@ -158,7 +158,9 @@ ROCKSOUL intent → Subject Brief → Moonwitness observation → Protection Pre
 
 ## 12. Lifecycle states
 
-`INTAKE`, `CONTEXT`, `DISCOVERY`, `PROTECTION_PREFLIGHT`, `RESEARCH`, `DECISION`, `READY`, `EXECUTING`, `INTEGRATING`, `REVIEW`, `VERIFIED`, `APPROVAL`, `DELIVERY`, `LEARNED`, `BLOCKED`, `CANCELLED`.
+Canonical lifecycle vocabularies are aggregate-specific and live in `data/lifecycle-registry.json`, with matching schema enums. Subject lifecycle states are `INTAKE`, `CONTEXT`, `DISCOVERY`, `RESEARCH`, `DECISION`, `READY`, `EXECUTING`, `INTEGRATING`, `REVIEW`, `VERIFIED`, `APPROVAL`, `DELIVERY`, `LEARNED`, `BLOCKED`, and `CANCELLED`. SubjectBrief, Task, WorkOrder, AgentRun, DelegationRequest, ProtectionCase, and GateEvaluation each have separate state machines.
+
+`PROTECTION_PREFLIGHT` is a gate/activity, not a Subject status. For material protection work it must complete before Pack activation or the relevant execution transition, with evidence in the Protection Case and applicable GateEvaluations.
 
 A builder's statement is not verification. Acceptance criteria and independent evidence control transitions.
 
@@ -176,7 +178,7 @@ A builder's statement is not verification. Acceptance criteria and independent e
 
 ## 14. First vertical slice
 
-Create a Subject in Focus and Subject Brief; discover host capability; identify relevant protected interests; create a bounded Protection Case where material; select GREENMAN or RAHMAH; create ten bounded primary work orders where real host capacity supports them; record actual agent runs; demonstrate MYLUFT-approved child delegation; run relevant gates; independently verify outcome; deliver via authorized Git/CI; archive source provenance and lessons.
+Create a Subject in Focus and Subject Brief; discover host capability; identify relevant protected interests; create a bounded Protection Case where material; select GREENMAN or RAHMAH; create bounded work orders for the selected execution mode (at least ten actual primary Agent Runs only when FULL_BATTERIES_SWARM is explicitly selected and host capacity/budget support it); record actual agent runs; demonstrate MYLUFT-approved child delegation; run relevant gates; independently verify outcome; deliver via authorized Git/CI; archive source provenance and lessons.
 
 The 99-role catalogue does not mean 99 concurrent processes. Ten child slots per parent are a cap, not a command to spawn ten children automatically.
 
