@@ -34,7 +34,7 @@ If an overview and a schema disagree, do not choose the more convenient statemen
 | KnowledgeSource | `schemas/knowledge-source.schema.json` | Canonical source type (including CI runs, test logs, commits and datasets), edition, locator, mandatory rights status/intended uses, retrieval, license identity and review metadata |
 | EvidenceRecord | `schemas/evidence-record.schema.json` | A claim or observation linked to one KnowledgeSource and exact locator |
 | KnowledgeRecord | `schemas/knowledge-record.schema.json` | A versioned summary with explicit source-based, user-supplied, or derived provenance |
-| MissionPack | `schemas/mission-pack.schema.json` and `data/mission-pack-registry.json` | A reusable role-template and policy configuration, not a running agent |
+| MissionPack | `schemas/mission-pack.schema.json` and `data/mission-pack-registry.json` | A reusable role-template and policy configuration; full-swarm worker threshold is a minimum, not evidence of running agents |
 | AgentRole | `data/asmaul-husna-role-registry.json` | A reusable functional role template, not an AgentRun |
 
 Additional canonical registries:
