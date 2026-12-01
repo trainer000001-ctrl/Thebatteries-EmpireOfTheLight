@@ -29,7 +29,7 @@
     "subject_brief_id": {
       "type": "string",
       "minLength": 1,
-      "description": "ID of the ACCEPTED SubjectBrief version authorizing this Task's scope."
+      "description": "ID of the SubjectBrief version that defines this Task's authorized scope; the runtime requires that version to be ACCEPTED before the Task is claimed."
     },
     "title": {
       "type": "string",
