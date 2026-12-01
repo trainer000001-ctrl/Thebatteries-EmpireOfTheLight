@@ -103,7 +103,8 @@ The canonical state vocabulary and allowed transition graph live only in `data/l
 
 **Protection Preflight is a gate/activity, not a Subject lifecycle status.** For material protection work it must complete before Mission Pack activation or the relevant execution transition. Its outcome and evidence belong in the Protection Case and applicable GateEvaluations.
 
-Knowledge provenance review follows NEEDS_REVIEW → VERIFIED/DISPUTED/UNKNOWN. DISPUTED and UNKNOWN may return to NEEDS_REVIEW when a new review version is created; VERIFIED is immutable and terminal for that version. UNKNOWN requires a review note.\n\nA JSON Schema validates an individual record's shape and recognized status. The runtime must still enforce allowed transitions, authorization, identity, transition history, aggregate invariants, and cross-record reference resolution (including Task-to-Subject/SubjectBrief matching and EvidenceRecord/KnowledgeRecord source/evidence IDs).
+Knowledge provenance review follows NEEDS_REVIEW → VERIFIED/DISPUTED/UNKNOWN. DISPUTED and UNKNOWN may return to NEEDS_REVIEW when a new review version is created; VERIFIED is immutable and terminal for that version. UNKNOWN requires a review note.\n
+A JSON Schema validates an individual record's shape and recognized status. The runtime must still enforce allowed transitions, authorization, identity, transition history, aggregate invariants, and cross-record reference resolution (including Task-to-Subject/SubjectBrief matching and EvidenceRecord/KnowledgeRecord source/evidence IDs).
 
 ## 5. Execution-mode contract
 
