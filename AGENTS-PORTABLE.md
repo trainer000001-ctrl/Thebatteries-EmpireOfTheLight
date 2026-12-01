@@ -394,8 +394,9 @@ Do not create one microservice per role, archive record, Pack, or gate. Keep one
 
 ROCKSOUL intent → Subject Brief → Moonwitness observation → Protection Preflight when material → mission governance → capability discovery → MYLUFT Pack selection → bounded work orders and dependency graph → Batteries execution → authorized delegation → integration and critic review → applicable ANGELIC GATE checkpoints → independent verification → human approval where required → authorized delivery → evidence archive and learning.
 
-Suggested lifecycle vocabulary:
-INTAKE → CONTEXT → DISCOVERY → PROTECTION_PREFLIGHT → RESEARCH → DECISION → READY → EXECUTING → INTEGRATING → REVIEW → VERIFIED → APPROVAL → DELIVERY → LEARNED, with BLOCKED and CANCELLED as explicit states.
+Canonical lifecycle vocabularies are aggregate-specific and must match the machine-readable contracts. The Subject lifecycle is INTAKE → CONTEXT → DISCOVERY → RESEARCH → DECISION → READY → EXECUTING → INTEGRATING → REVIEW → VERIFIED → APPROVAL (when required) → DELIVERY → LEARNED, with BLOCKED and CANCELLED as explicit states. SubjectBrief uses DRAFT, READY, BLOCKED, ACCEPTED and CANCELLED. Task and WorkOrder use READY, CLAIMED, ACTIVE, BLOCKED, REVIEW, ACCEPTED, FAILED and CANCELLED. AgentRun and DelegationRequest have separate state machines.
+
+**Protection Preflight is a gate/activity, not a Subject status.** For material protection work, complete it before Mission Pack activation or the relevant execution transition, and record its evidence in the Protection Case and applicable GateEvaluations.
 
 A builder's statement is not verification. Acceptance criteria and independent evidence control state transitions.
 
