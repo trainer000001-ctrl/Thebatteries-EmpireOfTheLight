@@ -231,7 +231,7 @@ def validate_lifecycle_contracts(lifecycle_doc):
     machines = lifecycle_doc.get("state_machines", [])
     aggregate_names = [machine.get("aggregate") for machine in machines]
     required_aggregates = {
-        "Subject", "Task", "WorkOrder", "AgentRun",
+        "Subject", "SubjectBrief", "Task", "WorkOrder", "AgentRun",
         "DelegationRequest", "ProtectionCase", "GateEvaluation"
     }
     check(set(aggregate_names) == required_aggregates and len(aggregate_names) == len(set(aggregate_names)),
