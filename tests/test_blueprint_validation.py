@@ -713,7 +713,7 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         missing_retrieval.pop("retrieved_at")
         with self.assertRaises(ValidationError):
             validator.validate(missing_retrieval)
-        for prohibited_use in ("retain_source_text_locally", "redistribution", "commercial_use"):
+        for prohibited_use in ("summary", "short_quotation", "retain_source_text_locally", "redistribution", "commercial_use"):
             unknown_rights_use = dict(source)
             unknown_rights_use["intended_uses"] = [prohibited_use]
             with self.subTest(prohibited_use=prohibited_use), self.assertRaises(ValidationError):
