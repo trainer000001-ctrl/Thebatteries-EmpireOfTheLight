@@ -157,8 +157,11 @@ def schema_samples():
             "owner": "human-owner",
             "scope": {"include": ["schemas/"], "exclude": ["runtime/"]},
             "acceptance_criteria": ["The schema checks pass."],
+            "decision_authority": ["human-owner"],
             "risk_level": "LOW",
             "status": "DRAFT",
+            "created_at": "2026-01-01T00:00:00Z",
+            "version": 1,
         },
         "mission-pack.schema.json": {
             "pack_id": "SAMPLE",
