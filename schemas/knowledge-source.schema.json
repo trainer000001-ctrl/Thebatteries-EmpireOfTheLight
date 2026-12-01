@@ -249,6 +249,8 @@
             "intended_uses": {
               "contains": {
                 "enum": [
+                  "summary",
+                  "short_quotation",
                   "retain_source_text_locally",
                   "redistribution",
                   "commercial_use"
