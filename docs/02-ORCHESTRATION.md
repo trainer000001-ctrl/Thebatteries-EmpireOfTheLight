@@ -74,11 +74,23 @@ ANGELIC GATE is a software checkpoint framework, not the ten angel records. AG-0
 
 Critic challenges problem framing, prior art, architecture, security, source integrity, cost, operability and the actual result. Verifier independently checks the integrated artifact. Findings use P0–P3 with evidence, owner and disposition. Resolve disagreement through sources, tests or minimal experiments—not status or majority vote.
 
-## 8. Task lifecycle and statistics
+## 8. Lifecycle and execution statistics
 
-States: INTAKE, CONTEXT, DISCOVERY, RESEARCH, DECISION, READY, EXECUTING, INTEGRATING, REVIEW, VERIFIED, APPROVAL, DELIVERY, LEARNED, BLOCKED, CANCELLED.
+The canonical state vocabularies and transition guards live in `data/lifecycle-registry.json`; matching JSON Schema enums live in `schemas/`. Do not use one aggregate's states for another aggregate.
 
-Report role templates, requested runs, actual spawned runs, active/completed/failed/interrupted/cancelled, child requests and approvals separately. Report depth, resource use when measurable, gate results, evidence and unresolved risks.
+| Aggregate | Canonical states |
+|---|---|
+| Subject | INTAKE, CONTEXT, DISCOVERY, RESEARCH, DECISION, READY, EXECUTING, INTEGRATING, REVIEW, VERIFIED, APPROVAL, DELIVERY, LEARNED, BLOCKED, CANCELLED |
+| SubjectBrief | DRAFT, READY, BLOCKED, ACCEPTED, CANCELLED |
+| Task / WorkOrder | READY, CLAIMED, ACTIVE, BLOCKED, REVIEW, ACCEPTED, FAILED, CANCELLED |
+| AgentRun | QUEUED, ACTIVE, COMPLETED, FAILED, INTERRUPTED, CANCELLED |
+| DelegationRequest | REQUESTED, AUTHORIZED, REJECTED, NARROWED, CANCELLED |
+| ProtectionCase | DRAFT, INTAKE, AUTHORITY_REVIEW, THREAT_MODEL, MITIGATION_PLANNED, AUTHORIZED, EXECUTING, VERIFYING, PROTECTED, PARTIALLY_PROTECTED, BLOCKED, CLOSED |
+| GateEvaluation | PASS, CONDITIONAL, FAIL, BLOCKED, NOT_APPLICABLE |
+
+Protection Preflight is an authorization/assurance activity, not a Subject lifecycle status. For material protection work it must complete before Pack activation or the relevant execution transition.
+
+Report role templates, requested runs, actual spawned runs, queued/active/completed/failed/interrupted/cancelled states, child requests and approvals separately. Report delegation depth, resource use when measurable, gate results, evidence and unresolved risks.
 
 ## 9. Runtime adapter policy
 
