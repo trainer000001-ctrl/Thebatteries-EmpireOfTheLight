@@ -537,10 +537,18 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
     def test_charter_hierarchy_and_cross_cutting_roadmap_are_explicit(self):
         charter = (REPO_ROOT / "docs/00-EMPIRE-CHARTER.md").read_text(encoding="utf-8")
         roadmap = (REPO_ROOT / "docs/04-ROADMAP.md").read_text(encoding="utf-8")
+        readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+        catalog = (REPO_ROOT / "docs/16-CONTRACT-CATALOG.md").read_text(encoding="utf-8")
+        project_agent = (REPO_ROOT / "AGENTS.md").read_text(encoding="utf-8")
         self.assertIn("AGENTS-PORTABLE.md", charter)
         self.assertIn("repository-specific guidance", charter)
         self.assertNotIn("The root `AGENTS.md` is THE SUBJECT operating constitution", charter)
         self.assertIn("Owner review status — PENDING", charter)
+        self.assertIn("docs/16-CONTRACT-CATALOG.md", readme)
+        self.assertIn("docs/16-CONTRACT-CATALOG.md", project_agent)
+        self.assertIn("SubjectBrief", catalog)
+        self.assertIn("data/lifecycle-registry.json", catalog)
+        self.assertIn("Semantic version", catalog)
         self.assertLess(
             roadmap.index("## Cross-cutting Stage 6 — Protection & Resilience"),
             roadmap.index("## Stage gates")
