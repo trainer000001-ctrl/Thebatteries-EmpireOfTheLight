@@ -657,7 +657,7 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
             invalid.pop(field)
             with self.subTest(field=field), self.assertRaises(ValidationError):
                 validator.validate(invalid)
-        self.assertEqual(schema["$id"], "urn:the-subject:schema:task:2.0.0")
+        self.assertEqual(schema["$id"], "urn:the-subject:schema:task:2.1.0")
         self.assertTrue({"subject_id", "subject_brief_id", "risk_level"} <= set(schema["required"]))
 
     def test_protection_preflight_is_a_gate_not_a_subject_status(self):
@@ -692,6 +692,68 @@ class BlueprintValidatorRegressionTests(unittest.TestCase):
         without_risk.pop("risk_level")
         with self.assertRaises(ValidationError):
             validator.validate(without_risk)
+
+    def test_knowledge_source_requires_rights_and_review_provenance(self):
+        schema = json.loads((SCHEMA_DIR / "knowledge-source.schema.json").read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+        source = schema_samples()["knowledge-source.schema.json"]
+        validator.validate(source)
+        missing_rights = dict(source)
+        missing_rights.pop("rights_status")
+        with self.assertRaises(ValidationError):
+            validator.validate(missing_rights)
+        missing_review = dict(source)
+        missing_review.pop("reviewed_by")
+        with self.assertRaises(ValidationError):
+            validator.validate(missing_review)
+        missing_retrieval = dict(source)
+        missing_retrieval.pop("retrieved_at")
+        with self.assertRaises(ValidationError):
+            validator.validate(missing_retrieval)
+        unknown_rights_redistribution = dict(source)
+        unknown_rights_redistribution["intended_uses"] = ["redistribution"]
+        with self.assertRaises(ValidationError):
+            validator.validate(unknown_rights_redistribution)
+        missing_cc_license = dict(source)
+        missing_cc_license.update({"rights_status":"CC_LICENSE","license_url":None,"rights_note":"Creative Commons terms"})
+        with self.assertRaises(ValidationError):
+            validator.validate(missing_cc_license)
+
+    def test_evidence_record_requires_a_source_locator_and_review_evidence(self):
+        schema = json.loads((SCHEMA_DIR / "evidence-record.schema.json").read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+        evidence = schema_samples()["evidence-record.schema.json"]
+        validator.validate(evidence)
+        for field in ("source_id", "locator", "reviewed_by", "reviewed_at"):
+            invalid = dict(evidence)
+            invalid.pop(field)
+            with self.subTest(field=field), self.assertRaises(ValidationError):
+                validator.validate(invalid)
+        self.assertIn("source_id", schema["required"])
+
+    def test_knowledge_record_requires_explicit_provenance_by_kind(self):
+        schema = json.loads((SCHEMA_DIR / "knowledge-record.schema.json").read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+        record = schema_samples()["knowledge-record.schema.json"]
+        validator.validate(record)
+        source_based = dict(record)
+        source_based.pop("source_record_ids")
+        with self.assertRaises(ValidationError):
+            validator.validate(source_based)
+        derived = dict(record)
+        derived["provenance_kind"] = "derived_analysis"
+        derived.pop("evidence_record_ids")
+        with self.assertRaises(ValidationError):
+            validator.validate(derived)
+        user_supplied = dict(record)
+        user_supplied["provenance_kind"] = "user_supplied"
+        user_supplied.pop("origin_note")
+        with self.assertRaises(ValidationError):
+            validator.validate(user_supplied)
+        unreviewed_verified = dict(record)
+        unreviewed_verified.pop("reviewed_by")
+        with self.assertRaises(ValidationError):
+            validator.validate(unreviewed_verified)
 
     def test_task_rejects_unstructured_embedded_evidence_objects(self):
         schema = json.loads((SCHEMA_DIR / "task.schema.json").read_text(encoding="utf-8"))
