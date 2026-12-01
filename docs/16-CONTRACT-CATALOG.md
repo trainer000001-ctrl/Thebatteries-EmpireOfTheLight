@@ -31,7 +31,7 @@ If an overview and a schema disagree, do not choose the more convenient statemen
 | CriticFinding | `schemas/critic-finding.schema.json` | An evidence-backed finding and its disposition |
 | VerificationRun | `schemas/verification-run.schema.json` | An observed verification command/result tied to an exact commit SHA |
 | DeliveryRecord | `schemas/delivery-record.schema.json` | Separate evidence for commit, push, CI, and release state |
-| KnowledgeSource | `schemas/knowledge-source.schema.json` | Canonical source type (including CI runs, test logs, commits and datasets), edition, locator, mandatory rights status/intended uses, retrieval, license identity and review metadata |
+| KnowledgeSource | `schemas/knowledge-source.schema.json` | Canonical source type (including CI runs, test logs, commits and datasets), scripture/edition/language identity where applicable, locator, mandatory rights status/intended uses, retrieval, license identity and review metadata |
 | EvidenceRecord | `schemas/evidence-record.schema.json` | A claim or observation linked to one KnowledgeSource and exact locator |
 | KnowledgeRecord | `schemas/knowledge-record.schema.json` | A versioned summary with explicit source-based, user-supplied, or derived provenance |
 | MissionPack | `schemas/mission-pack.schema.json` and `data/mission-pack-registry.json` | A reusable role-template and policy configuration; full-swarm worker threshold is a minimum, not evidence of running agents |
