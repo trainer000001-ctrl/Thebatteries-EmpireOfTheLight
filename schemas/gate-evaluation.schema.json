@@ -51,7 +51,8 @@
       "items": {
         "type": "string",
         "minLength": 1
-      }
+      },
+      "description": "IDs of EvidenceRecord objects supporting this GateEvaluation. Runtime resolves them to source-linked evidence and exact locators."
     },
     "finding_ids": {
       "type": "array",
